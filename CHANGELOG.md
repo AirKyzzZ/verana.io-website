@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.4.0](https://github.com/verana-labs/verana.io-website/compare/verana.io-website-v0.3.0...verana.io-website-v0.4.0) (2026-07-06)
+
+
+### Features
+
+* **ecosystems:** state that pay-per-x fee flows are privacy preserving ([#88](https://github.com/verana-labs/verana.io-website/issues/88)) ([cd7b288](https://github.com/verana-labs/verana.io-website/commit/cd7b288a2eed1f6f734861aa5cc8b162af3fa96c))
+* **seo:** refresh metadata for the merged content changes + recover stranded legal commit ([#86](https://github.com/verana-labs/verana.io-website/issues/86)) ([ccc59d8](https://github.com/verana-labs/verana.io-website/commit/ccc59d82a97069d42c88882f597af47c222d93f4))
+
+
+### Bug Fixes
+
+* **home:** stack the solves strip vertically on mobile ([#89](https://github.com/verana-labs/verana.io-website/issues/89)) ([085ab1e](https://github.com/verana-labs/verana.io-website/commit/085ab1eb098d580f4833f5aca1f08e6bbeb67f81))
+
 ## [0.3.0](https://github.com/verana-labs/verana.io-website/compare/verana.io-website-v0.2.0...verana.io-website-v0.3.0) (2026-07-06)
 
 
