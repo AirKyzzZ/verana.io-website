@@ -1,6 +1,9 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
+import "./contact/contact.css";
+import { LINKS } from "../lib/site";
 
 const TOPICS = [
   { value: "build", label: "Build / technical" },
@@ -10,19 +13,87 @@ const TOPICS = [
   { value: "general", label: "General" },
 ];
 
-type Status = "idle" | "submitting" | "ok" | "error";
+const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+const MESSAGE = { min: 20, max: 4000 };
 
-export default function ContactForm() {
+const ERRORS = {
+  topic: "Choose an inquiry type.",
+  name: "Enter your name.",
+  email: "Enter an email address we can answer, such as name@example.com.",
+  message: `Write between ${MESSAGE.min} and ${MESSAGE.max} characters.`,
+  consent: "Tick the box so that we may process your details and answer.",
+};
+
+type FieldName = keyof typeof ERRORS;
+type Status = "idle" | "submitting" | "ok" | "invalid" | "failed";
+
+const FIELD_NAMES = Object.keys(ERRORS) as FieldName[];
+
+function findErrors(fd: FormData): FieldName[] {
+  const text = (name: FieldName) => String(fd.get(name) ?? "").trim();
+  const length = text("message").length;
+  const wrong: Record<FieldName, boolean> = {
+    topic: !text("topic"),
+    name: !text("name"),
+    email: !EMAIL.test(text("email")),
+    message: length < MESSAGE.min || length > MESSAGE.max,
+    consent: !fd.get("consent"),
+  };
+  return FIELD_NAMES.filter((name) => wrong[name]);
+}
+
+function FieldError({ name, errors }: { name: FieldName; errors: FieldName[] }) {
+  if (!errors.includes(name)) return null;
+  return (
+    <p id={`${name}-error`} className="ctp-error">
+      {ERRORS[name]}
+    </p>
+  );
+}
+
+function Optional() {
+  return <span className="ctp-optional"> (optional)</span>;
+}
+
+export function ContactForm() {
   const renderedAt = useMemo(() => Date.now(), []);
   const [status, setStatus] = useState<Status>("idle");
-  const [errorFields, setErrorFields] = useState<string[]>([]);
+  const [errors, setErrors] = useState<FieldName[]>([]);
+  const form = useRef<HTMLFormElement>(null);
+  const thanks = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (status === "ok") thanks.current?.focus();
+  }, [status]);
+
+  const invalid = (name: FieldName) => ({
+    "aria-invalid": errors.includes(name) || undefined,
+    "aria-describedby": errors.includes(name) ? `${name}-error` : undefined,
+  });
+
+  function reject(fields: FieldName[]) {
+    setErrors(fields);
+    setStatus("invalid");
+    const first = form.current?.elements.namedItem(fields[0]);
+    if (first instanceof HTMLElement) first.focus();
+  }
+
+  function forget(e: React.ChangeEvent<HTMLFormElement>) {
+    const { name } = e.target;
+    setErrors((current) =>
+      current.some((field) => field === name) ? current.filter((field) => field !== name) : current
+    );
+  }
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (status === "submitting") return;
+    const fd = new FormData(e.currentTarget);
+    const found = findErrors(fd);
+    if (found.length > 0) return reject(found);
+
     setStatus("submitting");
-    setErrorFields([]);
-    const form = e.currentTarget;
-    const fd = new FormData(form);
+    setErrors([]);
     const payload = Object.fromEntries(fd.entries());
     payload.rendered_at = String(renderedAt);
     payload.consent = fd.get("consent") ? "true" : "";
@@ -33,38 +104,46 @@ export default function ContactForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
-      const json = await res.json().catch(() => ({}));
-      if (res.ok && json.ok) {
-        setStatus("ok");
-        form.reset();
-      } else {
-        setErrorFields(Array.isArray(json.fields) ? json.fields : []);
-        setStatus("error");
-      }
+      const json: { ok?: boolean; fields?: unknown } = await res.json().catch(() => ({}));
+      if (res.ok && json.ok) return setStatus("ok");
+      const fields = Array.isArray(json.fields)
+        ? FIELD_NAMES.filter((name) => (json.fields as unknown[]).includes(name))
+        : [];
+      if (fields.length > 0) return reject(fields);
+      setStatus("failed");
     } catch {
-      setStatus("error");
+      setStatus("failed");
     }
   }
 
   if (status === "ok") {
     return (
-      <div className="card p-8">
-        <p className="display text-xl text-ink">Thanks, message received.</p>
-        <p className="mt-2 text-muted">
-          We will get back to you. In the meantime, the docs and GitHub are the
-          fastest way to start.
+      <div ref={thanks} tabIndex={-1} className="ctp-thanks">
+        <h2 className="display h2">Thanks, message received.</h2>
+        <p>
+          We will get back to you. In the meantime, the{" "}
+          <a href={LINKS.docs} className="link">
+            docs
+          </a>{" "}
+          and{" "}
+          <a href={LINKS.github} className="link">
+            GitHub
+          </a>{" "}
+          are the fastest way to start.
         </p>
       </div>
     );
   }
 
-  const labelCls = "block text-sm font-medium text-ink mb-1.5";
-  const inputCls =
-    "w-full rounded-lg border border-rule bg-bg px-3 py-2 text-sm text-ink outline-none focus:border-primary";
-
   return (
-    <form onSubmit={onSubmit} className="card space-y-5 p-6 sm:p-8">
-      {/* honeypot (hidden from humans) */}
+    <form
+      ref={form}
+      method="post"
+      onSubmit={onSubmit}
+      onChange={forget}
+      noValidate
+      className="ctp-form"
+    >
       <input
         type="text"
         name="website_hp"
@@ -74,11 +153,9 @@ export default function ContactForm() {
         aria-hidden
       />
 
-      <div>
-        <label htmlFor="topic" className={labelCls}>
-          Inquiry type
-        </label>
-        <select id="topic" name="topic" required className={inputCls} defaultValue="">
+      <div className="ctp-field" data-wide>
+        <label htmlFor="topic">Inquiry type</label>
+        <select id="topic" name="topic" required defaultValue="" {...invalid("topic")}>
           <option value="" disabled>
             Choose one
           </option>
@@ -88,90 +165,83 @@ export default function ContactForm() {
             </option>
           ))}
         </select>
+        <FieldError name="topic" errors={errors} />
       </div>
 
-      <div className="grid gap-5 sm:grid-cols-2">
-        <div>
-          <label htmlFor="name" className={labelCls}>
-            Name
-          </label>
-          <input id="name" name="name" required className={inputCls} />
-        </div>
-        <div>
-          <label htmlFor="email" className={labelCls}>
-            Email
-          </label>
-          <input
-            id="email"
-            name="email"
-            type="email"
-            required
-            className={inputCls}
-            aria-invalid={errorFields.includes("email")}
-          />
-        </div>
+      <div className="ctp-field">
+        <label htmlFor="name">Name</label>
+        <input id="name" name="name" autoComplete="name" required {...invalid("name")} />
+        <FieldError name="name" errors={errors} />
       </div>
-
-      <div className="grid gap-5 sm:grid-cols-2">
-        <div>
-          <label htmlFor="organization" className={labelCls}>
-            Organization <span className="text-muted">(optional)</span>
-          </label>
-          <input id="organization" name="organization" className={inputCls} />
-        </div>
-        <div>
-          <label htmlFor="company_website" className={labelCls}>
-            Website or LinkedIn <span className="text-muted">(optional)</span>
-          </label>
-          <input id="company_website" name="company_website" className={inputCls} />
-        </div>
-      </div>
-
-      <div>
-        <label htmlFor="message" className={labelCls}>
-          Message
-        </label>
-        <textarea
-          id="message"
-          name="message"
+      <div className="ctp-field">
+        <label htmlFor="email">Email</label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          autoComplete="email"
           required
-          rows={5}
-          className={inputCls}
-          aria-invalid={errorFields.includes("message")}
+          {...invalid("email")}
         />
+        <FieldError name="email" errors={errors} />
       </div>
 
-      <div>
-        <label htmlFor="source" className={labelCls}>
-          How did you hear about us? <span className="text-muted">(optional)</span>
+      <div className="ctp-field">
+        <label htmlFor="organization">
+          Organization
+          <Optional />
         </label>
-        <input id="source" name="source" className={inputCls} />
+        <input id="organization" name="organization" autoComplete="organization" />
+      </div>
+      <div className="ctp-field">
+        <label htmlFor="company_website">
+          Website or LinkedIn
+          <Optional />
+        </label>
+        <input id="company_website" name="company_website" />
       </div>
 
-      <label className="flex items-start gap-3 text-sm text-muted">
-        <input type="checkbox" name="consent" required className="mt-1" />
-        <span>
-          I agree that my details are processed to respond to this inquiry, per the{" "}
-          <a href="/privacy" className="text-accent hover:underline">
-            privacy policy
-          </a>
-          .
-        </span>
-      </label>
+      <div className="ctp-field" data-wide>
+        <label htmlFor="message">Message</label>
+        <textarea id="message" name="message" required rows={5} {...invalid("message")} />
+        <FieldError name="message" errors={errors} />
+      </div>
 
-      {status === "error" ? (
-        <p className="text-sm text-red-400">
-          Something went wrong. Please check the fields and try again.
+      <div className="ctp-field" data-wide>
+        <label htmlFor="source">
+          How did you hear about us?
+          <Optional />
+        </label>
+        <input id="source" name="source" />
+      </div>
+
+      <div className="ctp-consent">
+        <label>
+          <input type="checkbox" name="consent" required {...invalid("consent")} />
+          <span>
+            I agree that my details are processed to respond to this inquiry, per the{" "}
+            <Link href="/privacy">privacy policy</Link>.
+          </span>
+        </label>
+        <FieldError name="consent" errors={errors} />
+      </div>
+
+      <div className="ctp-send">
+        <button type="submit" aria-disabled={status === "submitting"} className="btn btn-primary">
+          {status === "submitting" ? "Sending..." : "Send message"}
+        </button>
+        <p role="status" className="ctp-status">
+          {status === "invalid" && errors.length > 0
+            ? "Your message was not sent. Please check the fields marked above."
+            : null}
+          {status === "failed"
+            ? "Something went wrong and your message was not sent. Your text is still here, please try again."
+            : null}
         </p>
-      ) : null}
-
-      <button
-        type="submit"
-        disabled={status === "submitting"}
-        className="btn btn-primary w-full disabled:opacity-60"
-      >
-        {status === "submitting" ? "Sending..." : "Send message"}
-      </button>
+        <p className="ctp-noscript">
+          This form needs JavaScript. You can also reach us in the ways listed below.
+        </p>
+      </div>
     </form>
   );
 }

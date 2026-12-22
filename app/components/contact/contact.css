@@ -1,0 +1,260 @@
+@layer components {
+  .ctp .p-top-arch .p-photo {
+    aspect-ratio: 1 / 0.8;
+  }
+
+  .ctp-write {
+    padding-block: 4rem 5rem;
+  }
+  .ctp-write-in {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3rem;
+  }
+  .ctp-aside p {
+    max-width: 24rem;
+    margin-top: 1.25rem;
+    color: var(--color-muted);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+
+  .ctp-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.75rem 3rem;
+  }
+  .ctp-field label {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.625rem;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  .ctp-optional {
+    color: var(--color-muted);
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    letter-spacing: 0;
+  }
+  .ctp-field input,
+  .ctp-field select,
+  .ctp-field textarea {
+    display: block;
+    width: 100%;
+    min-height: 3.5rem;
+    padding: 0.75rem 0;
+    border: solid var(--color-ink);
+    border-width: 0 0 1px;
+    border-radius: 0;
+    background-color: transparent;
+    color: var(--color-ink);
+    font-size: 1.25rem;
+    line-height: 1.5;
+    appearance: none;
+    scroll-margin-block: 9rem 6rem;
+  }
+  .ctp-field select {
+    padding-right: 2.5rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 12'%3E%3Cpath d='M2 2l8 8 8-8' fill='none' stroke='%231b0836' stroke-width='2'/%3E%3C/svg%3E");
+    background-position: right 0.25rem center;
+    background-repeat: no-repeat;
+    background-size: 1.25rem;
+    cursor: pointer;
+  }
+  .ctp-field textarea {
+    min-height: 11rem;
+    line-height: 1.55;
+    resize: vertical;
+  }
+  .ctp-field :is(input, select, textarea):focus-visible {
+    border-color: #763ef0;
+  }
+  .ctp-field :is(input, select, textarea)[aria-invalid] {
+    border-color: #b3123f;
+    box-shadow: inset 0 -2px #b3123f;
+  }
+  .ctp-error,
+  .ctp-status {
+    color: #b3123f;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+  .ctp-error {
+    margin-top: 0.625rem;
+  }
+  .ctp-consent label {
+    display: flex;
+    gap: 1rem;
+    max-width: 34rem;
+    line-height: 1.55;
+    cursor: pointer;
+  }
+  .ctp-consent input {
+    flex: none;
+    width: 1.75rem;
+    height: 1.75rem;
+    border: 1px solid var(--color-ink);
+    background: center / 1.125rem no-repeat;
+    appearance: none;
+    cursor: pointer;
+  }
+  .ctp-consent input:checked {
+    background-color: #1b0836;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M2 9.5l5 5L16 4' fill='none' stroke='%23fbf8ff' stroke-width='2.5'/%3E%3C/svg%3E");
+  }
+  .ctp-consent input[aria-invalid] {
+    border: 2px solid #b3123f;
+  }
+  .ctp-consent a {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .ctp-send {
+    display: grid;
+    justify-items: start;
+    gap: 1rem;
+  }
+  .ctp-status {
+    min-height: 1.5rem;
+  }
+  .ctp-noscript {
+    display: none;
+    line-height: 1.55;
+  }
+  .ctp-thanks {
+    align-self: start;
+    min-height: 24rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--color-ink);
+    scroll-margin-top: 6rem;
+  }
+  .ctp-thanks p {
+    max-width: 32rem;
+    margin-top: 1.5rem;
+    font-size: 1.25rem;
+    line-height: 1.6;
+  }
+
+  .ctp-ways {
+    padding-block: 4.5rem 5rem;
+  }
+  .ctp-ways ul {
+    margin-top: 2.5rem;
+    list-style: none;
+  }
+  .ctp-ways li {
+    border-top: 1px solid #6f4fa8;
+  }
+  .ctp-way {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.375rem 1rem;
+    padding-block: 1.375rem 1.5rem;
+  }
+  .ctp-way-name {
+    font-size: clamp(2rem, 1.2rem + 3.4vw, 4.25rem);
+  }
+  .ctp-way-line {
+    grid-row: 2;
+    color: var(--color-muted);
+    font-size: 1.0625rem;
+    line-height: 1.5;
+  }
+  .ctp-way-arrow {
+    width: 2.5rem;
+    height: auto;
+    transition: transform 0.3s var(--ease-out);
+  }
+
+  @media (min-width: 40rem) {
+    .ctp-form {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .ctp-field[data-wide],
+    .ctp-consent,
+    .ctp-send {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .ctp .p-top[data-layout="arch"] .p-top-in {
+      min-height: 0;
+      padding-block: 3rem 5rem;
+    }
+    .ctp .p-top-arch {
+      width: min(100%, 33rem);
+      justify-self: end;
+    }
+    .ctp .p-top-arch .p-photo {
+      aspect-ratio: 1 / 0.86;
+    }
+
+    .ctp-write {
+      padding-block: 7rem;
+    }
+    .ctp-write-in {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      gap: clamp(3rem, 6vw, 7rem);
+    }
+    .ctp-aside {
+      position: sticky;
+      top: 6rem;
+      align-self: start;
+    }
+    .ctp-ways {
+      padding-block: 6.5rem 7rem;
+    }
+    .ctp-ways ul {
+      margin-top: 3.5rem;
+    }
+    .ctp-way {
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) 4rem;
+      gap: 2rem;
+      padding-block: 1.5rem 1.75rem;
+    }
+    .ctp-way-line {
+      grid-row: auto;
+      font-size: 1.1875rem;
+    }
+    .ctp-way-arrow {
+      width: 3.5rem;
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    a.ctp-way:hover .ctp-way-arrow {
+      transform: translateX(0.625rem);
+    }
+  }
+
+  @media (scripting: none) {
+    .ctp-noscript {
+      display: block;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ctp-way-arrow {
+      transition: none;
+    }
+  }
+}
+
+/* outside the layer: .btn in globals.css is unlayered and would win */
+.ctp-send .btn {
+  min-width: 13rem;
+  min-height: 3.5rem;
+  font-size: 1.125rem;
+}
+.ctp-send .btn[aria-disabled="true"] {
+  background: #5f29d6;
+  cursor: progress;
+}
+@media (scripting: none) {
+  .ctp-send .btn {
+    display: none;
+  }
+}
