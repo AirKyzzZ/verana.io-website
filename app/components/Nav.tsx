@@ -25,9 +25,9 @@ export default function Nav() {
     let last = window.scrollY;
     const onScroll = () => {
       const y = window.scrollY;
-      setAtTop(y < window.innerHeight * 0.6);
+      setAtTop(y < 8);
       if (Math.abs(y - last) < 8) return;
-      setHidden(y > last && y > 160);
+      setHidden(y > last && y > 8);
       last = y;
     };
     onScroll();

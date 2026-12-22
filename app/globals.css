@@ -162,6 +162,9 @@ body {
   background: var(--color-primary);
   color: #ffffff;
 }
+.btn-primary:focus-visible {
+  outline-color: var(--color-ink);
+}
 .btn-ghost {
   border: 1px solid var(--color-rule);
   color: var(--color-ink);
@@ -532,5 +535,14 @@ body {
 @media (min-width: 40rem) {
   .consent {
     left: auto;
+  }
+}
+
+@media (scripting: none) {
+  .site-nav {
+    position: relative;
+  }
+  .site-nav .burger {
+    display: none;
   }
 }

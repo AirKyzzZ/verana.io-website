@@ -1,8 +1,13 @@
+"use client";
+
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faDiscord, faLinkedinIn, faXTwitter } from "@fortawesome/free-brands-svg-icons";
 import Logo from "./Logo";
-import { LINKS, SITE_TAGLINE } from "../lib/site";
+import { useTimeline } from "./home/kit/use-timeline";
+import { LINKS } from "../lib/site";
+import "./home/footer.css";
 
 const SOCIALS = [
   { label: "Discord", href: LINKS.discord, icon: faDiscord },
@@ -10,119 +15,194 @@ const SOCIALS = [
   { label: "X", href: LINKS.x, icon: faXTwitter },
 ] as const;
 
-const COLUMNS: { title: string; links: { label: string; href: string; ext?: boolean }[] }[] = [
+type FooterLink = { label: string; href: string; ext?: boolean };
+
+const COLUMNS: { title: string; links: FooterLink[] }[] = [
   {
     title: "Explore",
     links: [
-      { label: "Sovereign ecosystems", href: "/ecosystems" },
-      { label: "Verifiable identity", href: "/identity" },
+      { label: "Ecosystems", href: "/ecosystems" },
+      { label: "Identity", href: "/identity" },
       { label: "Discovery", href: "/discovery" },
       { label: "Use cases", href: "/use-cases" },
-    ],
-  },
-  {
-    title: "Ecosystem",
-    links: [
-      { label: "About", href: "/about" },
-      { label: "Roadmap", href: "/about#roadmap" },
       { label: "Integrations", href: "/integrations" },
-      { label: "Brand", href: "/brand" },
-      { label: "Contact", href: "/contact" },
     ],
   },
   {
-    title: "Build on Verana",
+    title: "Build",
     links: [
       { label: "Documentation", href: LINKS.docs, ext: true },
       { label: "Playground", href: LINKS.playground, ext: true },
       { label: "GitHub", href: LINKS.github, ext: true },
       { label: "Verifiable Trust spec", href: LINKS.trustSpec, ext: true },
-      { label: "VPR spec", href: LINKS.vprSpec, ext: true },
+      { label: "Registry spec", href: LINKS.vprSpec, ext: true },
     ],
   },
   {
-    title: "Related",
+    title: "Take part",
     links: [
-      { label: "Verana Foundation", href: LINKS.foundation, ext: true },
-      { label: "Verana Council", href: LINKS.council, ext: true },
+      { label: "Apply for a Council seat", href: LINKS.councilJoin, ext: true },
+      { label: "Join a working group", href: LINKS.workingGroups, ext: true },
+      { label: "Roadmap", href: "/about#roadmap" },
+      { label: "Contact", href: "/contact" },
+    ],
+  },
+  {
+    title: "About",
+    links: [
+      { label: "About Verana", href: "/about" },
+      { label: "Brand", href: "/brand" },
       { label: "2060", href: LINKS.company, ext: true },
     ],
   },
 ];
 
+const LEGAL: FooterLink[] = [
+  { label: "Privacy", href: "/privacy" },
+  { label: "Terms", href: "/terms" },
+  { label: "Cookies", href: "/cookies" },
+];
+
+const HORNS =
+  "M26.9932 51.6972L5.805 11.0977L2.91263 16.2161L0 10.6048L5.98725 0L26.9932 40.2483L47.9993 0L54 10.6217L51.0773 16.2161L48.1849 11.0977L26.9932 51.6972Z";
+const HEART = "M13.696 0L26.9935 25.4637L39.9367 0H13.696Z";
+
+const BODIES = [
+  { name: "Foundation", href: LINKS.foundation, horns: "#763ef0", heart: "#1fb57a", tone: "#a892ff" },
+  { name: "Council", href: LINKS.council, horns: "#fbf8ff", heart: "#fbf8ff", tone: "#fbf8ff" },
+];
+
+const LETTERS = [
+  "M290 688 59 10H145L333 595H317L321 585L506 10H544L322 688ZM0 33V10H246V35L133 46H98ZM403 35V10H606V33L520 45H500Z",
+  "M750 692Q689 692 640 664Q592 636 565 584Q538 532 538 459Q538 384 566 328Q595 271 643 240Q691 209 747 209Q795 209 834 230Q873 251 896 290Q919 329 919 384Q919 400 917 413Q915 426 912 436H567V408H796Q828 408 839 395Q850 382 850 358Q850 321 838 294Q825 267 802 252Q779 238 747 238Q714 238 683 258Q652 279 632 324Q613 369 613 444Q613 505 633 548Q653 592 688 616Q724 639 770 639Q816 639 850 620Q883 602 909 569L925 580Q907 618 882 642Q856 667 823 680Q790 692 750 692Z",
+  "M982 680V658L1082 644H1103L1210 658V680ZM1052 680Q1054 657 1054 619Q1055 581 1056 540Q1056 500 1056 469V422Q1056 394 1056 372Q1055 351 1054 332Q1054 313 1053 293L977 278V258L1115 209L1125 217L1128 361V364V469Q1128 500 1128 540Q1129 581 1130 619Q1131 657 1132 680ZM1123 420 1110 360H1123Q1140 310 1163 277Q1186 244 1214 226Q1243 209 1273 209Q1295 209 1312 218Q1330 228 1337 249Q1336 275 1320 290Q1305 305 1282 305Q1266 305 1252 298Q1238 290 1225 278L1200 253L1242 246Q1204 263 1172 307Q1140 351 1123 420Z",
+  "M1487 692Q1436 692 1400 663Q1365 634 1365 576Q1365 548 1376 523Q1388 498 1420 475Q1453 452 1516 432Q1534 426 1556 420Q1578 413 1605 406Q1632 398 1664 390V412Q1618 426 1587 436Q1556 447 1536 454Q1493 471 1473 490Q1453 508 1447 526Q1441 544 1441 560Q1441 602 1463 620Q1485 638 1518 638Q1538 638 1556 633Q1574 628 1596 613Q1619 598 1652 568L1662 610H1632Q1608 639 1586 657Q1563 675 1538 684Q1514 692 1487 692ZM1707 689Q1668 689 1647 666Q1626 642 1625 600V597V368Q1625 319 1616 292Q1606 264 1586 252Q1565 241 1533 241Q1515 241 1496 245Q1476 249 1453 257L1486 235L1465 316Q1460 337 1448 348Q1437 360 1419 360Q1401 360 1392 350Q1383 339 1381 322Q1392 270 1441 240Q1490 209 1557 209Q1605 209 1636 226Q1667 242 1682 278Q1698 314 1698 372V592Q1698 623 1707 635Q1716 647 1730 647Q1743 647 1752 641Q1761 635 1773 622L1786 634Q1773 660 1754 674Q1735 689 1707 689Z",
+  "M1808 680V658L1908 644H1929L2025 658V680ZM1879 680Q1881 657 1882 619Q1882 581 1882 540Q1883 500 1883 469V422Q1883 394 1882 372Q1882 351 1882 332Q1881 313 1880 293L1804 278V258L1942 209L1952 217L1955 321V323V469Q1955 500 1956 540Q1956 581 1957 619Q1958 657 1959 680ZM2100 680V658L2200 644H2219L2316 658V680ZM2170 680Q2172 657 2172 620Q2173 582 2174 542Q2174 501 2174 469V378Q2174 312 2155 288Q2136 265 2092 265Q2068 265 2044 273Q2021 281 1998 297Q1974 313 1948 337L1938 315H1943Q1965 288 1994 264Q2023 239 2057 224Q2091 209 2126 209Q2186 209 2216 247Q2247 285 2247 376V469Q2247 501 2248 542Q2248 582 2248 620Q2249 657 2250 680Z",
+  "M2485 692Q2434 692 2398 663Q2363 634 2363 576Q2363 548 2374 523Q2386 498 2418 475Q2451 452 2514 432Q2532 426 2554 420Q2576 413 2603 406Q2630 398 2662 390V412Q2616 426 2585 436Q2554 447 2534 454Q2491 471 2471 490Q2451 508 2445 526Q2439 544 2439 560Q2439 602 2461 620Q2483 638 2516 638Q2536 638 2554 633Q2572 628 2594 613Q2617 598 2650 568L2660 610H2630Q2606 639 2584 657Q2561 675 2536 684Q2512 692 2485 692ZM2705 689Q2666 689 2645 666Q2624 642 2623 600V597V368Q2623 319 2614 292Q2604 264 2584 252Q2563 241 2531 241Q2513 241 2494 245Q2474 249 2451 257L2484 235L2463 316Q2458 337 2446 348Q2435 360 2417 360Q2399 360 2390 350Q2381 339 2379 322Q2390 270 2439 240Q2488 209 2555 209Q2603 209 2634 226Q2665 242 2680 278Q2696 314 2696 372V592Q2696 623 2705 635Q2714 647 2728 647Q2741 647 2750 641Q2759 635 2771 622L2784 634Q2771 660 2752 674Q2733 689 2705 689Z",
+];
+
+function FootLink({ label, href, ext }: FooterLink) {
+  if (!ext)
+    return (
+      <Link href={href} className="foot-link">
+        {label}
+      </Link>
+    );
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" className="foot-link">
+      {label}
+    </a>
+  );
+}
+
+function Wordmark() {
+  const { ref, step } = useTimeline<HTMLDivElement>([0], { amount: 0.3 });
+
+  return (
+    <div className="foot-mark" data-step={step} ref={ref} aria-hidden>
+      <svg viewBox="0 0 2784 680">
+        {LETTERS.map((d, i) => (
+          <path
+            key={d.slice(0, 12)}
+            d={d}
+            className="foot-letter"
+            style={{ "--i": i } as CSSProperties}
+          />
+        ))}
+        <path className="foot-key" d="M252 330H399L353 474H298Z" />
+      </svg>
+    </div>
+  );
+}
+
 export default function Footer() {
   return (
-    <footer className="on-aubergine">
-      <div className="wrap py-16 sm:py-20">
-        <div className="grid grid-cols-2 gap-10 lg:grid-cols-[1.6fr_1fr_1fr_1fr_1fr] [&>:first-child]:col-span-2 lg:[&>:first-child]:col-span-1">
-          <div>
+    <footer className="foot on-aubergine">
+      <div className="wrap">
+        <div className="foot-top">
+          <div className="foot-brand">
             <Logo />
-            <p className="mt-4 max-w-xs text-sm text-muted">{SITE_TAGLINE}.</p>
-            <div className="-ml-3 mt-3 flex items-center">
+            <p className="display foot-line">Public infrastructure for trust.</p>
+            <ul className="foot-socials">
               {SOCIALS.map((s) => (
-                <a
-                  key={s.label}
-                  href={s.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={s.label}
-                  className="flex h-11 w-11 items-center justify-center text-muted transition-colors hover:text-ink"
-                >
-                  <FontAwesomeIcon icon={s.icon} className="h-5 w-5" />
-                </a>
+                <li key={s.label}>
+                  <a
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={s.label}
+                    className="foot-social"
+                  >
+                    <FontAwesomeIcon icon={s.icon} className="h-5 w-5" />
+                  </a>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
           {COLUMNS.map((col) => (
-            <div key={col.title}>
-              <h2 className="mb-2 text-sm font-semibold text-ink">{col.title}</h2>
+            <div key={col.title} className="foot-col">
+              <h2 className="foot-title">{col.title}</h2>
               <ul>
                 {col.links.map((l) => (
                   <li key={l.label}>
-                    {l.ext ? (
-                      <a
-                        href={l.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-block py-1 text-sm text-muted transition-colors hover:text-ink"
-                      >
-                        {l.label}
-                      </a>
-                    ) : (
-                      <Link
-                        href={l.href}
-                        className="inline-block py-1 text-sm text-muted transition-colors hover:text-ink"
-                      >
-                        {l.label}
-                      </Link>
-                    )}
+                    <FootLink {...l} />
                   </li>
                 ))}
               </ul>
             </div>
           ))}
+          <ul className="foot-bodies">
+            {BODIES.map((body) => (
+              <li key={body.name}>
+                <a
+                  href={body.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Verana ${body.name}`}
+                  className="foot-body"
+                >
+                  <svg viewBox="0 0 54 52" aria-hidden>
+                    <path fill={body.horns} d={HORNS} />
+                    <path fill={body.heart} d={HEART} />
+                  </svg>
+                  <span>
+                    Verana<span style={{ color: body.tone }}>{body.name}</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
 
-        <div className="mt-12 flex flex-col gap-4 border-t border-rule pt-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex flex-wrap gap-4">
-            <a
-              href={LINKS.foundation}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-ink"
-            >
-              © {new Date().getFullYear()} Verana Foundation
-            </a>
-            <Link href="/privacy" className="hover:text-ink">Privacy</Link>
-            <Link href="/terms" className="hover:text-ink">Terms</Link>
-            <Link href="/cookies" className="hover:text-ink">Cookies</Link>
-            <span>Content CC BY-SA 4.0 · Code Apache-2.0</span>
+        <div className="foot-legal">
+          <div>
+            <p>
+              <a
+                href={LINKS.foundation}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="foot-owner"
+              >
+                © <span suppressHydrationWarning>{new Date().getFullYear()}</span> Verana
+                Foundation (in formation, stewarded by 2060 OÜ)
+              </a>
+            </p>
+            <p>Content CC BY-SA 4.0. Code Apache-2.0 and AGPL-3.0.</p>
+            <ul className="foot-policies">
+              {LEGAL.map((l) => (
+                <li key={l.label}>
+                  <FootLink {...l} />
+                </li>
+              ))}
+            </ul>
           </div>
-          <p className="max-w-xl">
+          <p className="foot-notice">
             Verana is open, public infrastructure owned by no one. Nothing here is
             an offer, solicitation, or investment advice regarding the VNA token.
           </p>
         </div>
+
+        <Wordmark />
       </div>
     </footer>
   );

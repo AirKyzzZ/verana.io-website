@@ -24,37 +24,28 @@ export default function CookieConsent() {
   if (!show) return null;
 
   return (
-    <div
-      role="dialog"
-      aria-label="Cookie consent"
-      className="consent on-paper"
-    >
-      <p className="text-sm text-ink">
-        We use essential cookies to run this site and, with your consent,
-        analytics cookies to improve it. We do not sell data. See the{" "}
-        <Link href="/privacy" className="underline underline-offset-4">
-          Privacy Policy
-        </Link>
-        .
-      </p>
-      <div className="mt-3 flex flex-wrap gap-2">
-        <button
-          type="button"
-          onClick={() => setConsent("all")}
-          className="btn btn-primary px-4 py-2 text-sm"
-        >
-          Accept all
-        </button>
-        <button
-          type="button"
-          onClick={() => setConsent("essential")}
-          className="btn btn-ghost px-4 py-2 text-sm"
-        >
-          Essential only
-        </button>
-        <Link href="/cookies" className="btn btn-ghost px-4 py-2 text-sm">
-          Preferences
-        </Link>
+    <div role="dialog" aria-label="Cookie consent" className="consent consent-bar on-paper">
+      <div className="consent-in">
+        <p className="consent-text">
+          We use essential cookies to run this site and, with your consent, analytics
+          cookies to improve it. We do not sell data. See the{" "}
+          <Link href="/privacy">Privacy Policy</Link>.
+        </p>
+        <div className="consent-actions">
+          <button type="button" onClick={() => setConsent("all")} className="btn btn-primary">
+            Accept all
+          </button>
+          <button
+            type="button"
+            onClick={() => setConsent("essential")}
+            className="btn btn-ghost"
+          >
+            Essential only
+          </button>
+          <Link href="/cookies" className="btn btn-ghost">
+            Preferences
+          </Link>
+        </div>
       </div>
     </div>
   );
