@@ -229,3 +229,10 @@ export async function getLatestTrustedEcosystems(
   }
   return out;
 }
+
+export async function getUniqueTrustedEcosystems(): Promise<TrustedEcosystem[]> {
+  const all = await getLatestTrustedEcosystems(200, 200);
+  const byName = new Map<string, TrustedEcosystem>();
+  for (const e of all) if (!byName.has(e.name)) byName.set(e.name, e);
+  return [...byName.values()];
+}

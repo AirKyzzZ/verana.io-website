@@ -17,7 +17,7 @@ export default function Reveal() {
 
   useEffect(() => {
     const els = Array.from(
-      document.querySelectorAll<HTMLElement>(".reveal, .reveal-stagger")
+      document.querySelectorAll<HTMLElement>(".reveal, .reveal-stagger, .play")
     );
     if (els.length === 0) return;
 
@@ -41,13 +41,27 @@ export default function Reveal() {
       { rootMargin: "0px 0px -10% 0px", threshold: 0.05 }
     );
 
+    const play = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add("is-visible");
+          play.unobserve(entry.target);
+        }
+      },
+      { rootMargin: "0px 0px -30% 0px" }
+    );
+
     els.forEach((el) => {
       // Re-arm any element that a previous route left marked visible.
       el.classList.remove("is-visible");
-      io.observe(el);
+      (el.classList.contains("play") ? play : io).observe(el);
     });
 
-    return () => io.disconnect();
+    return () => {
+      io.disconnect();
+      play.disconnect();
+    };
   }, [pathname]);
 
   return null;

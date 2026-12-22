@@ -1,27 +1,14 @@
 import { Suspense } from "react";
 import Link from "next/link";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {
-  faSitemap,
-  faShieldHalved,
-  faDiagramProject,
-  faArrowRightLong,
-  faLandmark,
-  faBuilding,
-  faMicrochip,
-  faRobot,
-  faLink,
-  faKey,
-  faMagnifyingGlass,
-} from "@fortawesome/free-solid-svg-icons";
-import { Container, Section, SectionHeading, Button } from "./components/ui";
-import HeroGlobe from "./components/HeroGlobe";
+import "./home.css";
+import Hero from "./components/home/Hero";
+import Impostor from "./components/home/Impostor";
+import Arcade from "./components/home/Arcade";
+import Parts from "./components/home/Parts";
+import LiveResolve from "./components/home/LiveResolve";
+import TestnetAqueduct from "./components/home/TestnetAqueduct";
+import UseCases from "./components/home/UseCases";
 import IntroVideo from "./components/IntroVideo";
-import LatestEcosystems from "./components/LatestEcosystems";
-import ResolveDid from "./components/ResolveDid";
-import SolvesVisual from "./components/SolvesVisual";
-import { FoundationLogo, CouncilLogo } from "./components/OrgLogos";
-import { HERO, THREE_PARTS, USE_CASES, SOLVES } from "./lib/content";
 import { LINKS, SITE_TAGLINE, SITE_DESCRIPTION } from "./lib/site";
 import { buildMetadata } from "./lib/seo";
 import { NETWORK_NAME } from "./lib/verana";
@@ -32,318 +19,126 @@ export const metadata = buildMetadata({
   path: "/",
 });
 
-// Live widgets read the testnet; regenerate in the background every 10 min.
 export const revalidate = 600;
-
-const PART_ICONS = [faSitemap, faShieldHalved, faDiagramProject];
-
-const USE_CASE_ICONS = [faLandmark, faBuilding, faMicrochip, faRobot];
-
-// Icons and tone colors for the "What Verana solves" rows; tones echo the
-// three-part spine (ecosystems = primary, identity = accent, discovery =
-// success) so each solve quietly points back at the part that delivers it.
-const SOLVE_ICONS = [faShieldHalved, faSitemap, faLink, faKey, faMagnifyingGlass];
-const SOLVE_TONE = {
-  primary: "text-primary",
-  accent: "text-accent",
-  success: "text-success-ink",
-} as const;
 
 export default function Home() {
   return (
     <>
-      {/* Hero: the "verify first, then connect" animation is the backdrop */}
-      <section className="hero-glow relative overflow-hidden border-b border-rule">
-        <HeroGlobe />
-        <Container className="relative z-10 py-24 sm:py-32">
-          <p className="eyebrow reveal">[ {HERO.eyebrow} ]</p>
-          <h1 className="display reveal mt-5 max-w-4xl text-4xl sm:text-6xl text-ink">
-            {HERO.headline}
-          </h1>
-          <p className="reveal mt-6 max-w-2xl text-lg text-muted leading-relaxed">
-            {HERO.subhead}
-          </p>
-          <div className="reveal mt-8 flex flex-wrap gap-3">
-            <Button href="/ecosystems">See how it works</Button>
-            <Button href={LINKS.docs} variant="ghost" external>
-              Build on Verana
-            </Button>
+      <Hero />
+      <Impostor />
+      <Arcade />
+      <Parts />
+
+      <section className="on-purple py-24 lg:py-36">
+        <div className="wrap grid gap-12 lg:grid-cols-[5fr_7fr] lg:gap-20">
+          <div className="lg:sticky lg:top-28 lg:self-start">
+            <h2 className="display h2 max-w-[12ch]">Check a real one yourself</h2>
+            <p className="mt-6 max-w-[28rem] text-lg leading-relaxed">
+              Pick a service and resolve its identifier against the {NETWORK_NAME}{" "}
+              registry. You will see who operates it and which issuers vouch for
+              it. Not every entry passes, and you will see why.
+            </p>
           </div>
-          <p className="reveal mt-10 font-mono text-xs tracking-wide text-muted">
-            open standards · W3C DIDs · W3C Verifiable Credentials · DIDComm ·
-            OpenID4VC · TRQP
-          </p>
-        </Container>
+          <LiveResolve />
+        </div>
       </section>
 
-      {/* Introduction video: the elevator pitch, right after the hero */}
-      <Section className="bg-surface">
-        <Container>
-          <SectionHeading
-            center
-            eyebrow="Introduction"
-            title="Watch the introduction"
-            intro="What Verana is and why the verifiable internet needs an open trust layer, in one short video."
-          />
-          <div className="reveal mx-auto mt-8 max-w-4xl">
-            <IntroVideo />
-          </div>
-        </Container>
-      </Section>
+      <Suspense fallback={<div className="min-h-[50rem]" />}>
+        <TestnetAqueduct />
+      </Suspense>
 
-      {/* The three parts: the organizing spine, in reading order */}
-      <Section className="border-t border-rule">
-        <Container>
-          <SectionHeading
-            eyebrow="Verana, in three parts"
-            title="Ecosystems, identity, discovery"
-            intro="Three parts, one mechanism: sovereign ecosystems define who is accredited, verifiable identity proves it before any connection, and the Trust Graph makes it discoverable."
-          />
-          <div className="reveal-stagger mt-8 grid gap-4 md:grid-cols-3">
-            {THREE_PARTS.map((p, i) => (
-              <Link
-                key={p.name}
-                href={p.href}
-                className="card group flex flex-col p-6 transition-colors hover:border-primary"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="eyebrow">{`${i + 1} · ${p.label}`}</span>
-                  <FontAwesomeIcon
-                    icon={PART_ICONS[i]}
-                    className="h-4 w-4 text-primary"
-                  />
-                </div>
-                <h3 className="display mt-3 text-xl text-ink">{p.name}</h3>
-                <p className="mt-1 font-mono text-[11px] text-muted">
-                  {p.audience}
-                </p>
-                <p className="mt-2 flex-1 text-sm text-muted">{p.body}</p>
-                {p.signature ? (
-                  <p className="mt-3 font-mono text-xs text-success-ink">
-                    {p.signature}
-                  </p>
-                ) : null}
-                <span className="mt-4 inline-flex items-center gap-2 text-sm text-accent">
-                  Explore
-                  <FontAwesomeIcon
-                    icon={faArrowRightLong}
-                    className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1"
-                  />
-                </span>
-              </Link>
-            ))}
-          </div>
-        </Container>
-      </Section>
+      <UseCases />
 
-      {/* What Verana solves: one problem, one answer, breadth as proof */}
-      <Section className="border-t border-rule bg-surface">
-        <Container>
-          <SectionHeading
-            eyebrow="Why Verana"
-            title="What Verana solves"
-            intro="Online, nothing proves who is behind a service, an app, or an AI agent. So everyone re-verifies everything, or just trusts."
-          />
-          <p className="reveal mt-5 max-w-3xl text-lg leading-relaxed text-muted">
-            <strong className="text-ink">
-              Verana is the public infrastructure that fixes this.
-            </strong>{" "}
-            Ecosystems issue verifiable credentials to their participants, and
-            anyone can check any of them, in one query. And identification is
-            only the start:
-          </p>
-          <div className="reveal-stagger mt-6 grid gap-x-8 gap-y-5 sm:grid-cols-2">
-            {SOLVES.map((s, i) => (
-              <div key={s.title} className="flex gap-3.5">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-rule bg-surface-2">
-                  <FontAwesomeIcon
-                    icon={SOLVE_ICONS[i]}
-                    className={`h-4 w-4 ${SOLVE_TONE[s.tone]}`}
-                  />
-                </div>
-                <div>
-                  <h3 className="font-semibold text-ink">{s.title}</h3>
-                  <p className="mt-1 text-sm text-muted">{s.body}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-          <div className="card reveal mt-8 overflow-hidden">
-            <div className="p-4 sm:p-5">
-              <SolvesVisual />
-            </div>
-          </div>
-          <div className="reveal-stagger mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {USE_CASES.map((u, i) => (
-              <Link
-                key={u.name}
-                href="/use-cases"
-                className="card group p-5 transition-colors hover:border-primary"
-              >
-                <div className="flex items-center gap-2.5">
-                  <FontAwesomeIcon
-                    icon={USE_CASE_ICONS[i]}
-                    className="h-4 w-4 text-accent"
-                  />
-                  <h3 className="font-semibold text-ink">{u.name}</h3>
-                </div>
-                <p className="mt-2 text-sm text-muted">{u.outcome}</p>
-              </Link>
-            ))}
-          </div>
-        </Container>
-      </Section>
-
-      {/* Governance: openness and no ownership, summarized from /about */}
-      <Section className="border-t border-rule">
-        <Container>
-          <SectionHeading
-            eyebrow="Governance"
-            title="Owned by no one"
-            intro="Open standards, open-source code, a permissionless public network. Two non-profits answer for the commons by name, and the model is built so that no single party can own the trust layer."
-          />
-          <div className="reveal-stagger mt-8 grid gap-4 sm:grid-cols-2">
-            <Link
-              href="/about"
-              className="card group flex flex-col p-6 transition-colors hover:border-primary"
-            >
-              <span className="eyebrow">The steward</span>
-              <h3 className="mt-3">
-                <FoundationLogo />
-              </h3>
-              <p className="mt-1 font-mono text-[11px] text-muted">
+      <section className="on-aubergine py-24 lg:py-36">
+        <div className="wrap">
+          <h2 className="display giant">Owned by no one</h2>
+          <div className="reveal-stagger mt-12 grid gap-10 md:grid-cols-3 lg:mt-20 lg:gap-16">
+            <div>
+              <h3 className="text-xl font-semibold">Verana Foundation</h3>
+              <p className="mt-3 leading-relaxed text-muted">
+                The non-profit steward. It maintains the specifications and the
+                open-source reference code, in public working groups.
+              </p>
+              <a href={LINKS.foundation} className="link mt-4 inline-block py-2">
                 veranafoundation.org
+              </a>
+            </div>
+            <div>
+              <h3 className="text-xl font-semibold">Verana Council</h3>
+              <p className="mt-3 leading-relaxed text-muted">
+                A neutral Swiss association that governs the network. Up to 25
+                seats, one vote each, and every member runs a validator node.
               </p>
-              <p className="mt-2 flex-1 text-sm text-muted">
-                The non-profit steward of the commons: it owns and maintains
-                the Verifiable Trust and Verifiable Public Registry
-                specifications and stewards the open-source reference
-                implementations. Its work happens in public working groups,
-                and everything it produces stays open: openly licensed specs,
-                open-source code.
-              </p>
-              <span className="mt-4 inline-flex items-center gap-2 text-sm text-accent">
-                Learn more
-                <FontAwesomeIcon
-                  icon={faArrowRightLong}
-                  className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1"
-                />
-              </span>
-            </Link>
-            <Link
-              href="/about"
-              className="card group flex flex-col p-6 transition-colors hover:border-primary"
-            >
-              <span className="eyebrow">The governor</span>
-              <h3 className="mt-3">
-                <CouncilLogo />
-              </h3>
-              <p className="mt-1 font-mono text-[11px] text-muted">
+              <a href={LINKS.council} className="link mt-4 inline-block py-2">
                 veranacouncil.org
-              </p>
-              <p className="mt-2 flex-1 text-sm text-muted">
-                A neutral, non-profit Swiss association that governs and
-                secures the live network and the ECS identity baseline. Up to
-                25 seats, one member one vote, membership free of charge, and
-                every member runs a validator node. It governs only the
-                constitutional commons: no instrument to reach inside the
-                sovereign ecosystems built on the network.
-              </p>
-              <span className="mt-4 inline-flex items-center gap-2 text-sm text-accent">
-                Learn more
-                <FontAwesomeIcon
-                  icon={faArrowRightLong}
-                  className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1"
-                />
-              </span>
-            </Link>
-          </div>
-        </Container>
-      </Section>
-
-      {/* Live proof — verifiable identity, resolve a DID */}
-      <Section className="border-t border-rule">
-        <Container>
-          <SectionHeading
-            eyebrow={`Verifiable identity · live from ${NETWORK_NAME}`}
-            title="Watch verify-first work"
-            intro="This is the second part above, running for real. Resolve a real DID and see its Proof-of-Trust: the service, the organization behind it, and the verified chain up to the ecosystem root."
-          />
-          <div className="reveal mt-6">
-            <ResolveDid compact />
-          </div>
-        </Container>
-      </Section>
-
-      {/* Try it yourself — the Verana Playground */}
-      <Section className="border-t border-rule bg-surface">
-        <Container>
-          <div className="card reveal flex flex-col gap-6 p-6 sm:p-8 lg:flex-row lg:items-center">
-            <div className="flex-1">
-              <span className="eyebrow">
-                Try it yourself · live on {NETWORK_NAME}
-              </span>
-              <h2 className="display mt-3 text-2xl sm:text-3xl text-ink">
-                The Verana Playground
-              </h2>
-              <p className="mt-3 max-w-2xl text-muted">
-                A guided, hands-on tour of verify-first: get a verifiable
-                credential from a demo issuer into a wallet on your phone, then
-                present it to a demo verifier, in about five minutes. No
-                account, no setup.
-              </p>
+              </a>
             </div>
-            <div className="shrink-0">
-              <Button href={LINKS.playground} external>
-                Open the Playground
-              </Button>
+            <div>
+              <h3 className="text-xl font-semibold">Your ecosystem</h3>
+              <p className="mt-3 leading-relaxed text-muted">
+                It stays yours. The Council has no instrument to reach inside
+                the sovereign ecosystems built on the network.
+              </p>
+              <Link href="/about" className="link mt-4 inline-block py-2">
+                How governance works
+              </Link>
             </div>
           </div>
-        </Container>
-      </Section>
+        </div>
+      </section>
 
-      {/* Live proof — latest trusted ecosystems */}
-      <Section className="border-t border-rule">
-        <Container>
-          <SectionHeading
-            eyebrow="Testnet Ecosystems"
-            title="Latest trusted ecosystems"
-            intro="The newest ecosystems that trust-resolve as TRUSTED against the public registry."
-          />
-          <div className="reveal mt-6">
-            <Suspense
-              fallback={
-                <div className="card p-6 font-mono text-xs text-muted">
-                  querying the network...
-                </div>
-              }
-            >
-              <LatestEcosystems limit={5} />
-            </Suspense>
+      <section className="on-paper bg-bg py-24 lg:py-36">
+        <div className="wrap grid items-center gap-12 lg:grid-cols-[7fr_5fr] lg:gap-20">
+          <IntroVideo />
+          <div>
+            <h2 className="display h2 max-w-[12ch]">Watch it, or try it on your phone</h2>
+            <p className="mt-6 max-w-[28rem] text-lg leading-relaxed text-muted">
+              In the Playground, a demo issuer sends a credential to the wallet on
+              your phone and you present it to a demo verifier. It takes about
+              five minutes, with no account and no setup.
+            </p>
+            <a href={LINKS.playground} className="btn btn-primary mt-8">
+              Open the Playground
+            </a>
           </div>
-        </Container>
-      </Section>
+        </div>
+      </section>
 
-      {/* Open & public + closing CTA */}
-      <Section className="border-t border-rule bg-surface">
-        <Container className="text-center">
-          <p className="display reveal mx-auto max-w-3xl text-2xl sm:text-3xl text-ink">
-            Open standards, Apache-2.0 code, a permissionless public network,
-            neutral governance. Owned by no one.
+      <section className="closing on-lilac">
+        <div className="wrap closing-copy">
+          <h2 className="display giant">Build on it</h2>
+          <p className="mt-6 max-w-[27rem] text-lg leading-relaxed">
+            Tell us what your ecosystem needs to prove, or start from the docs and
+            the open-source code.
           </p>
-          <div className="reveal mt-8 flex flex-wrap justify-center gap-3">
-            <Button href={LINKS.docs} external>
-              Start building
-            </Button>
-            <Button href={LINKS.github} variant="ghost" external>
-              github.com/verana-labs
-            </Button>
-            <Button href="/contact" variant="ghost">
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <Link href="/contact" className="btn btn-primary">
               Talk to us
-            </Button>
+            </Link>
+            <a href={LINKS.docs} className="link py-2.5">
+              Read the docs
+            </a>
+            <a href={LINKS.github} className="link py-2.5">
+              GitHub
+            </a>
           </div>
-        </Container>
-      </Section>
+        </div>
+        <picture>
+          <source
+            type="image/avif"
+            srcSet="/images/home/aqueduct-1280.avif 1280w, /images/home/aqueduct-1920.avif 1920w, /images/home/aqueduct-2258.avif 2258w"
+            sizes="(min-width: 48rem) 100vw, 160vw"
+          />
+          <img
+            src="/images/home/aqueduct-1280.webp"
+            alt=""
+            width={2258}
+            height={1512}
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
+      </section>
     </>
   );
 }

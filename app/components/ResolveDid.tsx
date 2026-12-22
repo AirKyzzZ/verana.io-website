@@ -22,8 +22,14 @@ type State =
   | { kind: "done"; result: ResolvePayload }
   | { kind: "error"; message: string };
 
-export default function ResolveDid({ compact = false }: { compact?: boolean }) {
-  const [selected, setSelected] = useState(DEMO_SERVICES[0].key);
+export default function ResolveDid({
+  compact = false,
+  initial = DEMO_SERVICES[0].key,
+}: {
+  compact?: boolean;
+  initial?: string;
+}) {
+  const [selected, setSelected] = useState(initial);
   const [custom, setCustom] = useState("");
   const [state, setState] = useState<State>({ kind: "idle" });
   const rootRef = useRef<HTMLDivElement | null>(null);
@@ -97,7 +103,7 @@ export default function ResolveDid({ compact = false }: { compact?: boolean }) {
             setCustom("");
           }}
           aria-label="Choose a service to resolve"
-          className="w-full min-w-0 flex-1 rounded-lg border border-rule bg-surface px-3 py-2.5 font-mono text-xs text-ink"
+          className="w-full min-w-0 flex-1 border border-rule bg-surface px-3 py-2.5 font-mono text-xs text-ink"
         >
           {DEMO_SERVICES.map((d) => (
             <option key={d.key} value={d.key}>
@@ -127,7 +133,7 @@ export default function ResolveDid({ compact = false }: { compact?: boolean }) {
           onChange={(e) => setCustom(e.target.value)}
           placeholder="or paste any DID (did:webvh:..., did:web:...)"
           aria-label="Custom DID"
-          className="w-full rounded-lg border border-rule bg-surface px-3 py-2.5 font-mono text-xs text-ink placeholder:text-muted"
+          className="w-full border border-rule bg-surface px-3 py-2.5 font-mono text-xs text-ink placeholder:text-muted"
         />
       ) : null}
 
