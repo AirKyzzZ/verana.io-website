@@ -1,0 +1,288 @@
+@layer components {
+  .ucg {
+    --pad: clamp(1.25rem, 3.4vw, 3rem);
+    overflow: clip;
+    padding-top: 4rem;
+  }
+  .ucg-row {
+    margin-top: 2.5rem;
+  }
+  .ucg-item {
+    margin-bottom: 3rem;
+  }
+  .ucg-scene {
+    position: relative;
+    margin-bottom: 1.25rem;
+    border-bottom: 2px solid #1b0836;
+  }
+  .ucg-photo {
+    height: 100%;
+  }
+  .ucg-scene::after {
+    content: "";
+    position: absolute;
+    right: -100vw;
+    bottom: -2px;
+    left: -100vw;
+    height: 2px;
+    background: #1b0836;
+  }
+  [data-who="state"] .ucg-scene {
+    height: 17rem;
+    margin-left: calc(-1 * var(--pad));
+  }
+  [data-who="registry"] .ucg-scene {
+    width: min(13.5rem, 62%);
+    height: 17rem;
+  }
+  [data-who="registry"] .ucg-photo {
+    border-radius: 99rem 99rem 0 0;
+  }
+  [data-who="bank"] .ucg-scene {
+    height: 13rem;
+    margin-right: calc(-1 * var(--pad));
+  }
+  .ucg-book {
+    position: absolute;
+    right: 2rem;
+    bottom: 0;
+    width: 7rem;
+    height: auto;
+    z-index: 1;
+  }
+  .ucg-card {
+    --card-w: min(9.5rem, 39vw);
+    position: absolute;
+    bottom: -0.75rem;
+    left: 82%;
+    z-index: 2;
+    transform: rotate(4deg);
+  }
+  .ucg-seal {
+    position: absolute;
+    top: -1.75rem;
+    left: 1.25rem;
+    width: 5.5rem;
+  }
+
+  .ucg-coin {
+    position: absolute;
+    z-index: 3;
+  }
+  .ucg-coin > span {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9375rem;
+    line-height: 1;
+  }
+  .ucg-coin svg {
+    width: 2.25rem;
+  }
+  .ucg-coin b {
+    font-weight: 600;
+  }
+  .ucg-coin[data-at="state"] {
+    top: -1.125rem;
+    left: calc(var(--pad) + 1rem);
+  }
+  .ucg-coin[data-at="state"] b {
+    align-self: flex-start;
+  }
+  .ucg-coin[data-at="registry"] {
+    top: -0.5rem;
+    left: 76%;
+  }
+  .ucg-coin[data-at="bank"] {
+    top: -1.125rem;
+    right: calc(var(--pad) + 0.5rem);
+  }
+  .ucg-coin[data-at="bank"] b {
+    align-self: flex-start;
+  }
+
+  .ucg-base {
+    position: relative;
+    margin-inline: calc(-1 * var(--pad));
+    padding: 2.5rem var(--pad) 2rem;
+  }
+  .ucg-base .ucp-links {
+    margin-top: 0.75rem;
+    padding-left: 3.375rem;
+  }
+
+  @media (min-width: 40rem) and (max-width: 63.99rem) {
+    [data-who="state"] .ucg-scene {
+      height: 26rem;
+    }
+    [data-who="registry"] .ucg-scene {
+      width: 19rem;
+      height: 23rem;
+    }
+    [data-who="bank"] .ucg-scene {
+      height: 21rem;
+    }
+    .ucg-book {
+      width: 11rem;
+      right: 5rem;
+    }
+    .ucg-card {
+      --card-w: 12rem;
+    }
+    .ucg .ucp-step-text {
+      max-width: 38rem;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .ucg {
+      padding-top: 6rem;
+    }
+    .ucg-head {
+      display: grid;
+      grid-template-columns: 1.45fr 2.1fr;
+      column-gap: 5rem;
+    }
+    .ucg-head .ucp-lead {
+      margin: 0.5rem 0 0;
+    }
+    .ucg-row {
+      --h: clamp(22rem, 33vw, 36rem);
+      display: grid;
+      grid-template-columns: 1.45fr 0.95fr 1.15fr;
+      column-gap: 5rem;
+      container-type: inline-size;
+      margin-top: 1.5rem;
+    }
+    .ucg-item {
+      display: grid;
+      grid-template-rows: var(--h) auto;
+      margin-bottom: 4rem;
+    }
+    .ucg-item .ucg-scene {
+      align-self: end;
+      width: auto;
+      margin-bottom: 0;
+    }
+    .ucg-item .ucp-step {
+      margin-top: 1.75rem;
+    }
+    [data-who="state"] .ucg-scene {
+      height: 100%;
+      margin-left: calc(50cqw - 50vw);
+    }
+    [data-who="registry"] .ucg-scene {
+      height: 82%;
+    }
+    [data-who="bank"] .ucg-scene {
+      height: 60%;
+      margin-right: calc(50cqw - 50vw);
+    }
+    .ucg-book {
+      right: -4.5rem;
+      width: clamp(9rem, 13vw, 14rem);
+    }
+    .ucg-card {
+      --card-w: clamp(8.5rem, 11.5vw, 12rem);
+      left: 78%;
+    }
+    .ucg-seal {
+      top: -3.25rem;
+      right: calc(50vw - 50cqw + 1rem);
+      left: auto;
+      width: 6.5rem;
+    }
+    .ucg-coin[data-at="state"] {
+      top: -1.25rem;
+      left: 70%;
+    }
+    .ucg-coin[data-at="registry"] {
+      top: 0;
+      left: 84%;
+    }
+    .ucg-coin[data-at="bank"] {
+      display: none;
+    }
+    .ucg-coin svg {
+      width: 2.75rem;
+    }
+    .ucg-base {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: end;
+      gap: 3rem;
+      margin-inline: calc(50cqw - 50vw);
+      padding: 3rem calc(50vw - 50cqw) 3rem;
+    }
+    .ucg-base .ucp-step-title {
+      font-size: clamp(1.875rem, 1.2rem + 1.4vw, 2.75rem);
+    }
+    .ucg-base .ucp-step-text {
+      max-width: 48rem;
+    }
+    .ucg-base .ucp-links {
+      margin: 0;
+      padding: 0;
+    }
+  }
+
+  @media (min-width: 64rem) and (max-width: 79.99rem) {
+    .ucg-head,
+    .ucg-row {
+      column-gap: 4rem;
+    }
+    .ucg-item .ucp-step-text {
+      margin-top: 0.875rem;
+      padding-left: 0;
+    }
+  }
+
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .ucg-photo {
+      transition: opacity 0.6s ease;
+    }
+    .ucg-scene[data-on="wait"] .ucg-photo {
+      opacity: 0.28;
+    }
+    .ucg-book,
+    .ucg-card,
+    .ucg-seal {
+      transition:
+        transform 0.8s var(--ease-out),
+        opacity 0.3s ease;
+    }
+    .ucg-scene[data-on="wait"] .ucg-book {
+      opacity: 0;
+      transform: translateY(2.5rem);
+    }
+    .ucg-scene[data-on="wait"] .ucg-card {
+      opacity: 0;
+      transform: translateX(-60%) rotate(-3deg);
+    }
+    .ucg-scene[data-on="wait"] .ucg-seal {
+      opacity: 0;
+      transform: scale(1.5) rotate(-20deg);
+    }
+    .ucg-coin,
+    .ucg-coin > span {
+      transition:
+        transform 1s linear,
+        opacity 0.2s ease;
+    }
+    .ucg-coin > span {
+      transition-timing-function: var(--ease-out);
+    }
+    .ucg-coin[data-on="yes"],
+    .ucg-coin[data-on="yes"] > span {
+      transition-delay: 0.5s;
+    }
+    .ucg-coin[data-on="wait"] {
+      opacity: 0;
+      transform: translateX(5rem);
+    }
+    .ucg-coin[data-on="wait"] > span {
+      transform: translateY(6rem);
+    }
+  }
+}
