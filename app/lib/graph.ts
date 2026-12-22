@@ -1,18 +1,9 @@
-// Server-side client for the Verana Trust Graph (verana-graph): the typed
-// discovery index built from verified trust results. Called from the
-// /api/graph/search route handler only, never from the browser.
-//
-// Endpoint verified against testnet (verana-graph v4-draft3):
-//   POST {GRAPH_URL}/v4/graph/search  { surface, freeText, filters, snippet, limit, cursor }
-
 export const GRAPH_URL =
   process.env.GRAPH_URL ?? "https://graph.testnet.verana.network";
 
-/** The search surfaces exposed on the site (the API also has Corporation and ServiceEndpoint). */
 export const GRAPH_SURFACES = ["Did", "Ecosystem", "CredentialSchema"] as const;
 export type GraphSurface = (typeof GRAPH_SURFACES)[number];
 
-/** Filter key of the declared service category on the Did surface ([TG-FCT-3]). */
 export const SERVICE_TYPE_FACET = "EcsCredential.ServiceCredential.type";
 
 export type GraphService = {
@@ -114,21 +105,16 @@ export type GraphSearchResponse = {
 export type GraphSearchParams = {
   surface: GraphSurface;
   freeText?: string;
-  /** Did surface only: restrict to one declared service category. */
-  serviceType?: string;
+    serviceType?: string;
   cursor?: string | null;
   limit?: number;
 };
-
-// The snippet groups each card needs ([TG-FCT-6c]); everything else is left out.
 const SNIPPETS: Record<GraphSurface, Record<string, boolean>> = {
   Did: { service: true, operator: true, endpoints: true },
   Ecosystem: { stats: true, schemas: true, didCard: true },
   CredentialSchema: { schema: true, ecosystem: true },
 };
 
-/** Faceted search over the Trust Graph. Results are ranked by trust signals
- *  and lexical score; only trusted, non-expired DIDs pass the default gates. */
 export async function searchGraph(
   params: GraphSearchParams
 ): Promise<GraphSearchResponse> {
@@ -148,7 +134,6 @@ export async function searchGraph(
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify(body),
-    // The graph advances one block at a time; a minute of staleness is fine.
     next: { revalidate: 60 },
     signal: AbortSignal.timeout(15_000),
   });

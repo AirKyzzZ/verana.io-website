@@ -1,0 +1,89 @@
+@layer components {
+  .disp-read {
+    padding-block: 4.5rem;
+  }
+  .disp-read-text {
+    margin-top: 2.25rem;
+    font-size: clamp(2rem, 1.1rem + 3.5vw, 4.5rem);
+    line-height: 1.1;
+    text-wrap: wrap;
+  }
+  .disp-term {
+    position: relative;
+    display: inline-block;
+    max-width: 100%;
+    margin-bottom: 0.9rem;
+    vertical-align: top;
+  }
+  .disp-term > span:first-child {
+    display: block;
+    padding-bottom: 0.08em;
+  }
+  .disp-term::before {
+    content: "";
+    display: block;
+    position: absolute;
+    right: 0;
+    bottom: 1.625rem;
+    left: 0;
+    height: 1px;
+    background: #ffffff;
+    transform-origin: left;
+  }
+  .disp-term[data-is="thing"]::before {
+    height: 4px;
+  }
+  .disp-term-name {
+    display: block;
+    padding-top: 0.3125rem;
+    font-size: 0.9375rem;
+    letter-spacing: 0;
+    line-height: 1.3125rem;
+  }
+  .disp-read-foot {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 2rem;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  .disp-read-foot p {
+    max-width: 38rem;
+    text-wrap: pretty;
+  }
+  @media (min-width: 64rem) {
+    .disp-read {
+      padding-block: 7rem;
+    }
+    .disp-read-text {
+      margin-top: 3rem;
+    }
+    .disp-term {
+      margin-bottom: 1.5rem;
+    }
+    .disp-term-name {
+      font-size: 1.0625rem;
+    }
+    .disp-read-foot {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+      margin-top: 2.5rem;
+    }
+  }
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .disp-term::before {
+      transition: transform 0.6s var(--ease-out);
+      transition-delay: calc(var(--i) * 170ms);
+    }
+    .disp-term-name {
+      transition: opacity 0.4s ease;
+      transition-delay: calc(0.15s + var(--i) * 170ms);
+    }
+    .disp-read[data-step="0"] .disp-term::before {
+      transform: scaleX(0);
+    }
+    .disp-read[data-step="0"] .disp-term-name {
+      opacity: 0;
+    }
+  }
+}
