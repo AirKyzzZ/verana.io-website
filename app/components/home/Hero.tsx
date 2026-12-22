@@ -1,6 +1,6 @@
 import Link from "next/link";
-import HeroSky from "./HeroSky";
-import { LINKS } from "../../lib/site";
+import HeroSky, { HeroMotion, HeroPause } from "./HeroSky";
+import "./hero.css";
 
 const LAND = (ext: string) =>
   [1280, 1920, 2258].map((w) => `/images/home/aqueduct-${w}.${ext} ${w}w`).join(", ");
@@ -10,30 +10,39 @@ const PORT = (ext: string) =>
     .join(", ");
 const WIDE = "(min-width: 64rem) and (min-aspect-ratio: 1/1)";
 
+const Aqueduct = ({ lead = false }) => (
+  <>
+    <source media={WIDE} type="image/avif" srcSet={LAND("avif")} sizes="100vw" />
+    <source media={WIDE} type="image/webp" srcSet={LAND("webp")} sizes="100vw" />
+    <source type="image/avif" srcSet={PORT("avif")} sizes="122vw" />
+    <img
+      src="/images/home/aqueduct-portrait-960.webp"
+      srcSet={PORT("webp")}
+      sizes="122vw"
+      width={1512}
+      height={1236}
+      alt=""
+      fetchPriority={lead ? "high" : undefined}
+      decoding="async"
+    />
+  </>
+);
+
 export default function Hero() {
   return (
-    <section className="hero on-purple">
-      <HeroSky />
+    <HeroMotion>
       <div className="hero-stone" aria-hidden>
         <div className="hero-rise">
-          <picture>
-            <source media={WIDE} type="image/avif" srcSet={LAND("avif")} sizes="100vw" />
-            <source media={WIDE} type="image/webp" srcSet={LAND("webp")} sizes="100vw" />
-            <source type="image/avif" srcSet={PORT("avif")} sizes="122vw" />
-            <img
-              src="/images/home/aqueduct-portrait-960.webp"
-              srcSet={PORT("webp")}
-              sizes="122vw"
-              width={1512}
-              height={1236}
-              alt=""
-              fetchPriority="high"
-              decoding="async"
-            />
+          <picture className="hero-build">
+            <Aqueduct lead />
           </picture>
-          <span className="hero-key" />
-          <span className="hero-key" />
-          <span className="hero-key" />
+          <div className="hero-weather">
+            <span className="hero-cloud" />
+          </div>
+          <div className="hero-slot" />
+          <picture className="hero-keystone">
+            <Aqueduct />
+          </picture>
         </div>
       </div>
       <div className="wrap hero-copy">
@@ -45,19 +54,28 @@ export default function Hero() {
             <span>for the Verifiable Internet</span>
           </span>
         </h1>
-        <p className="mt-5 max-w-[27rem] text-[1.0625rem] leading-relaxed lg:mt-7 lg:text-lg">
-          Build your own trust ecosystem on open standards, or join one. Give
-          services and AI agents credentials anyone can check.
+        <p className="hero-in hero-lead mt-5 max-w-[27rem] text-pretty leading-relaxed lg:mt-7 lg:max-w-[30rem] lg:text-[1.0625rem]">
+          <span className="hero-point">
+            Check who is really behind a&nbsp;message, a&nbsp;service or an AI
+            agent before you answer.
+          </span>{" "}
+          Governments and organisations set their own rules. A&nbsp;public
+          registry keeps the record.
         </p>
-        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 lg:mt-8">
+        <div className="hero-in hero-actions mt-6 flex items-center gap-x-4 whitespace-nowrap min-[22.5rem]:gap-x-6 lg:mt-8">
           <Link href="/contact" className="btn btn-paper">
             Talk to us
           </Link>
-          <a href={LINKS.docs} className="link py-2.5">
-            Read the docs
+          <a href="#messages" className="link py-2.5">
+            See it work
           </a>
+          <HeroPause className="hero-pause-row" />
         </div>
+        <p className="hero-in hero-note mt-4 text-balance text-[0.9375rem]">
+          Open source. Running on a public test network.
+        </p>
       </div>
-    </section>
+      <HeroSky />
+    </HeroMotion>
   );
 }

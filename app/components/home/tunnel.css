@@ -1,0 +1,220 @@
+.tun {
+  --tun-gap: 1.5rem;
+  position: relative;
+}
+@media (max-width: 39.99rem) and (min-height: 44rem) {
+  .tun {
+    --tun-gap: 3.5rem;
+  }
+}
+.tun-steps {
+  display: grid;
+  gap: 2rem;
+  margin-top: 3rem;
+}
+.tun-body {
+  padding-block: 4rem;
+}
+.tun-close {
+  margin-top: 3rem;
+}
+.tun-stage {
+  position: relative;
+  overflow: hidden;
+  height: 90vh;
+  height: 90svh;
+}
+.tun-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.tun-foot {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  padding: 0 1.25rem var(--tun-gap);
+  text-align: center;
+  color: var(--color-paper);
+}
+.tun-lines {
+  display: grid;
+  align-items: end;
+}
+.tun-lines p {
+  grid-area: 1 / 1;
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+.tun-lines .tun-answer {
+  font-size: 1.75rem;
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--color-aubergine);
+}
+.tun-canvas[data-ready="false"] + .tun-foot .tun-answer {
+  color: inherit;
+}
+.tun-arch {
+  display: block;
+  width: 60px;
+  height: 41.25px;
+  overflow: visible;
+  fill: var(--color-lilac);
+}
+
+@media (min-width: 40rem) {
+  .tun-steps {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2.5rem;
+  }
+  .tun-lines p {
+    font-size: 1.25rem;
+  }
+  .tun-lines .tun-answer {
+    font-size: 2rem;
+  }
+}
+@media (min-width: 64rem) {
+  .tun-steps {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .tun-body {
+    padding-block: 6rem;
+  }
+}
+
+@media (max-height: 50rem) and (orientation: landscape) {
+  .tun {
+    --tun-gap: 0.75rem;
+  }
+  .tun-foot {
+    gap: 0.5rem;
+  }
+}
+@media (max-height: 38rem) and (orientation: landscape) {
+  .tun {
+    --tun-gap: 0.625rem;
+  }
+  .tun-arch {
+    display: none;
+  }
+  .tun-lines p {
+    font-size: 1rem;
+  }
+  .tun-lines .tun-answer {
+    font-size: 1.375rem;
+  }
+}
+
+@media (scripting: none) {
+  .tun {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+  .tun-stage {
+    height: auto;
+    aspect-ratio: 16 / 9;
+    max-height: 90vh;
+    background: url("/images/home/arcade-1600.avif") center / cover;
+  }
+  .tun-canvas,
+  .tun-foot {
+    display: none;
+  }
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: reduce) {
+  .tun-close {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .tun-arch,
+  .tun-lines p:not(.tun-answer) {
+    display: none;
+  }
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .tun {
+    height: 540vh;
+  }
+  .tun-body {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .tun-stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+  }
+  .tun-canvas {
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+  .tun-canvas[data-ready="true"] {
+    opacity: 1;
+  }
+  .tun-foot {
+    padding-bottom: calc(100vh - 100svh + var(--tun-gap));
+  }
+  .tun-lines p {
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+  .tun-lines p[data-on="true"] {
+    opacity: 1;
+    transition: opacity 0.25s ease 0.12s;
+  }
+  .tun-lines .tun-answer {
+    transform: translateY(14px);
+    transition:
+      opacity 0.2s ease,
+      transform 0.2s ease;
+  }
+  .tun-lines .tun-answer[data-on="true"] {
+    transform: none;
+    transition:
+      opacity 0.4s ease,
+      transform 0.6s var(--ease-out);
+  }
+  .tun-arch {
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+  .tun-arch[data-on="true"] {
+    opacity: 1;
+    transition: opacity 0.25s ease 0.12s;
+  }
+  .tun-stone {
+    opacity: 0.24;
+  }
+  .tun-stone[data-on="true"] {
+    opacity: 1;
+  }
+  .tun-stone[data-new="true"] {
+    transform: translateY(-9px);
+    opacity: 0;
+    transition: none 0.2s;
+  }
+  .tun-arch[data-on="true"] .tun-stone[data-new="true"] {
+    transform: none;
+    opacity: 1;
+    transition:
+      opacity 0.2s ease 0.3s,
+      transform 0.5s var(--ease-out) 0.3s;
+  }
+}

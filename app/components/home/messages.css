@@ -1,0 +1,371 @@
+.msg {
+  --msg-crop: 50% 12%;
+  position: relative;
+  overflow: clip;
+  scroll-margin-top: 0;
+}
+.msg-photo {
+  height: 17rem;
+}
+.msg-body {
+  padding: 1.75rem 1.25rem 3.5rem;
+}
+.msg-title {
+  max-width: 51.25rem;
+}
+.msg-lead {
+  max-width: 37.5rem;
+  margin-top: 1rem;
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+.msg-cards {
+  display: grid;
+  gap: 1.75rem;
+  margin-top: 1.75rem;
+  padding: 0 10px 12px 0;
+  list-style: none;
+}
+.msg-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  border-radius: 6px;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.25s var(--ease-out);
+}
+.msg-card:active {
+  transform: scale(0.985);
+}
+.msg-card:focus-visible {
+  outline: 3px solid transparent;
+}
+.msg-card:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: -7px -17px -19px -7px;
+  border: 3px solid var(--color-ink);
+  border-radius: 10px;
+  box-shadow: 0 0 0 3px var(--color-bg);
+  pointer-events: none;
+}
+.msg .k-front::after {
+  content: "";
+  position: absolute;
+  top: 19px;
+  right: 14px;
+  width: 22px;
+  height: 22px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22' fill='none' stroke='%235f29d6' stroke-width='1.8'%3E%3Cpath d='M18.5 9A8 8 0 0 0 4 7M3.5 13A8 8 0 0 0 18 15M3.8 2.5V7.300H8.600M18.200 19.5V14.700H13.400'/%3E%3C/svg%3E")
+    0 50% / 22px 22px no-repeat;
+}
+.msg-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 2rem;
+  min-height: 7.5rem;
+  margin-top: 1.5rem;
+}
+.msg-line {
+  font-size: 1.75rem;
+  line-height: 1.15;
+}
+.msg-back {
+  min-height: 2.75rem;
+  cursor: pointer;
+}
+.msg-back[data-shown="false"] {
+  visibility: hidden;
+}
+.msg-foot {
+  display: grid;
+  gap: 0.75rem 3rem;
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color-rule);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+.msg-foot .text-muted {
+  font-size: 0.9375rem;
+}
+
+.msg .k-seal circle,
+.msg .k-seal-l,
+.msg .k-seal-r,
+.msg .k-seal-ticks {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+}
+
+@media (min-width: 48rem) {
+  .msg {
+    --msg-crop: 49% 50%;
+    display: grid;
+    grid-template-columns: var(--msg-photo-w, 32vw) minmax(0, 1fr);
+  }
+  .msg-photo {
+    position: relative;
+    height: 100%;
+  }
+  .msg-photo img {
+    position: absolute;
+    inset: 0;
+  }
+  .msg-body {
+    padding: 3rem 2rem 3rem 2.25rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .msg {
+    --msg-photo-w: min(49vw - 236px, 33vw);
+    --card-w: clamp(170px + 6.55vw, 16.67vw, 340px);
+    --msg-crop: 50% 50%;
+    --from-x: -45%;
+    --from-y: 42%;
+  }
+  .msg-body {
+    max-width: 82rem;
+    padding: clamp(3rem, 4.6vw, 5.5rem) clamp(2.25rem, 3.4vw, 5rem) 2.75rem
+      clamp(2.75rem, 4.45vw, 5rem);
+  }
+  .msg-lead {
+    margin-top: 1.375rem;
+  }
+  .msg-cards {
+    display: flex;
+    justify-content: space-between;
+    margin-top: clamp(3rem, 3.6vw, 3.75rem);
+    margin-left: calc(-2.5rem - clamp(2.75rem, 4.45vw, 5rem));
+    padding: 0 1.25rem 0 0;
+  }
+  .msg-slot {
+    --tilt: -3deg;
+    position: relative;
+    z-index: calc(3 - var(--i));
+    width: var(--card-w);
+    transform: translateY(var(--drop, 0)) rotate(var(--tilt));
+  }
+  .msg-slot:nth-child(2) {
+    --tilt: 1.5deg;
+    --drop: -8px;
+  }
+  .msg-slot:nth-child(3) {
+    --tilt: -1deg;
+    --drop: -16px;
+  }
+  .msg-card {
+    width: var(--card-w);
+  }
+  .msg .k-card-kind,
+  .msg .k-card-message,
+  .msg .k-card-note {
+    font-size: max(5.9cqw, 15px);
+  }
+  .msg .k-front::after {
+    content: "Turn over";
+    top: auto;
+    right: 0;
+    bottom: 5.5cqw;
+    left: 0;
+    width: max-content;
+    height: 24px;
+    margin-inline: auto;
+    padding-left: 30px;
+    font: 600 max(5.7cqw, 15px) / 24px var(--font-sans);
+    color: #5f29d6;
+  }
+  .msg-status {
+    flex-wrap: nowrap;
+    min-height: 4rem;
+    margin-top: 1.5rem;
+  }
+  .msg-line {
+    font-size: clamp(1.625rem, 1rem + 1vw, 2.25rem);
+  }
+  .msg-back {
+    flex: none;
+  }
+  .msg-foot {
+    grid-template-columns: 1fr 1fr;
+    margin-top: 0.75rem;
+  }
+}
+
+@media (max-width: 63.99rem) {
+  .msg .k-back {
+    display: grid;
+    align-items: center;
+  }
+  .msg .k-back .k-seal {
+    top: calc(50% - 40px);
+  }
+  .msg .k-back .k-card-text {
+    padding-block: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .msg-slot {
+    transition:
+      transform 0.9s var(--ease-out),
+      opacity 0s;
+    transition-delay: calc(var(--i) * 180ms);
+  }
+  .msg[data-ready="true"][data-step="0"] .msg-slot {
+    transform: translateY(calc(var(--i) * 10px + 10px));
+  }
+  .msg-line {
+    animation: msg-line 0.5s var(--ease-out);
+  }
+  @keyframes msg-line {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+
+  .msg .k-seal circle,
+  .msg .k-seal > path,
+  .msg .k-seal-l,
+  .msg .k-seal-r,
+  .msg .k-seal-ticks {
+    transition: transform 0.2s ease-out;
+  }
+  .msg [aria-pressed="true"] .k-seal circle,
+  .msg [aria-pressed="true"] .k-seal > path {
+    transition: transform 0.32s var(--ease-out) 0.5s;
+  }
+  .msg [data-seal="none"] [aria-pressed="false"] .k-seal circle {
+    transform: rotate(-70deg);
+  }
+  .msg [data-seal="none"] [aria-pressed="true"] .k-seal circle {
+    transition: transform 1.4s var(--ease-out) 0.3s;
+  }
+  .msg [data-seal="real"] [aria-pressed="false"] .k-seal circle,
+  .msg [data-seal="real"] [aria-pressed="false"] .k-seal > path {
+    transform: scale(1.25);
+  }
+  .msg [data-seal="real"] .k-seal > path {
+    transform-box: view-box;
+    transform-origin: 50% 50%;
+  }
+  .msg [data-seal="real"] [aria-pressed="false"] .k-seal-ticks {
+    transform: rotate(-16deg) scale(0.86);
+  }
+  .msg [aria-pressed="true"] .k-seal-ticks {
+    transition: transform 0.7s var(--ease-out) 0.68s;
+  }
+  .msg [aria-pressed="true"] .k-seal-l,
+  .msg [aria-pressed="true"] .k-seal-r {
+    transition: transform 0.6s var(--ease-out) 0.55s;
+  }
+}
+.msg [aria-pressed="true"] .k-seal-l {
+  transform: translate(-3px, 1px) rotate(-4deg);
+}
+.msg [aria-pressed="true"] .k-seal-r {
+  transform: translate(3px, -1px) rotate(4deg);
+}
+
+@media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+  .msg[data-ready="true"][data-step="0"] .msg-slot {
+    opacity: 0;
+    transform: translate(calc(var(--from-x) - var(--i) * 128%), var(--from-y)) scale(0.06) rotate(-14deg);
+    transition: none;
+  }
+  .msg[data-step="5"] .msg-slot {
+    transition-delay: 0s;
+  }
+}
+@media (min-width: 64rem) {
+  .msg[data-step="5"] [data-seal="real"] {
+    --tilt: 0deg;
+    --drop: -26px;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .msg-card:hover {
+    transform: translateY(-8px);
+  }
+  .msg-card:hover .k-card[data-flipped="false"] .k-card-in {
+    --k-turn: 20deg;
+  }
+  .msg-card:hover .k-card[data-flipped="true"] .k-card-in {
+    --k-turn: 162deg;
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: reduce) {
+  .msg-card:hover {
+    transform: none;
+  }
+  .msg-card:hover .k-card[data-flipped="false"] .k-card-in {
+    --k-turn: 0deg;
+  }
+  .msg-card:hover .k-card[data-flipped="true"] .k-card-in {
+    --k-turn: 180deg;
+  }
+}
+
+@media (scripting: none) {
+  .msg.msg .msg-slot [aria-pressed] .k-seal > * {
+    transform: none;
+  }
+  .msg .k-card {
+    height: auto;
+    aspect-ratio: auto;
+  }
+  .msg .k-card[data-flipped] .k-card-in {
+    display: grid;
+    gap: 1.5rem;
+    transform: none;
+  }
+  .msg .k-card .k-face {
+    position: relative;
+    inset: auto;
+    grid-area: auto;
+    transform: none;
+  }
+  .msg .k-front::after,
+  .msg-back {
+    display: none;
+  }
+}
+@media (scripting: none) and (min-width: 64rem) {
+  .msg .k-card .k-face {
+    aspect-ratio: 264 / 372;
+  }
+}
+@media (min-width: 80rem) {
+  .msg {
+    --msg-crop: 62% 50%;
+    --from-x: -62%;
+    --from-y: 23%;
+  }
+}
+@media (min-width: 64rem) and (max-height: 50rem) {
+  .msg {
+    --card-w: 13.75rem;
+  }
+  .msg-body {
+    padding-top: 2.25rem;
+  }
+  .msg-title {
+    font-size: 3.25rem;
+  }
+  .msg-lead {
+    margin-top: 0.875rem;
+  }
+  .msg-cards {
+    margin-top: 2.5rem;
+  }
+  .msg-status {
+    margin-top: 0.75rem;
+  }
+}
