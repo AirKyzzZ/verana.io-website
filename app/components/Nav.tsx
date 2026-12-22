@@ -77,12 +77,12 @@ export default function Nav() {
               </li>
             ))}
           </ul>
-          <Link
-            href="/contact"
+          <a
+            href={LINKS.docs}
             className="nav-link hidden text-[0.9375rem] font-semibold lg:block"
           >
-            Talk to us
-          </Link>
+            Read the docs
+          </a>
           <button
             type="button"
             aria-label={open ? "Close menu" : "Open menu"}
@@ -99,7 +99,7 @@ export default function Nav() {
 
       <div id="menu" className="menu on-purple lg:hidden" data-open={open} inert={!open}>
         <ul className="flex flex-col">
-          {[...NAV, { href: "/contact", label: "Talk to us" }].map((item, i) => (
+          {NAV.map((item, i) => (
             <li key={item.href} style={{ "--i": i } as React.CSSProperties}>
               <Link
                 href={item.href}
@@ -112,7 +112,7 @@ export default function Nav() {
           ))}
           <li
             className="mt-8 flex flex-wrap gap-x-8 gap-y-2"
-            style={{ "--i": 7 } as React.CSSProperties}
+            style={{ "--i": 6 } as React.CSSProperties}
           >
             <a href={LINKS.docs} className="link py-2">
               Read the docs

@@ -361,3 +361,9 @@
     display: none;
   }
 }
+
+@media (max-width: 22.49rem) {
+  .hero-actions .btn {
+    padding-inline: 0.85rem;
+  }
+}

@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { LINKS } from "../../lib/site";
 import "./closing.css";
 import { useTimeline } from "./kit/use-timeline";
@@ -47,18 +46,19 @@ export default function Closing() {
       <div className="wrap close-copy">
         <h2 className="display giant close-title">Build on it</h2>
         <p className="close-lead">
-          Tell us what your organisation needs to prove, or start today from the docs and
-          the <span className="whitespace-nowrap">open-source</span> code.
+          Start today from the docs and the{" "}
+          <span className="whitespace-nowrap">open-source</span> code, or ask the community
+          on Discord.
         </p>
         <div className="close-actions">
-          <Link href="/contact" className="btn btn-paper">
-            Talk to us
-          </Link>
-          <a href={LINKS.docs} className="link py-2.5">
+          <a href={LINKS.docs} className="btn btn-paper">
             Read the docs
           </a>
           <a href={LINKS.github} className="link py-2.5">
             GitHub
+          </a>
+          <a href={LINKS.discord} className="link py-2.5">
+            Discord
           </a>
         </div>
       </div>

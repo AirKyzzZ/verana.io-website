@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { LINKS } from "../../lib/site";
 import HeroSky, { HeroMotion, HeroPause } from "./HeroSky";
 import "./hero.css";
 
@@ -62,10 +62,10 @@ export default function Hero() {
           Governments and organisations set their own rules. A&nbsp;public
           registry keeps the record.
         </p>
-        <div className="hero-in hero-actions mt-6 flex items-center gap-x-4 whitespace-nowrap min-[22.5rem]:gap-x-6 lg:mt-8">
-          <Link href="/contact" className="btn btn-paper">
-            Talk to us
-          </Link>
+        <div className="hero-in hero-actions mt-6 flex items-center gap-x-3 whitespace-nowrap min-[22.5rem]:gap-x-6 lg:mt-8">
+          <a href={LINKS.docs} className="btn btn-paper">
+            Read the docs
+          </a>
           <a href="#messages" className="link py-2.5">
             See it work
           </a>
