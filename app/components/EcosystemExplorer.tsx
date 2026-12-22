@@ -1,374 +1,306 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {
-  faSitemap,
-  faServer,
-  faRobot,
-  faUsers,
-  faStamp,
-  faCertificate,
-  faMagnifyingGlass,
-  faChevronLeft,
-  faChevronRight,
-  faHandPointer,
-  faCircleInfo,
-} from "@fortawesome/free-solid-svg-icons";
-import type { IconDefinition } from "@fortawesome/fontawesome-svg-core";
-import Glyph from "./Glyph";
+import { useEffect, useRef, useState } from "react";
+import "./ecosystems/explorer.css";
+import { Emblem } from "./home/kit/Emblem";
+import { Keystone } from "./home/kit/Keystone";
+import { useTabKeys } from "./ecosystems/use-tabs";
 import {
   EXPLORER_FIXTURES,
+  type ExplorerEdge,
   type ExplorerFixture,
   type ExplorerNode,
-  type ExplorerEdge,
-  type NodeKind,
-  type EdgeRole,
 } from "../lib/explorer";
 
-// Interactive graph of the two worked examples (spec-v2 §3.2). Click a node
-// to see what it holds, issues, and verifies; click an edge to see what that
-// relationship means; or take the guided tour. The detail panel carries the
-// full text, so the SVG stays decorative-plus and keyboard users get
-// everything through focusable nodes and the tour.
+type Selection = { type: "node" | "edge"; id: string } | null;
 
-// Same icons and colors as the participant tree above the explorer.
-const KIND_ICON: Record<NodeKind, IconDefinition> = {
-  ecosystem: faSitemap,
-  grantor: faCertificate,
-  issuer: faStamp,
-  verifier: faMagnifyingGlass,
-  service: faServer,
-  agent: faRobot,
-  people: faUsers,
-};
+const line = (edge: ExplorerEdge) =>
+  `M${edge.path.map(([x, y]) => `${x * 100} ${y * 100}`).join("L")}`;
 
-const KIND_COLOR: Record<NodeKind, string> = {
-  ecosystem: "var(--color-primary)",
-  grantor: "var(--color-primary)",
-  issuer: "var(--color-accent)",
-  verifier: "var(--color-accent)",
-  service: "var(--color-accent)",
-  agent: "var(--color-accent)",
-  people: "var(--color-success)",
-};
+function heading(edge: ExplorerEdge) {
+  const [[ax, ay], [bx, by]] = edge.path.slice(-2);
+  if (ax === bx) return by > ay ? "down" : "up";
+  return bx > ax ? "right" : "left";
+}
 
-const ROLE_COLOR: Record<EdgeRole, string> = {
-  holder: "var(--color-success)",
-  issuer: "var(--color-primary)",
-  verifier: "var(--color-accent)",
-  accredits: "var(--color-primary)",
-  controls: "var(--color-muted)",
-};
-
-type Selection =
-  | { kind: "none" }
-  | { kind: "node"; node: ExplorerNode }
-  | { kind: "edge"; edge: ExplorerEdge };
-
-function EdgeLine({
-  edge,
+function Facade({
   fixture,
-  dim,
-  onSelect,
+  lit,
+  edges,
+  slips,
+  chosen,
+  onPick,
 }: {
-  edge: ExplorerEdge;
   fixture: ExplorerFixture;
-  dim: boolean;
-  onSelect: () => void;
+  lit: Set<string>;
+  edges: ExplorerEdge[];
+  slips: boolean;
+  chosen: string | null;
+  onPick: (node: ExplorerNode) => void;
 }) {
-  const a = fixture.nodes.find((n) => n.id === edge.from)!;
-  const b = fixture.nodes.find((n) => n.id === edge.to)!;
-  const t = edge.labelT ?? 0.5;
-  const midX = a.x + (b.x - a.x) * t;
-  const midY = a.y + (b.y - a.y) * t;
-  const color = ROLE_COLOR[edge.role];
   return (
-    <g
-      role="button"
-      tabIndex={0}
-      aria-label={`${edge.label}: ${edge.caption}`}
-      className="cursor-pointer outline-none"
-      opacity={dim ? 0.18 : 1}
-      onClick={onSelect}
-      onKeyDown={(e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          onSelect();
-        }
-      }}
-    >
-      <line
-        x1={a.x}
-        y1={a.y}
-        x2={b.x}
-        y2={b.y}
-        stroke={color}
-        strokeWidth={1.5}
-        strokeDasharray={edge.role === "controls" ? "5 4" : undefined}
-        opacity={0.55}
-      />
-      {/* wider invisible hit area */}
-      <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="transparent" strokeWidth={14} />
-      {!edge.hideLabel ? (
-        <g transform={`translate(${midX}, ${midY})`}>
-          <rect
-            x={-edge.label.length * 3.1 - 6}
-            y={-9}
-            width={edge.label.length * 6.2 + 12}
-            height={18}
-            rx={9}
-            fill="var(--color-surface)"
-            stroke={color}
-            strokeOpacity={0.5}
-          />
-          <text
-            textAnchor="middle"
-            dominantBaseline="central"
-            fontSize={9.5}
-            fontFamily="var(--font-mono)"
-            fill="var(--color-ink)"
-          >
-            {edge.label}
-          </text>
-        </g>
-      ) : null}
-    </g>
-  );
-}
-
-function NodeShape({
-  node,
-  dim,
-  selected,
-  onSelect,
-}: {
-  node: ExplorerNode;
-  dim: boolean;
-  selected: boolean;
-  onSelect: () => void;
-}) {
-  const color = KIND_COLOR[node.kind];
-  const r = node.kind === "ecosystem" ? 34 : 27;
-  return (
-    <g
-      role="button"
-      tabIndex={0}
-      aria-label={`${node.label}${node.sub ? `, ${node.sub}` : ""}`}
-      className="cursor-pointer outline-none"
-      opacity={dim ? 0.22 : 1}
-      onClick={onSelect}
-      onKeyDown={(e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          onSelect();
-        }
-      }}
-    >
-      <circle
-        cx={node.x}
-        cy={node.y}
-        r={r + 4}
-        fill={color}
-        opacity={selected ? 0.28 : 0.12}
-      />
-      <circle
-        cx={node.x}
-        cy={node.y}
-        r={r}
-        fill="var(--color-surface)"
-        stroke={color}
-        strokeWidth={selected ? 2.5 : 1.5}
-      />
-      <Glyph
-        icon={KIND_ICON[node.kind]}
-        cx={node.x}
-        cy={node.y}
-        size={node.kind === "ecosystem" ? 24 : 20}
-        color={color}
-      />
-      {/* surface-colored halo keeps labels readable where edges pass under */}
-      <text
-        x={node.x}
-        y={node.y + r + 16}
-        textAnchor="middle"
-        fontSize={12}
-        fontWeight={600}
-        fontFamily="var(--font-display)"
-        fill="var(--color-ink)"
-        stroke="var(--color-surface)"
-        strokeWidth={4}
-        paintOrder="stroke"
-      >
-        {node.label}
-      </text>
-      {node.sub ? (
-        <text
-          x={node.x}
-          y={node.y + r + 30}
-          textAnchor="middle"
-          fontSize={9.5}
-          fontFamily="var(--font-mono)"
-          fill="var(--color-muted)"
-          stroke="var(--color-surface)"
-          strokeWidth={3}
-          paintOrder="stroke"
-        >
-          {node.sub}
-        </text>
-      ) : null}
-    </g>
-  );
-}
-
-export default function EcosystemExplorer() {
-  const [fixtureId, setFixtureId] = useState(EXPLORER_FIXTURES[0].id);
-  const [selection, setSelection] = useState<Selection>({ kind: "none" });
-  const [step, setStep] = useState<number | null>(null);
-
-  const fixture = useMemo(
-    () => EXPLORER_FIXTURES.find((f) => f.id === fixtureId)!,
-    [fixtureId]
-  );
-
-  const focus = step !== null ? new Set(fixture.steps[step].focus) : null;
-
-  function pick(sel: Selection) {
-    setStep(null);
-    setSelection(sel);
-  }
-
-  function switchFixture(id: string) {
-    setFixtureId(id);
-    setSelection({ kind: "none" });
-    setStep(null);
-  }
-
-  return (
-    <div className="card overflow-hidden">
-      {/* fixture tabs + tour controls */}
-      <div className="flex flex-wrap items-center gap-2 border-b border-rule bg-surface-2 px-4 py-3">
-        {EXPLORER_FIXTURES.map((f) => (
+    <div className="ecox-facade">
+      <div className="ecox-floors">
+        <svg viewBox="0 0 400 400" preserveAspectRatio="none" className="ecox-lines" aria-hidden>
+          {edges.map((edge) => (
+            <path key={edge.id} d={line(edge)} vectorEffect="non-scaling-stroke" />
+          ))}
+        </svg>
+        {fixture.nodes.map((node) => (
           <button
-            key={f.id}
+            key={node.id}
             type="button"
-            onClick={() => switchFixture(f.id)}
-            className={`rounded-full border px-3 py-1 font-mono text-xs transition-colors ${
-              f.id === fixtureId
-                ? "border-primary text-ink"
-                : "border-rule text-muted hover:text-ink"
-            }`}
+            className="ecox-door"
+            data-lit={lit.has(node.id)}
+            aria-pressed={chosen === node.id}
+            style={{ "--x": node.x, "--row": node.row } as React.CSSProperties}
+            onClick={() => onPick(node)}
           >
-            {f.name}
+            <span className="ecox-window">
+              <span className="ecox-pane">
+                <Emblem name={node.emblem} />
+              </span>
+              <Keystone />
+            </span>
+            <span className="ecox-plaque">
+              <span className="display ecox-name">{node.label}</span>
+              <span className="ecox-sub">{node.sub}</span>
+            </span>
           </button>
         ))}
-        <div className="ml-auto flex items-center gap-2">
+        {edges.map((edge) => {
+          const [x, y] = edge.path[edge.path.length - 1];
+          return (
+            <i
+              key={edge.id}
+              aria-hidden
+              className="ecox-tip"
+              data-to={heading(edge)}
+              style={{ "--x": x, "--y": y } as React.CSSProperties}
+            />
+          );
+        })}
+        {slips
+          ? edges.map((edge) =>
+              edge.slip ? (
+                <span
+                  key={edge.id}
+                  aria-hidden
+                  className="ecox-slip"
+                  data-anchor={edge.slip.anchor}
+                  data-narrow={edge.slip.narrow}
+                  style={{ "--x": edge.slip.x, "--y": edge.slip.y } as React.CSSProperties}
+                >
+                  {edge.slip.text}
+                </span>
+              ) : null
+            )
+          : null}
+      </div>
+    </div>
+  );
+}
+
+function Case({ fixture, active }: { fixture: ExplorerFixture; active: boolean }) {
+  const [step, setStep] = useState(0);
+  const [selection, setSelection] = useState<Selection>(null);
+
+  const name = (id: string) => fixture.nodes.find((n) => n.id === id)?.label ?? id;
+  const node =
+    selection?.type === "node" ? fixture.nodes.find((n) => n.id === selection.id) : undefined;
+  const edge =
+    selection?.type === "edge" ? fixture.edges.find((e) => e.id === selection.id) : undefined;
+
+  const focus = fixture.steps[step].focus;
+  const edges = edge
+    ? [edge]
+    : fixture.edges.filter((e) =>
+        node ? e.from === node.id || e.to === node.id : focus.includes(e.id)
+      );
+  const lit = new Set(
+    selection
+      ? [...(node ? [node.id] : []), ...edges.flatMap((e) => [e.from, e.to])]
+      : focus
+  );
+
+  const story = useRef<HTMLDivElement>(null);
+  const follow = useRef(false);
+  const read = (next: Selection) => {
+    follow.current = true;
+    setSelection(next);
+  };
+
+  useEffect(() => {
+    const el = story.current;
+    if (!el || !follow.current) return;
+    follow.current = false;
+    el.focus({ preventScroll: true });
+    if (el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: "start" });
+  }, [selection]);
+
+  const visit = (next: number) => {
+    setSelection(null);
+    setStep(next);
+  };
+
+  return (
+    <div
+      role="tabpanel"
+      id={`ecox-${fixture.id}`}
+      aria-labelledby={`ecox-tab-${fixture.id}`}
+      className="ecox-case"
+      data-active={active}
+    >
+      <div className="ecox-side">
+        <p className="ecox-intro">{fixture.intro}</p>
+        <div ref={story} tabIndex={-1} className="ecox-story" style={{ outline: "none" }}>
+          {selection ? (
+            <div className="ecox-detail" key={selection.id} aria-live="polite">
+              {node ? (
+                <>
+                  <h3 className="display ecox-detail-name">{node.label}</h3>
+                  <p className="ecox-detail-sub">{node.sub}</p>
+                  <ul className="ecox-facts">
+                    {node.detail.map((d) => (
+                      <li key={d}>{d}</li>
+                    ))}
+                  </ul>
+                  {edges.length ? (
+                    <>
+                      <h4 className="ecox-links-title">Its links</h4>
+                      <ul className="ecox-links">
+                        {edges.map((e) => (
+                          <li key={e.id}>
+                            <button
+                              type="button"
+                              onClick={() => read({ type: "edge", id: e.id })}
+                            >
+                              <span>
+                                <b>{name(e.from)}</b> {e.verb} <b>{name(e.to)}</b>
+                              </span>
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                    </>
+                  ) : null}
+                </>
+              ) : null}
+              {edge ? (
+                <>
+                  <h3 className="display ecox-detail-name">
+                    {name(edge.from)} {edge.verb} {name(edge.to)}
+                  </h3>
+                  <p className="ecox-caption">{edge.caption}</p>
+                </>
+              ) : null}
+              <button type="button" className="link ecox-back" onClick={() => read(null)}>
+                Back to the tour, step {step + 1}
+              </button>
+            </div>
+          ) : (
+            <>
+              <ol className="ecox-steps">
+                {fixture.steps.map((s, i) => (
+                  <li key={s.title} data-active={i === step}>
+                    <button
+                      type="button"
+                      className="ecox-step"
+                      aria-current={i === step ? "step" : undefined}
+                      onClick={() => visit(i)}
+                    >
+                      <span className="ecox-step-n">{i + 1}</span>
+                      <span className="display ecox-step-title">{s.title}</span>
+                    </button>
+                    <p className="ecox-caption">{s.caption}</p>
+                  </li>
+                ))}
+              </ol>
+              <p className="sr-only" aria-live="polite">
+                {fixture.steps[step].caption}
+              </p>
+            </>
+          )}
+        </div>
+        <div className="ecox-tour">
           <button
             type="button"
-            onClick={() => {
-              setSelection({ kind: "none" });
-              setStep((s) =>
-                s === null ? 0 : (s - 1 + fixture.steps.length) % fixture.steps.length
-              );
-            }}
-            aria-label="Previous tour step"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-rule text-muted hover:text-ink"
+            className="ecox-arrow"
+            aria-label="Previous step"
+            onClick={() => visit((step - 1 + fixture.steps.length) % fixture.steps.length)}
           >
-            <FontAwesomeIcon icon={faChevronLeft} className="h-3 w-3" />
+            <svg viewBox="0 0 24 24" aria-hidden>
+              <path d="M21 12H4M11 5l-7 7 7 7" />
+            </svg>
           </button>
-          <span className="font-mono text-xs text-muted">
-            {step === null ? "guided tour" : `${step + 1} / ${fixture.steps.length}`}
+          <span>
+            Step {step + 1} of {fixture.steps.length}
           </span>
           <button
             type="button"
-            onClick={() => {
-              setSelection({ kind: "none" });
-              setStep((s) => (s === null ? 0 : (s + 1) % fixture.steps.length));
-            }}
-            aria-label="Next tour step"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-rule text-muted hover:text-ink"
+            className="ecox-arrow"
+            aria-label="Next step"
+            onClick={() => visit((step + 1) % fixture.steps.length)}
           >
-            <FontAwesomeIcon icon={faChevronRight} className="h-3 w-3" />
+            <svg viewBox="0 0 24 24" aria-hidden>
+              <path d="M3 12h17M13 5l7 7-7 7" />
+            </svg>
           </button>
         </div>
       </div>
-
-      {/* graph */}
-      <div className="overflow-x-auto">
-        <svg
-          viewBox="0 0 900 540"
-          className="h-auto w-full min-w-[640px]"
-          aria-label={`${fixture.name} ecosystem graph`}
-        >
-          {fixture.edges.map((e) => (
-            <EdgeLine
-              key={e.id}
-              edge={e}
-              fixture={fixture}
-              dim={focus !== null && !focus.has(e.id)}
-              onSelect={() => pick({ kind: "edge", edge: e })}
-            />
-          ))}
+      <Facade
+        fixture={fixture}
+        lit={lit}
+        edges={edges}
+        slips={!node}
+        chosen={node?.id ?? null}
+        onPick={(n) => setSelection({ type: "node", id: n.id })}
+      />
+      <noscript>
+        <dl className="ecox-plain">
           {fixture.nodes.map((n) => (
-            <NodeShape
-              key={n.id}
-              node={n}
-              dim={focus !== null && !focus.has(n.id)}
-              selected={selection.kind === "node" && selection.node.id === n.id}
-              onSelect={() => pick({ kind: "node", node: n })}
-            />
+            <div key={n.id}>
+              <dt>
+                <span className="display">{n.label}</span> {n.sub}
+              </dt>
+              <dd>{n.detail.join(" ")}</dd>
+            </div>
           ))}
-        </svg>
-      </div>
+        </dl>
+      </noscript>
+    </div>
+  );
+}
 
-      {/* detail panel */}
-      <div className="border-t border-rule px-5 py-4" aria-live="polite">
-        {step !== null ? (
-          <p className="text-sm text-muted">
-            <FontAwesomeIcon
-              icon={faCircleInfo}
-              className="mr-2 h-3.5 w-3.5 text-accent"
-            />
-            {fixture.steps[step].caption}
-          </p>
-        ) : selection.kind === "node" ? (
-          <div>
-            <p className="flex items-center gap-2 font-semibold text-ink">
-              <FontAwesomeIcon
-                icon={KIND_ICON[selection.node.kind]}
-                className="h-3.5 w-3.5"
-              />
-              {selection.node.label}
-              {selection.node.sub ? (
-                <span className="font-mono text-xs font-normal text-muted">
-                  {selection.node.sub}
-                </span>
-              ) : null}
-            </p>
-            <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-muted">
-              {selection.node.detail.map((d) => (
-                <li key={d}>{d}</li>
-              ))}
-            </ul>
-          </div>
-        ) : selection.kind === "edge" ? (
-          <div>
-            <p className="font-mono text-xs uppercase tracking-wider text-muted">
-              {selection.edge.role} · {selection.edge.label}
-            </p>
-            <p className="mt-2 text-sm text-muted">{selection.edge.caption}</p>
-          </div>
-        ) : (
-          <p className="text-sm text-muted">
-            <FontAwesomeIcon
-              icon={faHandPointer}
-              className="mr-2 h-3.5 w-3.5"
-            />
-            {fixture.intro} Click any node or edge, or use the arrows for the
-            guided tour.
-          </p>
-        )}
+export function EcosystemExplorer() {
+  const [active, setActive] = useState(0);
+  const { tabs, onKeyDown } = useTabKeys(EXPLORER_FIXTURES.length, active, setActive);
+
+  return (
+    <div className="ecox">
+      <div className="ecox-tabs" role="tablist" aria-label="Worked examples" onKeyDown={onKeyDown}>
+        {EXPLORER_FIXTURES.map((fixture, i) => (
+          <button
+            key={fixture.id}
+            ref={(el) => {
+              tabs.current[i] = el;
+            }}
+            type="button"
+            role="tab"
+            id={`ecox-tab-${fixture.id}`}
+            aria-selected={i === active}
+            aria-controls={`ecox-${fixture.id}`}
+            tabIndex={i === active ? 0 : -1}
+            className="display ecox-tab"
+            onClick={() => setActive(i)}
+          >
+            {fixture.name} {fixture.verb}
+          </button>
+        ))}
       </div>
+      {EXPLORER_FIXTURES.map((fixture, i) => (
+        <Case key={fixture.id} fixture={fixture} active={i === active} />
+      ))}
     </div>
   );
 }
