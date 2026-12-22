@@ -162,6 +162,14 @@ async function listIndexedDids(): Promise<string[]> {
   return dids;
 }
 
+export function isRootDidOf(did: string, host: string): boolean {
+  const parts = did.split(":");
+  if (parts[0] !== "did") return false;
+  if (parts[1] === "web") return parts.length === 3 && parts[2] === host;
+  if (parts[1] === "webvh") return parts.length === 4 && parts[3] === host;
+  return false;
+}
+
 /**
  * Resolve the service served at the root of `host`: the did:web:{host} or
  * did:webvh:{scid}:{host} DID the indexer knows. A did:webvh changes with
@@ -174,12 +182,7 @@ export async function resolveServiceHost(
   host: string,
   opts: { fresh?: boolean } = {}
 ): Promise<Resolution | null> {
-  const candidates = (await listIndexedDids()).filter((did) => {
-    const parts = did.split(":");
-    if (parts[1] === "web") return parts.length === 3 && parts[2] === host;
-    if (parts[1] === "webvh") return parts.length === 4 && parts[3] === host;
-    return false;
-  });
+  const candidates = (await listIndexedDids()).filter((did) => isRootDidOf(did, host));
   const resolved = await Promise.all(
     candidates.map((did) => resolveDid(did, 30_000, opts).catch(() => null))
   );

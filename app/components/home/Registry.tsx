@@ -1,4 +1,5 @@
 import {
+  isRootDidOf,
   listEcosystems,
   NETWORK_APP_URL,
   NETWORK_NAME,
@@ -39,7 +40,6 @@ const LOOKUP_DEADLINE_MS = 12_000;
 const DRAWER_DEADLINE_MS = 20_000;
 
 const signerOf = (cardId: string) => cardId.split("#")[0];
-const isHost = (did: string, host: string) => did.split(":").at(-1) === host;
 const withoutTag = (name: string) => name.replace(/\s*\((demo|testnet)\)\s*$/i, "");
 
 const text = (value: unknown) =>
@@ -49,7 +49,7 @@ const organisationOf = (r: Resolution) =>
   r.ecsCredentials?.find((c) => c.ecsSchema === "OrganizationCredential");
 
 const confirmedByCouncil = (org: EcsCredential | undefined) =>
-  Boolean(org && isHost(signerOf(org.id), COUNCIL_HOST));
+  Boolean(org && isRootDidOf(signerOf(org.id), COUNCIL_HOST));
 
 const refusal = (r: Resolution) => (r.trusted ? "barred" : "none");
 
@@ -116,7 +116,7 @@ async function readRepairer(r: Resolution, name: string): Promise<Answer> {
   const approval = r.presentations
     .flatMap((p) => p.vtcCredentials ?? [])
     .find(
-      (c) => c.credentialSchemaId === APPROVED_REPAIRER && isHost(signerOf(c.id), IBERIA_HOST)
+      (c) => c.credentialSchemaId === APPROVED_REPAIRER && isRootDidOf(signerOf(c.id), IBERIA_HOST)
     );
   const approved = r.trusted && approval;
   const approver = approval ? signerOf(approval.id) : null;
