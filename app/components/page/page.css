@@ -1,0 +1,226 @@
+@layer components {
+  .p-photo {
+    display: block;
+    overflow: hidden;
+  }
+  .p-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .p-top {
+    position: relative;
+    margin-top: calc(var(--nav-h) * -1);
+    padding-top: var(--nav-h);
+    overflow: hidden;
+  }
+  .p-top-in {
+    padding-block: 3rem 3.5rem;
+  }
+  .p-top-title {
+    font-size: clamp(2.75rem, 1.55rem + 5.1vw, 6.75rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+  .p-top-title span {
+    display: block;
+  }
+  .p-top-intro {
+    max-width: 36rem;
+    margin-top: 1.5rem;
+    font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.375rem);
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+  .p-top-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.5rem;
+    margin-top: 2rem;
+  }
+  .p-top-arch {
+    position: relative;
+    width: min(100%, 26rem);
+    margin: 3rem auto 0;
+    margin-bottom: -3.5rem;
+  }
+  .p-top-arch .p-photo {
+    aspect-ratio: 1 / 1.02;
+    border-radius: 50vw 50vw 0 0;
+  }
+  .p-top-arch .k-key {
+    position: absolute;
+    top: -1.5rem;
+    left: 50%;
+    width: 4.25rem;
+    margin-left: -2.125rem;
+  }
+  .p-top-wide {
+    height: clamp(17rem, 46vw, 46rem);
+  }
+
+  .p-next {
+    display: block;
+    overflow: hidden;
+  }
+  .p-next-in {
+    position: relative;
+    display: grid;
+    gap: 2.5rem;
+    padding-top: 4rem;
+  }
+  .p-next-copy,
+  .p-next-title,
+  .p-next-line {
+    display: block;
+  }
+  .p-next-title {
+    font-size: clamp(2.75rem, 1.55rem + 5.1vw, 6.75rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+  .p-next-line {
+    max-width: 30rem;
+    margin-top: 1.25rem;
+    font-size: 1.125rem;
+    line-height: 1.55;
+  }
+  .p-next-door {
+    display: block;
+    width: min(78%, 20rem);
+    margin-inline: auto;
+  }
+  .p-next-door .p-photo {
+    height: 15rem;
+    border-radius: 50vw 50vw 0 0;
+  }
+  .p-next-arrow {
+    width: 3.5rem;
+    height: auto;
+    grid-row: 2;
+    transition: transform 0.3s var(--ease-out);
+  }
+  .p-next-door {
+    grid-row: 3;
+  }
+
+  @media (min-width: 64rem) {
+    .p-top-in {
+      padding-block: 4.5rem 5rem;
+    }
+    .p-top[data-layout="arch"] .p-top-in {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+      gap: clamp(2rem, 5vw, 6rem);
+      align-items: end;
+      min-height: min(47rem, calc(100svh - var(--nav-h)));
+    }
+    .p-top[data-layout="arch"] .p-top-copy {
+      align-self: center;
+    }
+    .p-top[data-layout="wide"] .p-top-copy {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: 1.5rem clamp(2rem, 5vw, 6rem);
+      align-items: end;
+    }
+    .p-top[data-layout="wide"] .p-top-intro {
+      margin-top: 0;
+    }
+    .p-top[data-layout="wide"] .p-top-actions {
+      grid-column: 2;
+      margin-top: 0;
+    }
+    .p-top-arch {
+      width: 100%;
+      margin: 0 0 -5rem;
+    }
+    .p-top-arch .k-key {
+      top: -2.25rem;
+      width: 6rem;
+      margin-left: -3rem;
+    }
+    .p-next-in {
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto;
+      align-items: end;
+      padding-top: 5rem;
+    }
+    .p-next-copy {
+      padding-bottom: 5rem;
+    }
+    .p-next-door {
+      grid-row: 1;
+      grid-column: 2;
+      width: 100%;
+      max-width: 26rem;
+    }
+    .p-next-door .p-photo {
+      height: 20rem;
+    }
+    .p-next-arrow {
+      grid-row: 1;
+      grid-column: 3;
+      width: 4.5rem;
+      margin-bottom: 5.5rem;
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .p-next:hover .p-next-arrow {
+      transform: translateX(0.75rem);
+    }
+  }
+
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .p-top-title span {
+      animation: p-rise 1s var(--ease-out) both;
+    }
+    .p-top-intro {
+      animation: p-rise 0.9s var(--ease-out) 0.12s both;
+    }
+    .p-top-actions {
+      animation: p-rise 0.9s var(--ease-out) 0.2s both;
+    }
+    .p-top-arch .p-photo {
+      animation: p-open 1.2s var(--ease-in-out) both;
+    }
+    .p-top-arch .k-key {
+      animation: p-drop 0.6s var(--ease-out) 0.95s both;
+    }
+    .p-top-wide img {
+      animation: p-settle 1.6s var(--ease-out) both;
+    }
+  }
+  @keyframes p-rise {
+    from {
+      transform: translateY(1.75rem);
+    }
+  }
+  @keyframes p-open {
+    from {
+      clip-path: inset(38% 18% 0 18% round 50vw 50vw 0 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0 round 50vw 50vw 0 0);
+    }
+  }
+  @keyframes p-drop {
+    from {
+      opacity: 0;
+      transform: translateY(-3rem);
+    }
+  }
+  @keyframes p-settle {
+    from {
+      transform: scale(1.06);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .p-next-arrow {
+      transition: none;
+    }
+  }
+}

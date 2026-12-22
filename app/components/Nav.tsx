@@ -56,7 +56,7 @@ export default function Nav() {
     <>
       <header
         className="site-nav"
-        data-over={open || (pathname === "/" && atTop)}
+        data-over={open || atTop}
         data-hidden={hidden && !open}
       >
         <nav
