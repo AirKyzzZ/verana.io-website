@@ -1,98 +1,128 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faBars, faXmark } from "@fortawesome/free-solid-svg-icons";
+import { usePathname } from "next/navigation";
 import Logo from "./Logo";
-import ThemeToggle from "./ThemeToggle";
 import { LINKS } from "../lib/site";
 
-// The three concept pages are a reading sequence (spec-v2 §1); the numbers
-// make the progression legible.
 const NAV = [
-  { href: "/ecosystems", label: "Ecosystems", seq: "1" },
-  { href: "/identity", label: "Identity", seq: "2" },
-  { href: "/discovery", label: "Discovery", seq: "3" },
+  { href: "/ecosystems", label: "Ecosystems" },
+  { href: "/identity", label: "Identity" },
+  { href: "/discovery", label: "Discovery" },
   { href: "/use-cases", label: "Use cases" },
   { href: "/infrastructure", label: "Build" },
   { href: "/about", label: "About" },
 ];
 
 export default function Nav() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [atTop, setAtTop] = useState(true);
+  const [hidden, setHidden] = useState(false);
+
+  useEffect(() => {
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      setAtTop(y < window.innerHeight * 0.6);
+      if (Math.abs(y - last) < 8) return;
+      setHidden(y > last && y > 160);
+      last = y;
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => setOpen(false), [pathname]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const wide = window.matchMedia("(min-width: 64rem)");
+    const onWide = () => wide.matches && setOpen(false);
+    document.documentElement.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    wide.addEventListener("change", onWide);
+    return () => {
+      document.documentElement.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+      wide.removeEventListener("change", onWide);
+    };
+  }, [open]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-rule bg-bg/85 backdrop-blur">
-      <nav className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-6">
-        <Logo />
-
-        <ul className="ml-6 hidden items-center gap-6 md:flex">
-          {NAV.map((item) => (
-            <li key={item.href}>
-              <Link
-                href={item.href}
-                className="text-sm text-muted transition-colors hover:text-ink"
-              >
-                {item.seq ? (
-                  <span className="mr-1 font-mono text-[10px] text-accent">
-                    {item.seq}
-                  </span>
-                ) : null}
-                {item.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
-
-        <div className="ml-auto flex items-center gap-3">
-          <a
-            href={LINKS.playground}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-primary hidden sm:inline-flex"
-          >
-            Playground
-          </a>
-          <ThemeToggle />
-          <button
-            type="button"
-            aria-label="Toggle menu"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-rule text-muted md:hidden"
-            onClick={() => setOpen((v) => !v)}
-          >
-            <FontAwesomeIcon icon={open ? faXmark : faBars} className="h-4 w-4" />
-          </button>
-        </div>
-      </nav>
-
-      {open ? (
-        <div className="border-t border-rule bg-bg md:hidden">
-          <ul className="mx-auto flex max-w-6xl flex-col gap-1 px-6 py-3">
+    <>
+      <header
+        className="site-nav"
+        data-over={open || (pathname === "/" && atTop)}
+        data-hidden={hidden && !open}
+      >
+        <nav
+          aria-label="Main"
+          className="wrap flex h-full items-center justify-between gap-6"
+        >
+          <Logo />
+          <ul className="hidden items-center gap-8 text-[0.9375rem] font-medium lg:flex">
             {NAV.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  onClick={() => setOpen(false)}
-                  className="block rounded-lg px-2 py-2 text-sm text-muted hover:bg-surface hover:text-ink"
+                  aria-current={pathname === item.href ? "page" : undefined}
+                  className="nav-link"
                 >
                   {item.label}
                 </Link>
               </li>
             ))}
-            <li>
-              <a
-                href={LINKS.playground}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-primary mt-2 w-full"
-              >
-                Playground
-              </a>
-            </li>
           </ul>
-        </div>
-      ) : null}
-    </header>
+          <Link
+            href="/contact"
+            className="nav-link hidden text-[0.9375rem] font-semibold lg:block"
+          >
+            Talk to us
+          </Link>
+          <button
+            type="button"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            aria-controls="menu"
+            className="burger -mr-2.5 flex h-11 w-11 flex-col items-center justify-center lg:hidden"
+            onClick={() => setOpen((v) => !v)}
+          >
+            <i />
+            <i />
+          </button>
+        </nav>
+      </header>
+
+      <div id="menu" className="menu on-purple lg:hidden" data-open={open} inert={!open}>
+        <ul className="flex flex-col">
+          {[...NAV, { href: "/contact", label: "Talk to us" }].map((item, i) => (
+            <li key={item.href} style={{ "--i": i } as React.CSSProperties}>
+              <Link
+                href={item.href}
+                onClick={() => setOpen(false)}
+                className="display block border-b border-rule py-3.5 text-[2.125rem]"
+              >
+                {item.label}
+              </Link>
+            </li>
+          ))}
+          <li
+            className="mt-8 flex flex-wrap gap-x-8 gap-y-2"
+            style={{ "--i": 7 } as React.CSSProperties}
+          >
+            <a href={LINKS.docs} className="link py-2">
+              Read the docs
+            </a>
+            <a href={LINKS.playground} className="link py-2">
+              Open the Playground
+            </a>
+          </li>
+        </ul>
+      </div>
+    </>
   );
 }

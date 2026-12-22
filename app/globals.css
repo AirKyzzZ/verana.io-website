@@ -1,68 +1,86 @@
 @import "tailwindcss";
 
-/* ===========================================================================
-   verana.io - "Protocol Grid" design tokens.
-
-   Open public infrastructure / serious Layer-1 personality. Verana purple as
-   PRIMARY (family DNA), Electric Blue as the signature product ACCENT, Signal
-   Green as the "verified / trust" payoff color. Space Grotesk display, Inter
-   body, IBM Plex Mono used prominently. Full light AND dark.
-
-   Tokens live in @theme so utilities (bg-bg, bg-surface, text-ink, text-muted,
-   border-rule, bg-primary, text-accent, text-success, ...) are generated and
-   the CSS variables are emitted; we re-bind them under [data-theme="dark"] so
-   the utilities flip automatically. Default theme follows the OS, falling back
-   to dark (set pre-paint in app/layout.tsx).
-=========================================================================== */
-
-/* Let `dark:` utilities key off the data attribute (in addition to the
-   auto-flipping token utilities below). */
-@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
-
 @theme {
-  /* Brand */
-  --color-primary: #763ef0; /* Verana purple (family DNA) */
-  --color-primary-bright: #8c5bff; /* hover / emphasis */
-  --color-accent: #2e6be6; /* Electric Blue - product accent (light flips darker) */
-  --color-success: #29c68c; /* Signal Green - verified fill / chip */
-  --color-success-ink: #29c68c; /* Signal Green as TEXT (light flips to AA) */
+  --color-primary: #763ef0;
+  --color-primary-bright: #5f29d6;
+  --color-accent: #5f29d6;
+  --color-success: #29c68c;
+  --color-success-ink: #0b6b4c;
 
-  /* Surfaces (dark-first values; re-bound for light below) */
-  --color-bg: #0b0b12; /* page background (Ink Black) */
-  --color-surface: #151824; /* cards / panels (Graphite) */
-  --color-surface-2: #1f2331; /* muted surface */
-  --color-rule: #2a2e3d; /* borders / dividers */
-  --color-ink: #ffffff; /* primary text */
-  --color-muted: #8b94a5; /* secondary text */
+  --color-bg: #fbf8ff;
+  --color-surface: #f4eeff;
+  --color-surface-2: #eae1ff;
+  --color-rule: #d9cbf7;
+  --color-ink: #1b0836;
+  --color-muted: #57456f;
+  --color-lilac: #c9b4ff;
+  --color-aubergine: #1b0836;
+  --color-paper: #fbf8ff;
 
-  /* Type */
   --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-space-grotesk), "Space Grotesk",
-    var(--font-inter), sans-serif;
+  --font-display: var(--font-source-serif), "Source Serif 4", Georgia, serif;
   --font-mono: var(--font-ibm-plex-mono), "IBM Plex Mono", ui-monospace,
     monospace;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 
   --max-width-8xl: 96rem;
 }
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
+  --nav-h: 4.5rem;
 }
 
-/* Light mode: re-bind the same tokens. The accents are adjusted for WCAG-AA on
-   white (Signal Green and Electric Blue fail as text on white otherwise). */
-[data-theme="light"] {
-  --color-bg: #ffffff;
-  --color-surface: #f4f5f8;
-  --color-surface-2: #eceef3;
-  --color-rule: #e3e6ec;
-  --color-ink: #0b0b12;
-  --color-muted: #566071;
+.on-purple {
+  --color-bg: #763ef0;
+  --color-surface: #6a30e6;
+  --color-ink: #ffffff;
+  --color-muted: #f6f1ff;
+  --color-rule: #a98bf6;
+  background: var(--color-bg);
+  color: var(--color-ink);
+}
 
-  --color-accent: #1f57c9; /* darker electric blue, AA on white */
-  --color-success-ink: #0e7a57; /* darker green for success TEXT on white */
-  --color-primary-bright: #763ef0;
-  color-scheme: light;
+.on-aubergine {
+  --color-bg: #1b0836;
+  --color-surface: #2a1250;
+  --color-surface-2: #371a66;
+  --color-ink: #fbf8ff;
+  --color-muted: #c9b4ff;
+  --color-rule: #45286f;
+  --color-accent: #c9b4ff;
+  --color-success-ink: #29c68c;
+  background: var(--color-bg);
+  color: var(--color-ink);
+}
+
+.on-lilac {
+  --color-bg: #c9b4ff;
+  --color-surface: #d9caff;
+  --color-muted: #3c2360;
+  --color-rule: #a98bf6;
+  background: var(--color-bg);
+  color: var(--color-ink);
+}
+
+.on-paper {
+  --color-bg: #fbf8ff;
+  --color-surface: #ffffff;
+  --color-surface-2: #f4eeff;
+  --color-ink: #1b0836;
+  --color-muted: #57456f;
+  --color-rule: #d9cbf7;
+  --color-accent: #5f29d6;
+  --color-success-ink: #0b6b4c;
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
 }
 
 html {
@@ -82,30 +100,19 @@ body {
   background: color-mix(in srgb, var(--color-primary) 35%, transparent);
 }
 
-/* Display type - Space Grotesk, tight tracking ----------------------------- */
 .display {
   font-family: var(--font-display);
-  letter-spacing: -0.025em;
-  font-weight: 600;
-  line-height: 1.05;
+  letter-spacing: -0.022em;
+  font-weight: 400;
+  line-height: 1.06;
+  font-optical-sizing: auto;
+  text-wrap: balance;
 }
 
-/* Wordmark lockup ---------------------------------------------------------- */
-.wordmark {
-  font-family: var(--font-display);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  color: var(--color-ink);
-  white-space: nowrap;
-}
-
-/* Mono eyebrow / tag - the protocol/infra signal --------------------------- */
 .eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
   font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
   color: var(--color-muted);
 }
 
@@ -119,7 +126,6 @@ body {
   font-weight: 500;
   letter-spacing: 0.06em;
   padding: 0.25rem 0.6rem;
-  border-radius: 999px;
   border: 1px solid var(--color-rule);
   color: var(--color-muted);
   background: var(--color-surface);
@@ -133,57 +139,68 @@ body {
 .card {
   background: var(--color-surface);
   border: 1px solid var(--color-rule);
-  border-radius: 1rem;
-  box-shadow: 0 10px 32px -24px rgb(0 0 0 / 0.55);
-}
-[data-theme="light"] .card {
-  box-shadow: 0 10px 28px -24px rgb(11 11 18 / 0.28);
 }
 
-/* Buttons ------------------------------------------------------------------ */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
+  min-height: 2.75rem;
   font-weight: 600;
-  border-radius: 0.6rem;
-  padding: 0.7rem 1.15rem;
-  transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+  padding: 0.7rem 1.35rem;
+  transition:
+    transform 0.16s var(--ease-out),
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
 }
-.btn:hover {
-  transform: translateY(-1px);
+.btn:active {
+  transform: scale(0.97);
 }
 .btn-primary {
   background: var(--color-primary);
   color: #ffffff;
 }
-.btn-primary:hover {
-  background: var(--color-primary-bright);
-}
 .btn-ghost {
   border: 1px solid var(--color-rule);
   color: var(--color-ink);
-  background: transparent;
 }
-.btn-ghost:hover {
-  border-color: var(--color-primary);
+.btn-paper {
+  background: var(--color-paper);
+  color: var(--color-aubergine);
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover {
+    background: var(--color-primary-bright);
+  }
+  .btn-ghost:hover {
+    border-color: var(--color-ink);
+  }
+  .btn-paper:hover {
+    background: var(--color-lilac);
+  }
 }
 
-/* Hero glow (the grid/mesh background is gone; the HeroVerify canvas is the
-   signature visual, this only adds soft color depth behind it) ------------- */
+.link {
+  font-weight: 600;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  transition: text-decoration-thickness 0.2s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .link:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
 .hero-glow {
-  background-image:
-    radial-gradient(
-      circle at 18% 30%,
-      color-mix(in srgb, var(--color-primary) 20%, transparent) 0%,
-      transparent 48%
-    ),
-    radial-gradient(
-      circle at 82% 20%,
-      color-mix(in srgb, var(--color-accent) 14%, transparent) 0%,
-      transparent 52%
-    );
+  --color-bg: #763ef0;
+  --color-ink: #ffffff;
+  --color-muted: #f6f1ff;
+  --color-rule: #763ef0;
+  background: var(--color-bg);
 }
 
 /* Roadmap timeline (/about#roadmap) ---------------------------------------- */
@@ -266,7 +283,7 @@ body {
 .reveal {
   opacity: 0;
   transform: translateY(14px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
+  transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
 }
 .reveal.is-visible {
   opacity: 1;
@@ -277,18 +294,18 @@ body {
 .reveal-stagger > * {
   opacity: 0;
   transform: translateY(14px);
-  transition: opacity 0.55s ease, transform 0.55s ease;
+  transition: opacity 0.55s var(--ease-out), transform 0.55s var(--ease-out);
 }
 .reveal-stagger.is-visible > * {
   opacity: 1;
   transform: none;
 }
-.reveal-stagger.is-visible > *:nth-child(2) { transition-delay: 90ms; }
-.reveal-stagger.is-visible > *:nth-child(3) { transition-delay: 180ms; }
-.reveal-stagger.is-visible > *:nth-child(4) { transition-delay: 270ms; }
-.reveal-stagger.is-visible > *:nth-child(5) { transition-delay: 360ms; }
-.reveal-stagger.is-visible > *:nth-child(6) { transition-delay: 450ms; }
-.reveal-stagger.is-visible > *:nth-child(n + 7) { transition-delay: 540ms; }
+.reveal-stagger.is-visible > *:nth-child(2) { transition-delay: 60ms; }
+.reveal-stagger.is-visible > *:nth-child(3) { transition-delay: 120ms; }
+.reveal-stagger.is-visible > *:nth-child(4) { transition-delay: 180ms; }
+.reveal-stagger.is-visible > *:nth-child(5) { transition-delay: 240ms; }
+.reveal-stagger.is-visible > *:nth-child(6) { transition-delay: 300ms; }
+.reveal-stagger.is-visible > *:nth-child(n + 7) { transition-delay: 360ms; }
 
 @media (prefers-reduced-motion: reduce) {
   .reveal,
@@ -302,11 +319,13 @@ body {
 /* Verified payoff: the TRUSTED state arrives as an event ------------------- */
 @keyframes pot-pop {
   0% {
-    transform: scale(0.6);
+    opacity: 0;
+    transform: scale(0.95);
     box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-success) 55%, transparent);
   }
   60% {
-    transform: scale(1.08);
+    transform: scale(1.03);
+    opacity: 1;
   }
   100% {
     transform: scale(1);
@@ -314,7 +333,7 @@ body {
   }
 }
 .pot-verified {
-  animation: pot-pop 0.7s ease-out;
+  animation: pot-pop 0.7s var(--ease-out);
 }
 
 /* Progressive arrival (query console results) ------------------------------ */
@@ -329,7 +348,7 @@ body {
   }
 }
 .animate-arrive {
-  animation: arrive 0.45s ease-out;
+  animation: arrive 0.45s var(--ease-out);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -347,14 +366,14 @@ body {
 .prose-body h2 {
   font-family: var(--font-display);
   font-size: 1.6rem;
-  font-weight: 600;
+  font-weight: 400;
   letter-spacing: -0.02em;
   margin: 2.5rem 0 1rem;
 }
 .prose-body h3 {
   font-family: var(--font-display);
   font-size: 1.2rem;
-  font-weight: 600;
+  font-weight: 400;
   margin: 1.75rem 0 0.75rem;
 }
 .prose-body p,
@@ -371,4 +390,147 @@ body {
 .prose-body ul {
   list-style: disc;
   padding-left: 1.4rem;
+}
+
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: 1rem;
+  z-index: 60;
+  padding: 0.75rem 1.25rem;
+  background: var(--color-paper);
+  color: var(--color-aubergine);
+  transform: translateY(-200%);
+}
+.skip-link:focus {
+  transform: none;
+}
+
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  height: var(--nav-h);
+  background: var(--color-paper);
+  color: var(--color-aubergine);
+  transition:
+    transform 0.3s var(--ease-out),
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+.site-nav[data-over="true"] {
+  background: transparent;
+  color: #ffffff;
+}
+.site-nav[data-hidden="true"]:not(:focus-within) {
+  transform: translateY(-100%);
+}
+.nav-link {
+  position: relative;
+  padding: 0.75rem 0;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0.5rem;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.25s var(--ease-out);
+}
+.nav-link[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+@media (hover: hover) and (pointer: fine) {
+  .nav-link:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+.burger i {
+  display: block;
+  width: 1.5rem;
+  height: 1.5px;
+  background: currentColor;
+  transition: transform 0.25s var(--ease-out);
+}
+.burger i + i {
+  margin-top: 0.5rem;
+}
+.burger[aria-expanded="true"] i:first-child {
+  transform: translateY(0.297rem) rotate(45deg);
+}
+.burger[aria-expanded="true"] i:last-child {
+  transform: translateY(-0.297rem) rotate(-45deg);
+}
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 39;
+  overflow-y: auto;
+  padding: calc(var(--nav-h) + 1.5rem) 1.25rem 2rem;
+  clip-path: inset(0 0 100% 0);
+  visibility: hidden;
+  transition:
+    clip-path 0.3s var(--ease-drawer),
+    visibility 0s 0.3s;
+}
+.menu[data-open="true"] {
+  clip-path: inset(0);
+  visibility: visible;
+  transition:
+    clip-path 0.45s var(--ease-drawer),
+    visibility 0s;
+}
+.menu li {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s var(--ease-out);
+}
+.menu[data-open="true"] li {
+  opacity: 1;
+  transform: none;
+  transition-duration: 0.4s;
+  transition-delay: calc(80ms + var(--i) * 40ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .site-nav,
+  .menu,
+  .menu li {
+    transition-duration: 0.01s;
+    transition-delay: 0s;
+  }
+  .menu li {
+    transform: none;
+  }
+}
+
+.wrap {
+  width: 100%;
+  max-width: 92rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 3.4vw, 3rem);
+}
+
+.consent {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  left: 1rem;
+  z-index: 50;
+  max-width: 30rem;
+  padding: 1.25rem;
+  background: var(--color-paper);
+  border: 1px solid var(--color-rule);
+}
+@media (min-width: 40rem) {
+  .consent {
+    left: auto;
+  }
 }

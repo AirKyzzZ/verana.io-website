@@ -1,12 +1,8 @@
-"use client";
-
 import Link from "next/link";
-import { useEffect, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faDiscord, faLinkedinIn, faXTwitter } from "@fortawesome/free-brands-svg-icons";
 import Logo from "./Logo";
 import { LINKS, SITE_TAGLINE } from "../lib/site";
-import { CONSENT_KEY, CONSENT_EVENT } from "./Analytics";
 
 const SOCIALS = [
   { label: "Discord", href: LINKS.discord, icon: faDiscord },
@@ -55,31 +51,14 @@ const COLUMNS: { title: string; links: { label: string; href: string; ext?: bool
 ];
 
 export default function Footer() {
-  const [showBanner, setShowBanner] = useState(false);
-
-  useEffect(() => {
-    setShowBanner(localStorage.getItem(CONSENT_KEY) === null);
-  }, []);
-
-  function setConsent(value: "all" | "essential") {
-    try {
-      localStorage.setItem(CONSENT_KEY, value);
-      // Let the Analytics component pick up the choice without a reload.
-      window.dispatchEvent(new Event(CONSENT_EVENT));
-    } catch {
-      /* ignore */
-    }
-    setShowBanner(false);
-  }
-
   return (
-    <footer className="border-t border-rule bg-surface">
-      <div className="mx-auto max-w-6xl px-6 py-14">
-        <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr_1fr_1fr]">
+    <footer className="on-aubergine">
+      <div className="wrap py-16 sm:py-20">
+        <div className="grid grid-cols-2 gap-10 lg:grid-cols-[1.6fr_1fr_1fr_1fr_1fr] [&>:first-child]:col-span-2 lg:[&>:first-child]:col-span-1">
           <div>
             <Logo />
             <p className="mt-4 max-w-xs text-sm text-muted">{SITE_TAGLINE}.</p>
-            <div className="mt-4 flex items-center gap-4">
+            <div className="-ml-3 mt-3 flex items-center">
               {SOCIALS.map((s) => (
                 <a
                   key={s.label}
@@ -87,7 +66,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={s.label}
-                  className="text-muted transition-colors hover:text-ink"
+                  className="flex h-11 w-11 items-center justify-center text-muted transition-colors hover:text-ink"
                 >
                   <FontAwesomeIcon icon={s.icon} className="h-5 w-5" />
                 </a>
@@ -96,8 +75,8 @@ export default function Footer() {
           </div>
           {COLUMNS.map((col) => (
             <div key={col.title}>
-              <h3 className="eyebrow mb-3">{col.title}</h3>
-              <ul className="space-y-2">
+              <h2 className="mb-2 text-sm font-semibold text-ink">{col.title}</h2>
+              <ul>
                 {col.links.map((l) => (
                   <li key={l.label}>
                     {l.ext ? (
@@ -105,14 +84,14 @@ export default function Footer() {
                         href={l.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-sm text-muted hover:text-ink"
+                        className="inline-block py-1 text-sm text-muted transition-colors hover:text-ink"
                       >
                         {l.label}
                       </a>
                     ) : (
                       <Link
                         href={l.href}
-                        className="text-sm text-muted hover:text-ink"
+                        className="inline-block py-1 text-sm text-muted transition-colors hover:text-ink"
                       >
                         {l.label}
                       </Link>
@@ -145,43 +124,6 @@ export default function Footer() {
           </p>
         </div>
       </div>
-
-      {showBanner ? (
-        <div
-          role="dialog"
-          aria-live="polite"
-          aria-label="Cookie consent"
-          className="card fixed bottom-4 left-4 right-4 z-50 mx-auto max-w-xl p-5 sm:left-auto"
-        >
-          <p className="text-sm text-ink">
-            We use essential cookies to run this site and, with your consent,
-            analytics cookies to improve it. We do not sell data. See the{" "}
-            <Link href="/privacy" className="text-accent underline">
-              Privacy Policy
-            </Link>
-            .
-          </p>
-          <div className="mt-3 flex flex-wrap gap-2">
-            <button
-              type="button"
-              onClick={() => setConsent("all")}
-              className="btn btn-primary px-4 py-2 text-sm"
-            >
-              Accept all
-            </button>
-            <button
-              type="button"
-              onClick={() => setConsent("essential")}
-              className="btn btn-ghost px-4 py-2 text-sm"
-            >
-              Essential only
-            </button>
-            <Link href="/cookies" className="btn btn-ghost px-4 py-2 text-sm">
-              Preferences
-            </Link>
-          </div>
-        </div>
-      ) : null}
     </footer>
   );
 }

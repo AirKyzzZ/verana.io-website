@@ -1,10 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, IBM_Plex_Mono, Space_Grotesk } from "next/font/google";
+import { IBM_Plex_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { config } from "@fortawesome/fontawesome-svg-core";
 import "@fortawesome/fontawesome-svg-core/styles.css";
 import "./globals.css";
 import Nav from "./components/Nav";
 import Footer from "./components/Footer";
+import CookieConsent from "./components/CookieConsent";
 import Reveal from "./components/Reveal";
 import JsonLd from "./components/JsonLd";
 import Analytics from "./components/Analytics";
@@ -19,18 +21,20 @@ import {
   OG_IMAGE,
 } from "./lib/site";
 
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+const inter = localFont({
+  src: "./fonts/inter-latin.woff2",
+  weight: "400 700",
   variable: "--font-inter",
   display: "swap",
+  adjustFontFallback: "Arial",
 });
 
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-space-grotesk",
+const sourceSerif = localFont({
+  src: "./fonts/verana-serif.woff2",
+  weight: "400",
+  variable: "--font-source-serif",
   display: "swap",
+  adjustFontFallback: "Times New Roman",
 });
 
 const ibmPlexMono = IBM_Plex_Mono({
@@ -38,6 +42,7 @@ const ibmPlexMono = IBM_Plex_Mono({
   weight: ["400", "500"],
   variable: "--font-ibm-plex-mono",
   display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -78,26 +83,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#0b0b12" },
-  ],
+  themeColor: "#763ef0",
 };
-
-// Set the theme before paint: stored choice, else follow the OS, falling back
-// to dark (only an explicit light OS preference yields light).
-const themeInitScript = `
-(function () {
-  try {
-    var stored = localStorage.getItem('verana-theme');
-    var theme = stored
-      || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-    document.documentElement.setAttribute('data-theme', theme);
-  } catch (e) {
-    document.documentElement.setAttribute('data-theme', 'dark');
-  }
-})();
-`;
 
 export default function RootLayout({
   children,
@@ -107,19 +94,21 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      suppressHydrationWarning
-      className={`${inter.variable} ${spaceGrotesk.variable} ${ibmPlexMono.variable}`}
+      className={`${inter.variable} ${sourceSerif.variable} ${ibmPlexMono.variable}`}
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <JsonLd />
       </head>
       <body className="bg-bg text-ink min-h-screen flex flex-col">
+        <a href="#main" className="skip-link">
+          Skip to content
+        </a>
         <Reveal />
         <Analytics />
         <Nav />
-        <main className="flex-1">{children}</main>
+        <main id="main" className="flex-1">{children}</main>
         <Footer />
+        <CookieConsent />
       </body>
     </html>
   );
