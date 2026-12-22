@@ -1,0 +1,255 @@
+@layer components {
+  .infp-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.75rem;
+  }
+  .infp-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+
+  .infp-agent {
+    padding-block: 5rem;
+  }
+  .infp-agent-head {
+    display: grid;
+    gap: 2.5rem;
+  }
+  .infp-agent-title {
+    margin-left: -0.04em;
+    font-size: clamp(4.25rem, 1.25rem + 10.4vw, 11rem);
+    white-space: nowrap;
+  }
+  .infp-agent-lead {
+    max-width: 18em;
+    margin-top: 1.25rem;
+  }
+  .infp-agent-text {
+    max-width: 36rem;
+    margin-top: 1.25rem;
+    color: var(--color-muted);
+    font-size: 1.125rem;
+    line-height: 1.6;
+    text-wrap: pretty;
+  }
+  .infp-agent-text .link {
+    color: var(--color-ink);
+  }
+  .infp-agent-licence {
+    margin-top: 1rem;
+    color: var(--color-muted);
+    font-size: 1rem;
+  }
+
+  .infp-agent-build {
+    background: #1b0836;
+    color: #fbf8ff;
+  }
+  .infp-arch {
+    display: none;
+  }
+  .infp-job {
+    padding: 1.125rem 1.25rem 1.25rem;
+    border-bottom: 3px solid #fbf8ff;
+  }
+  .infp-job dt {
+    font-size: 1.5rem;
+  }
+  .infp-job dd {
+    margin-top: 0.375rem;
+    color: #c9b4ff;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  .infp-door {
+    display: grid;
+    place-items: center;
+    width: 62%;
+    height: 9rem;
+    margin: 1.5rem auto 0;
+    padding-top: 1.5rem;
+    border-radius: 999px 999px 0 0;
+    background: #fbf8ff;
+    color: #1b0836;
+    font-size: 1.75rem;
+  }
+
+  .infp-spec {
+    display: grid;
+    margin-top: 4.5rem;
+  }
+  .infp-spec-entry {
+    padding-block: 1.75rem 2.25rem;
+    border-top: 1px solid #1b0836;
+  }
+  .infp-spec-name {
+    font-size: clamp(1.625rem, 1.4rem + 0.8vw, 2.125rem);
+  }
+  .infp-spec-plain {
+    max-width: 34rem;
+    margin-top: 0.625rem;
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+  .infp-spec-terms {
+    margin-top: 1.25rem;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  .infp-spec-terms > div {
+    display: grid;
+    grid-template-columns: 6.75rem minmax(0, 1fr);
+    gap: 0.125rem 1.25rem;
+    padding-block: 0.5rem;
+    border-top: 1px solid var(--color-rule);
+  }
+  .infp-spec-terms dt {
+    font-weight: 600;
+  }
+  .infp-spec-terms dd {
+    color: var(--color-muted);
+  }
+
+  @media (min-width: 40rem) and (max-width: 63.99rem) {
+    .infp-jobs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .infp-job:nth-child(odd) {
+      border-right: 3px solid #fbf8ff;
+    }
+    .infp-door {
+      width: 20rem;
+      height: 11rem;
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .infp-spec {
+      grid-template-columns: 1fr 1fr;
+      column-gap: clamp(2rem, 5vw, 6rem);
+    }
+    .infp-spec-entry {
+      display: grid;
+      grid-row: span 3;
+      grid-template-rows: subgrid;
+      row-gap: 0;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .infp-agent {
+      padding-block: 7rem 6.5rem;
+    }
+    .infp-agent-head {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 0 clamp(2rem, 4vw, 5rem);
+    }
+    .infp-agent-build {
+      display: contents;
+    }
+    .infp-agent-copy {
+      grid-area: 1 / 1;
+    }
+    .infp-arch {
+      grid-area: 1 / 2;
+      display: block;
+      align-self: end;
+      color: #fbf8ff;
+    }
+    .infp-arch svg {
+      display: block;
+      width: 100%;
+      overflow: visible;
+    }
+    .infp-stone path {
+      fill: #1b0836;
+      transition: fill 0.2s ease;
+    }
+    .infp-stone text {
+      fill: #fbf8ff;
+      font: 600 27px var(--font-sans);
+      text-anchor: middle;
+    }
+    .infp-stone-key path {
+      fill: #763ef0;
+    }
+    .infp-arch-service {
+      fill: #1b0836;
+      font: 400 56px var(--font-display);
+      letter-spacing: -0.02em;
+      text-anchor: middle;
+    }
+    .infp-arch-ground {
+      stroke: #1b0836;
+      stroke-width: 3;
+    }
+    .infp-door {
+      display: none;
+    }
+    .infp-jobs {
+      grid-area: 2 / 1 / auto / span 2;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      column-gap: clamp(1.5rem, 2.5vw, 2.5rem);
+      margin-top: 3rem;
+      color: var(--color-ink);
+    }
+    .infp-job {
+      padding: 0;
+      border: 0;
+    }
+    .infp-job dd {
+      color: var(--color-muted);
+      text-wrap: pretty;
+    }
+    .infp-agent-links {
+      grid-area: 3 / 1 / auto / span 2;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem 2rem;
+      margin-top: 2.5rem;
+    }
+    .infp-agent-licence {
+      margin-top: 0;
+    }
+    .infp-spec {
+      margin-top: 6rem;
+    }
+    .infp-spec-terms > div {
+      grid-template-columns: 9rem minmax(0, 1fr);
+    }
+  }
+  @media (min-width: 80rem) {
+    .infp-stone text {
+      font-size: 23px;
+    }
+  }
+
+  @media (min-width: 64rem) and (hover: hover) and (pointer: fine) {
+    .infp-agent-head:has(.infp-job[data-stone="0"]:hover) .infp-stone[data-stone="0"] path,
+    .infp-agent-head:has(.infp-job[data-stone="1"]:hover) .infp-stone[data-stone="1"] path,
+    .infp-agent-head:has(.infp-job[data-stone="2"]:hover) .infp-stone[data-stone="2"] path,
+    .infp-agent-head:has(.infp-job[data-stone="3"]:hover) .infp-stone[data-stone="3"] path {
+      fill: #763ef0;
+    }
+  }
+
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .infp-stone {
+      transition:
+        transform 0.7s var(--ease-out),
+        opacity 0.25s ease;
+    }
+    .infp-stone[data-on="wait"] {
+      opacity: 0;
+      transform: translate(calc(var(--ux, 0) * 70px), calc(var(--uy, -1) * 70px));
+    }
+  }
+}

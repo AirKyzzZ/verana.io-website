@@ -1,100 +1,84 @@
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faTriangleExclamation } from "@fortawesome/free-solid-svg-icons";
-import {
-  listPersonalWallets,
-  type PersonalWallet,
-} from "../lib/personal-wallets";
+import { listPersonalWallets, type PersonalWallet } from "../lib/personal-wallets";
+import { LINKS } from "../lib/site";
+import "./infrastructure/wallets.css";
 
-// The integrated personal wallets, built dynamically from the playground's
-// personal-wallets.yaml (same source as section 3 of the playground home).
-// Server component; each tile deep-links to that wallet's playground demo.
+function WalletRow({ wallet }: { wallet: PersonalWallet }) {
+  const detail = [...wallet.formats, wallet.browser ? "browser" : null].filter(Boolean).join(", ");
 
-function WalletTile({ w }: { w: PersonalWallet }) {
   return (
-    <a
-      href={w.playgroundUrl}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="card group flex flex-col gap-2 p-3 transition-colors hover:border-primary"
-    >
-      <span className="flex items-center gap-3">
-        {w.icon ? (
-          // eslint-disable-next-line @next/next/no-img-element -- small remote icons from the playground repo
-          <img
-            src={w.icon}
-            alt=""
-            aria-hidden
-            width={48}
-            height={48}
-            className="h-12 w-12 shrink-0 rounded-lg object-contain"
-          />
-        ) : (
-          <span
-            aria-hidden
-            className="grid h-12 w-12 shrink-0 place-items-center rounded-lg bg-surface-2 font-mono font-semibold text-primary"
-          >
-            {w.name.charAt(0)}
-          </span>
-        )}
-        <span className="min-w-0 flex-1">
-          <span className="flex items-center gap-2">
-            <span className="truncate font-semibold text-ink">{w.name}</span>
-            {w.recommended ? (
-              <span className="chip chip-verified shrink-0">recommended</span>
-            ) : null}
-          </span>
-          <span className="block truncate text-sm text-muted">{w.vendor}</span>
+    <li>
+      <a
+        href={wallet.playgroundUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="infp-wallet"
+      >
+        <span className="infp-wallet-niche" aria-hidden>
+          {wallet.icon ? (
+            <img src={wallet.icon} alt="" width={96} height={96} loading="lazy" decoding="async" />
+          ) : (
+            <span className="display">{wallet.name.charAt(0)}</span>
+          )}
         </span>
-      </span>
-      <span className="flex flex-wrap gap-1.5 pl-15">
-        {w.formats.map((f) => (
-          <span
-            key={f}
-            className="rounded border border-rule px-1.5 py-0.5 font-mono text-[10px] text-muted"
-          >
-            {f}
-          </span>
-        ))}
-        {w.browser ? (
-          <span className="rounded border border-rule px-1.5 py-0.5 font-mono text-[10px] text-muted">
-            browser
-          </span>
-        ) : null}
-      </span>
-    </a>
+        <span className="display infp-wallet-name">{wallet.name}</span>
+        <span className="infp-wallet-about">
+          <span className="infp-wallet-vendor">{wallet.vendor}</span>
+          <span>{detail}</span>
+        </span>
+        <svg viewBox="0 0 48 24" className="infp-wallet-arrow" aria-hidden>
+          <path d="M0 12H45M35 2l10 10-10 10" fill="none" stroke="currentColor" strokeWidth="2" />
+        </svg>
+      </a>
+    </li>
   );
 }
 
-export default async function PersonalWallets() {
-  let wallets: PersonalWallet[] = [];
-  let failed = false;
-  try {
-    wallets = await listPersonalWallets();
-  } catch {
-    failed = true;
-  }
-
-  if (failed || wallets.length === 0) {
-    return (
-      <div className="card flex items-start gap-3 p-6 text-sm text-muted">
-        <FontAwesomeIcon
-          icon={faTriangleExclamation}
-          className="mt-0.5 h-4 w-4 shrink-0"
-        />
-        <p>
-          The wallet list could not be loaded right now. It comes straight from
-          the Verana Playground, where every integrated wallet is listed with
-          its live demo.
-        </p>
-      </div>
-    );
-  }
+export async function PersonalWallets() {
+  const wallets = await listPersonalWallets().catch((error: unknown) => {
+    console.error("Personal wallets could not be loaded", error);
+    return [];
+  });
 
   return (
-    <div className="reveal-stagger grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {wallets.map((w) => (
-        <WalletTile key={w.id} w={w} />
-      ))}
-    </div>
+    <section id="personal-wallets" className="infp-wallets on-purple">
+      <div className="wrap">
+        <div className="infp-wallets-head">
+          <h2 className="display h2">Choose your personal wallet</h2>
+          <div className="infp-wallets-intro">
+            <p>
+              The app or browser a person uses to receive, hold and show credentials. Before it
+              accepts or shares one, each wallet below looks up the issuer or the verifier in the
+              public registry and shows you the trust card.
+            </p>
+          </div>
+        </div>
+        {wallets.length ? (
+          <ul className="infp-wallet-list">
+            {wallets.map((wallet) => (
+              <WalletRow key={wallet.id} wallet={wallet} />
+            ))}
+          </ul>
+        ) : (
+          <p className="infp-wallets-empty">
+            The wallet list could not be loaded right now. It comes straight from the Verana
+            Playground, where every integrated wallet is listed with its live demo.
+          </p>
+        )}
+        <div className="infp-wallets-foot">
+          <p>
+            This list is read live from the Playground’s wallet registry. Every wallet passed the
+            demo-credential loop against the test network.
+          </p>
+          <div className="infp-actions">
+            <a href={`${LINKS.playground}/personal-wallets`} className="btn btn-paper">
+              Try a wallet in the Playground
+            </a>
+            <a href={`${LINKS.playground}/integrate`} className="link infp-link">
+              Add your wallet
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }

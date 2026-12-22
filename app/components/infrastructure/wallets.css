@@ -1,0 +1,144 @@
+@layer components {
+  .infp-wallets {
+    padding-block: 5rem 4.5rem;
+  }
+  .infp-wallets-head {
+    display: grid;
+    gap: 1.5rem;
+  }
+  .infp-wallets-intro {
+    max-width: 36rem;
+    font-size: 1.125rem;
+    line-height: 1.6;
+    text-wrap: pretty;
+  }
+  .infp-wallet-list {
+    margin-top: 2.75rem;
+    border-bottom: 1px solid var(--color-rule);
+    list-style: none;
+  }
+  .infp-wallet {
+    position: relative;
+    display: grid;
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+    grid-template-rows: 1fr auto auto 1fr;
+    column-gap: 1.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--color-rule);
+  }
+  .infp-wallet-niche {
+    grid-row: 1 / 5;
+    display: grid;
+    place-items: center;
+    height: 5.75rem;
+    padding: 1.25rem 0.75rem 0.75rem;
+    border-radius: 999px 999px 0 0;
+    background: #fbf8ff;
+    color: #1b0836;
+    font-size: 2rem;
+  }
+  .infp-wallet-niche img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .infp-wallet-name {
+    grid-area: 2 / 2;
+    font-size: 1.75rem;
+  }
+  .infp-wallet-about {
+    grid-area: 3 / 2;
+    display: grid;
+    margin-top: 0.375rem;
+    padding-bottom: 1.125rem;
+    font-size: 1rem;
+    line-height: 1.45;
+  }
+  .infp-wallet-vendor {
+    font-weight: 600;
+  }
+  .infp-wallet-arrow {
+    display: none;
+  }
+  .infp-wallets-empty {
+    max-width: 36rem;
+    margin-top: 2.75rem;
+    padding-block: 1.5rem;
+    border-block: 1px solid var(--color-rule);
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+  .infp-wallets-foot {
+    display: grid;
+    gap: 1.75rem;
+    margin-top: 2rem;
+  }
+  .infp-wallets-foot p {
+    max-width: 34rem;
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+
+  @media (min-width: 48rem) {
+    .infp-wallets {
+      padding-block: 7rem 6rem;
+    }
+    .infp-wallet {
+      grid-template-columns: 6rem minmax(0, 1fr) 13rem 3rem;
+      grid-template-rows: auto;
+      align-items: center;
+      column-gap: clamp(1.5rem, 3vw, 3rem);
+      padding-top: 1.5rem;
+    }
+    .infp-wallet-niche {
+      grid-row: 1;
+      align-self: end;
+      height: 7.25rem;
+      padding: 1.5rem 1rem 1rem;
+    }
+    .infp-wallet-name {
+      grid-area: 1 / 2;
+      font-size: clamp(2.25rem, 0.75rem + 3.6vw, 4.5rem);
+    }
+    .infp-wallet-about {
+      grid-area: 1 / 3;
+      margin-top: 0;
+      padding-bottom: 0;
+    }
+    .infp-wallet-arrow {
+      display: block;
+      width: 3rem;
+      transition: transform 0.3s var(--ease-out);
+    }
+    .infp-wallets-foot {
+      grid-template-columns: 1fr auto;
+      align-items: center;
+    }
+  }
+  @media (min-width: 64rem) {
+    .infp-wallets-head {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: clamp(2rem, 5vw, 6rem);
+      align-items: end;
+    }
+    .infp-wallet {
+      grid-template-columns: 6.5rem minmax(0, 1fr) 17rem 3rem;
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .infp-wallet-name {
+      transition: transform 0.3s var(--ease-out);
+    }
+    .infp-wallet:hover .infp-wallet-name,
+    .infp-wallet:hover .infp-wallet-arrow {
+      transform: translateX(0.75rem);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .infp-wallet-name,
+    .infp-wallet-arrow {
+      transition: none;
+    }
+  }
+}
