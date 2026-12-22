@@ -23,7 +23,7 @@ export default function Integrations() {
       <YourStack />
       <NextPage
         href="/infrastructure"
-        title="Infrastructure"
+        title="Build"
         line="Every part of the stack, for the people who build with it."
         photo="mason"
       />

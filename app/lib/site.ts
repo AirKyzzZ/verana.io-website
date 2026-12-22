@@ -4,6 +4,8 @@
 
 export const SITE_URL = "https://verana.io";
 
+export const PREVIEW_URL = process.env.SITE_PREVIEW_URL;
+
 export const SITE_NAME = "Verana";
 
 // Canonical descriptor (the hero headline, footer descriptor and OG-share

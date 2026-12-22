@@ -41,7 +41,7 @@ export default function UseCases() {
       <IdeaRegister />
       <NextPage
         href="/infrastructure"
-        title="Infrastructure"
+        title="Build"
         line="The open stack behind these stories, for the people who build with it."
         photo="mason"
       />

@@ -16,6 +16,7 @@ import Analytics from "./components/Analytics";
 config.autoAddCss = false;
 import {
   SITE_URL,
+  PREVIEW_URL,
   SITE_NAME,
   SITE_TAGLINE,
   SITE_DESCRIPTION,
@@ -47,7 +48,8 @@ const ibmPlexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
+  metadataBase: new URL(PREVIEW_URL ?? SITE_URL),
+  robots: PREVIEW_URL ? { index: false, follow: false } : undefined,
   title: {
     default: SITE_TAGLINE,
     template: "%s · Verana",
