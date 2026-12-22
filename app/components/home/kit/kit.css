@@ -1,0 +1,247 @@
+@property --k-turn {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@layer components {
+  .k-key {
+    display: block;
+    aspect-ratio: 1.1;
+    clip-path: polygon(0 0, 100% 0, 86% 100%, 14% 100%);
+    background: #c9b4ff;
+    transition: background-color 0.3s ease;
+  }
+  .k-key[data-state="verified"] {
+    background: #29c68c;
+  }
+
+  .k-emblem {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .k-seal {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .k-seal-l,
+  .k-seal-r,
+  .k-seal-ticks {
+    transform-box: view-box;
+    transform-origin: 50% 50%;
+  }
+
+  .k-photo {
+    display: block;
+    overflow: hidden;
+  }
+  .k-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .k-card {
+    display: block;
+    container-type: inline-size;
+    width: var(--card-w, 264px);
+    aspect-ratio: 264 / 372;
+    text-align: center;
+    white-space: normal;
+  }
+  .k-card-in {
+    position: relative;
+    display: block;
+    height: 100%;
+  }
+  .k-card[data-flipped] .k-card-in {
+    transform-style: preserve-3d;
+    transform: perspective(500cqw) translateY(calc(sin(var(--k-turn)) * -14px))
+      rotateY(var(--k-turn));
+    transition: --k-turn 0.8s cubic-bezier(0.3, 0.7, 0.2, 1);
+  }
+  .k-card[data-flipped="true"] .k-card-in {
+    --k-turn: 180deg;
+  }
+  .k-face {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: 2.27cqw;
+    backface-visibility: hidden;
+  }
+  .k-front {
+    background: #ffffff;
+    color: #1b0836;
+    box-shadow:
+      0 0 0 1px #d9cbf7,
+      3.79cqw 4.55cqw 0 #d9caff;
+  }
+  .k-back {
+    background: #1b0836;
+    color: #fbf8ff;
+    box-shadow:
+      0 0 0 1px #45286f,
+      3.79cqw 4.55cqw 0 #d9caff;
+    transform: rotateY(180deg);
+  }
+  .k-window {
+    position: absolute;
+    top: 7cqw;
+    left: 27cqw;
+    display: grid;
+    place-items: center;
+    width: 46cqw;
+    height: 52cqw;
+    border-radius: 23cqw 23cqw 0 0;
+    background: #763ef0;
+    color: #fbf8ff;
+  }
+  .k-window .k-emblem {
+    width: 64%;
+  }
+  .k-front .k-key {
+    position: absolute;
+    top: 2.6cqw;
+    left: 43.9cqw;
+    width: 12.2cqw;
+  }
+  .k-back .k-seal {
+    position: absolute;
+    top: 11cqw;
+    left: 25cqw;
+    width: 50cqw;
+  }
+  .k-card-text {
+    position: absolute;
+    display: block;
+    top: 64cqw;
+    right: 8cqw;
+    left: 8cqw;
+  }
+  .k-back .k-card-text {
+    top: 69cqw;
+  }
+  .k-card-name,
+  .k-card-kind,
+  .k-card-message,
+  .k-card-note {
+    display: block;
+    text-wrap: balance;
+  }
+  .k-card-name {
+    font: 400 10cqw/1.1 var(--font-display);
+  }
+  .k-card-kind {
+    margin-top: 1.8cqw;
+    font: 500 max(5.7cqw, 11px) / 1.35 var(--font-sans);
+    color: #57456f;
+  }
+  .k-card-message {
+    margin-top: 4.6cqw;
+    padding-top: 4.6cqw;
+    border-top: 1px solid #d9cbf7;
+    font: 400 5.9cqw/1.4 var(--font-sans);
+  }
+  .k-card-note {
+    margin-top: 1.8cqw;
+    font: 400 5.9cqw/1.4 var(--font-sans);
+    color: #c9b4ff;
+  }
+  .k-nowrap {
+    white-space: nowrap;
+  }
+  .k-waves {
+    position: absolute;
+    right: 0;
+    bottom: 3cqw;
+    left: 0;
+    width: 100%;
+    color: #a98bf6;
+  }
+
+  @media (max-width: 63.99rem) {
+    .k-card-row {
+      width: 100%;
+      aspect-ratio: auto;
+      text-align: left;
+    }
+    .k-card-row .k-card-in {
+      display: grid;
+      min-height: 128px;
+    }
+    .k-card-row[data-flipped] .k-card-in {
+      transform: perspective(500cqw) translateY(calc(sin(var(--k-turn)) * -14px))
+        rotateX(var(--k-turn));
+    }
+    .k-card-row .k-face {
+      position: relative;
+      inset: auto;
+      grid-area: 1 / 1;
+      border-radius: 6px;
+    }
+    .k-card-row .k-front {
+      box-shadow:
+        0 0 0 1px #d9cbf7,
+        10px 12px 0 #d9caff;
+    }
+    .k-card-row .k-back {
+      box-shadow:
+        0 0 0 1px #45286f,
+        10px 12px 0 #d9caff;
+      transform: rotateX(180deg);
+    }
+    .k-card-row .k-window {
+      top: 18px;
+      left: 16px;
+      width: 78px;
+      height: 92px;
+      border-radius: 39px 39px 0 0;
+    }
+    .k-card-row .k-key {
+      top: 9px;
+      left: 42px;
+      width: 26px;
+    }
+    .k-card-row .k-back .k-seal {
+      top: 24px;
+      left: 16px;
+      width: 80px;
+    }
+    .k-card-row .k-card-text {
+      position: static;
+      padding: 17px 12px 10px 114px;
+    }
+    .k-card-row .k-card-name {
+      font-size: 23px;
+    }
+    .k-card-row .k-card-kind,
+    .k-card-row .k-card-note {
+      margin-top: 3px;
+      font-size: 15px;
+      text-wrap: pretty;
+    }
+    .k-card-row .k-card-message {
+      margin-top: 8px;
+      padding-top: 0;
+      border: 0;
+      font-size: 15px;
+      text-wrap: pretty;
+    }
+    .k-card-row .k-waves {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .k-key,
+    .k-card[data-flipped] .k-card-in {
+      transition: none;
+    }
+  }
+}

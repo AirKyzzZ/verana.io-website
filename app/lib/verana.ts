@@ -56,10 +56,31 @@ export type LinkedPresentation = {
   serviceId: string;
   unresolvableCredentialIds?: string[];
   invalidCredentialIds?: string[];
+  vtcCredentials?: {
+    id: string;
+    credentialSchemaId: number;
+    ecosystemId: number;
+    participantId: number;
+    issuerParticipantId: number;
+  }[];
+};
+
+export type Participation = {
+  id: number;
+  role:
+    | "HOLDER"
+    | "ISSUER"
+    | "VERIFIER"
+    | "ISSUER_GRANTOR"
+    | "VERIFIER_GRANTOR"
+    | "ECOSYSTEM";
+  state: string;
+  credentialSchemaId: number;
+  ecosystemId: number;
 };
 
 /** Response of POST /v4/verifiable-trust/resolve with the sections this site
- *  requests (ecsCredentials, presentations). */
+ *  requests (ecsCredentials, participations, presentations). */
 export type Resolution = {
   did: string;
   trusted: boolean;
@@ -68,6 +89,7 @@ export type Resolution = {
   expiresAtTime: string | null;
   corporationId: number;
   ecsCredentials?: EcsCredential[];
+  participations?: Participation[];
   presentations?: LinkedPresentation[];
 };
 
@@ -107,6 +129,7 @@ export async function resolveDid(
     body: JSON.stringify({
       did,
       ecsCredentials: true,
+      participations: true,
       presentations: { unresolvableCredentialIds: true, invalidCredentialIds: true },
     }),
     ...(opts.fresh ? { cache: "no-store" as const } : { next: { revalidate: 600 } }),

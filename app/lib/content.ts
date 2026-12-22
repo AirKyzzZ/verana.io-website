@@ -92,24 +92,19 @@ export type DemoService = { key: string; label: string } & (
 
 export const DEMO_SERVICES: DemoService[] = [
   {
-    key: "ecs-ecosystem",
-    label: "Verana ECS ecosystem (trust registry service)",
-    host: "ecs-ecosystem.{network}.verana.network",
+    key: "meridian-bank",
+    label: "Meridian Bank (Republic of Verandia, demo)",
+    host: "meridian-bank.verandia.playground.{network}.verana.network",
   },
   {
-    key: "ecs-org-issuer",
-    label: "ECS organization credential issuer (service)",
-    host: "ecs-org-issuer.{network}.verana.network",
+    key: "quickcash",
+    label: "QuickCash Loans (Republic of Verandia, demo)",
+    host: "quickcash.verandia.playground.{network}.verana.network",
   },
   {
-    key: "example-org",
-    label: "Verana Example Organization (demo org)",
-    host: "organization-vs.example.demos.{network}.verana.network",
-  },
-  {
-    key: "playground-demo",
-    label: "Playground Demo (service)",
-    host: "playground-demo.playground.{network}.verana.network",
+    key: "zenith",
+    label: "Zenith Repairs (demo)",
+    host: "zenith.playground.{network}.verana.network",
   },
   {
     key: "vesta",
@@ -117,9 +112,14 @@ export const DEMO_SERVICES: DemoService[] = [
     host: "vesta.playground.{network}.verana.network",
   },
   {
-    key: "hologram-org",
-    label: "Hologram organization service (2060)",
-    host: "organization.vs.hologram.zone",
+    key: "playground-demo",
+    label: "Playground Demo (service)",
+    host: "playground-demo.playground.{network}.verana.network",
+  },
+  {
+    key: "hologram",
+    label: "Welcome to Hologram (AI agent by 2060)",
+    host: "welcome.hologram.2060.io",
   },
   {
     key: "unregistered",
