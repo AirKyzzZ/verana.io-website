@@ -238,7 +238,7 @@ function Player({ flow, active }: { flow: Flow; active: boolean }) {
         >
           {listed ? "Hide the exact messages" : `Read the ${flow.steps.length} exact messages`}
         </button>
-        <h4 className="idp-script-title">The exact messages</h4>
+        <h3 className="idp-script-title">The exact messages</h3>
         <ol>
           {flow.steps.map((s, i) => {
             const [a, b] = partiesOf(s);
@@ -264,7 +264,7 @@ function Player({ flow, active }: { flow: Flow; active: boolean }) {
         </ol>
       </div>
       <div className="idp-flow-intro">
-        <h4 className="display">{flow.eyebrow}</h4>
+        <h3 className="display">{flow.eyebrow}</h3>
         <p>{flow.intro}</p>
       </div>
     </div>

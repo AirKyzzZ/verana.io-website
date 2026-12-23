@@ -489,17 +489,48 @@
     height: 1.25rem;
   }
   .idp-tech {
-    display: grid;
-    gap: 1.75rem;
-    align-content: start;
-    padding: 1.75rem 1.25rem 2.25rem;
+    --pad: 1.25rem;
     border-top: 1px solid var(--color-rule);
     background: #f4eeff;
     font-size: 0.9375rem;
     line-height: 1.5;
   }
+  .idp-tech summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 4.5rem;
+    padding: 1rem var(--pad);
+    list-style: none;
+    cursor: pointer;
+  }
+  .idp-tech summary::-webkit-details-marker {
+    display: none;
+  }
+  .idp-tech summary:focus-visible {
+    outline-offset: -4px;
+  }
+  .idp-tech summary svg {
+    flex: none;
+    width: 1.25rem;
+    transition: transform 0.25s var(--ease-out);
+  }
+  .idp-tech[open] summary svg {
+    transform: scaleY(-1);
+  }
+  .idp-tech-in {
+    display: grid;
+    gap: 1.75rem;
+    align-content: start;
+    padding: 0.5rem var(--pad) 2.25rem;
+  }
   .idp-tech-title {
     font-size: 1.625rem;
+  }
+  .idp-tech .idp-tech-part a {
+    display: inline-block;
+    padding-block: 0.25rem;
   }
   .idp-tech h4 {
     font-weight: 600;
@@ -765,6 +796,15 @@
   .idp-controls .btn[aria-disabled="true"] {
     opacity: 0.5;
   }
+  @media (max-width: 22.5rem) {
+    .idp-controls {
+      gap: 0.5rem;
+    }
+    .idp-controls .btn {
+      min-width: 0;
+      padding-inline: 0.75rem !important;
+    }
+  }
   .idp-script-toggle {
     min-height: 2.75rem;
     font-weight: 600;
@@ -900,7 +940,13 @@
       display: none;
     }
   }
+  @media (max-width: 39.99rem) {
+    .idp-sheet[data-state="loading"] .idp-address > div:first-child dd {
+      min-height: 7rem;
+    }
+  }
   @media (scripting: enabled) and (max-width: 63.99rem) {
+    .idp-tech[data-early="true"] .idp-tech-in,
     .idp-script[data-listed="false"] ol {
       display: none;
     }
@@ -963,9 +1009,11 @@
     .idp-plot[data-plot="app"] .idp-tower > .idp-opening {
       width: 82%;
     }
-    .idp-verdict,
-    .idp-tech {
+    .idp-verdict {
       padding: 2.25rem;
+    }
+    .idp-tech {
+      --pad: 2.25rem;
     }
     .idp-proof {
       grid-template-columns: 8.5rem minmax(0, 1fr);
@@ -1122,14 +1170,23 @@
       min-height: 25rem;
     }
     .idp-tech {
+      --pad: 3rem;
       grid-column: 1 / -1;
+    }
+    .idp-tech summary {
+      min-height: 0;
+      padding-block: 2.25rem 1.5rem;
+    }
+    .idp-tech:not([open]) summary {
+      padding-block: 2rem;
+    }
+    .idp-tech-in {
       grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 0.8fr);
       gap: 1.5rem 3rem;
-      min-height: 25rem;
-      padding: 2.5rem 3rem 3rem;
+      min-height: 19rem;
+      padding-block: 0 3rem;
     }
     .idp-tech-title {
-      grid-column: 1 / -1;
       font-size: 2rem;
     }
     .idp-talk {
@@ -1227,11 +1284,11 @@
       top: 2.5rem;
       right: 3rem;
     }
-    .idp-address > div:first-child dd {
+    .idp-sheet:not([data-state="error"]) .idp-address > div:first-child dd {
       min-height: 6rem;
     }
-    .idp-tech {
-      min-height: 29.5rem;
+    .idp-tech-in {
+      min-height: 24.125rem;
     }
     .idp-proof-facts > div {
       display: grid;

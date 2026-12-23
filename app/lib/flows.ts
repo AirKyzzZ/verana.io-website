@@ -34,7 +34,7 @@ export const FLOWS: Flow[] = [
     title: "A person connects to a service",
     lead: "The app checks the service, the person says yes, then the service checks the app.",
     intro:
-      "An AG-UI compatible frontend (a Verifiable User Agent) connects to an enterprise AI agent (a Verifiable Service). The frontend resolves the agent's DID, checks its ECS-Service and ECS-Org or ECS-Persona credentials and their issuers, and shows a Proof-of-Trust. After the user accepts, it opens a DIDComm session, presents an ECS-UserAgent credential (and optionally an ECS-Badge for the human), then the AG-UI session is bootstrapped over the DIDComm session.",
+      "An AG-UI compatible frontend (a Verifiable User Agent) connects to an enterprise AI agent (a Verifiable Service). The frontend resolves the agent’s DID, checks its ECS-Service and ECS-Org or ECS-Persona credentials and their issuers, and shows a Proof-of-Trust. After the user accepts, it opens a DIDComm session, presents an ECS-UserAgent credential (and optionally an ECS-Badge for the human), then the AG-UI session is bootstrapped over the DIDComm session.",
     actors: [
       { id: "user", label: "User", who: "the person", kind: "person" },
       { id: "vua", label: "Frontend (VUA)", who: "the app they use", kind: "wallet" },
@@ -275,10 +275,10 @@ export const FLOWS: Flow[] = [
     title: "Two people open a private connection",
     lead: "Here the connection comes first, by QR code. The two apps then check each other.",
     intro:
-      "Alice and Bob use a chat application (each a Verifiable User Agent) and want a private peer-to-peer DIDComm connection. Alice shows a QR code, an out-of-band DIDComm invitation, that Bob scans. Once connected, both agents present an ECS-UserAgent credential, and each verifies through the public registry that the credential's issuer is accredited, so each knows the other is a legitimate user agent. They can then optionally share more credentials over the channel.",
+      "Alice and Bob use a chat application (each a Verifiable User Agent) and want a private peer-to-peer DIDComm connection. Alice shows a QR code, an out-of-band DIDComm invitation, that Bob scans. Once connected, both agents present an ECS-UserAgent credential, and each verifies through the public registry that the credential’s issuer is accredited, so each knows the other is a legitimate user agent. They can then optionally share more credentials over the channel.",
     actors: [
-      { id: "alice", label: "Alice's VUA", who: "the app Alice uses", kind: "wallet" },
-      { id: "bob", label: "Bob's VUA", who: "the app Bob uses", kind: "wallet" },
+      { id: "alice", label: "Alice’s VUA", who: "the app Alice uses", kind: "wallet" },
+      { id: "bob", label: "Bob’s VUA", who: "the app Bob uses", kind: "wallet" },
       { id: "vpr", label: "Public Registry", who: "the public list", kind: "registry" },
     ],
     steps: [

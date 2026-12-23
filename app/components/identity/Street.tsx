@@ -95,7 +95,7 @@ export function Street() {
               This is the pattern for production.
             </p>
             <p className="idp-term">
-              Verifiable Service, pattern 2, delegated. The Organization service holds
+              Verifiable Service, pattern 2, delegated. The organisation’s service holds
               ECS-Organization and issues ECS-Service to each Actor.
             </p>
           </div>

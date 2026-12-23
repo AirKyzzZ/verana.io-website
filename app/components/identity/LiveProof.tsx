@@ -163,93 +163,115 @@ function CardRow({
   );
 }
 
-function Technical({ proof, blank }: { proof: Proof | null; blank: string | null }) {
+function Technical({
+  proof,
+  blank,
+  open,
+  onOpen,
+}: {
+  proof: Proof | null;
+  blank: string | null;
+  open: boolean | null;
+  onOpen: (open: boolean) => void;
+}) {
   const permissions = proof?.permissions ?? [];
   return (
-    <div className="idp-tech">
-      <h3 className="display idp-tech-title">The technical record</h3>
-      <div className="idp-tech-part">
-        <h4>Trust chain</h4>
-        {proof?.chain.length ? (
-          <ul>
-            {proof.chain.map((link) => (
-              <li key={`${link.schema}-${link.from}`}>
-                <b>{link.schema}</b> <span className="idp-tech-ids">{link.ids}</span>
-                <span className="idp-tech-line">
-                  <span className="idp-tech-role">Issuer</span>
-                  {link.from.startsWith("did:") ? (
-                    <Did did={link.from} />
-                  ) : (
-                    <span className="font-mono">{link.from}</span>
-                  )}
-                </span>
-              </li>
-            ))}
-            <li className="idp-tech-ids">Presented by the DID above.</li>
-          </ul>
-        ) : (
-          <p>{blank ?? "No verified credential."}</p>
-        )}
-        {proof?.failed.length ? (
-          <>
-            <h4>Failed verification</h4>
+    <details
+      className="idp-tech"
+      open={open ?? true}
+      data-early={open === null}
+      onToggle={(e) => onOpen(e.currentTarget.open)}
+    >
+      <summary>
+        <h3 className="display idp-tech-title">The technical record</h3>
+        <svg viewBox="0 0 16 16" aria-hidden>
+          <path d="M2 5l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="1.6" />
+        </svg>
+      </summary>
+      <div className="idp-tech-in">
+        <div className="idp-tech-part">
+          <h4>Trust chain</h4>
+          {proof?.chain.length ? (
             <ul>
-              {proof.failed.map((f) => (
-                <li key={f.id}>
-                  <span className="font-mono">{breakable(f.id)}</span>
-                  <span className="idp-tech-ids"> {f.reason}</span>
+              {proof.chain.map((link) => (
+                <li key={`${link.schema}-${link.from}`}>
+                  <b>{link.schema}</b> <span className="idp-tech-ids">{link.ids}</span>
+                  <span className="idp-tech-line">
+                    <span className="idp-tech-role">Issuer</span>
+                    {link.from.startsWith("did:") ? (
+                      <Did did={link.from} />
+                    ) : (
+                      <span className="font-mono">{link.from}</span>
+                    )}
+                  </span>
+                </li>
+              ))}
+              <li className="idp-tech-ids">Presented by the DID above.</li>
+            </ul>
+          ) : (
+            <p>{blank ?? "No verified credential."}</p>
+          )}
+          {proof?.failed.length ? (
+            <>
+              <h4>Failed verification</h4>
+              <ul>
+                {proof.failed.map((f) => (
+                  <li key={f.id}>
+                    <span className="font-mono">{breakable(f.id)}</span>
+                    <span className="idp-tech-ids"> {f.reason}</span>
+                  </li>
+                ))}
+              </ul>
+            </>
+          ) : null}
+        </div>
+        <div className="idp-tech-part">
+          <h4>Permissions in the registry</h4>
+          {permissions.length ? (
+            <ul className="idp-perms">
+              {permissions.map((p) => (
+                <li key={p.id}>
+                  <span>
+                    {p.plain}
+                    <span className="idp-tech-ids">
+                      Schema {p.schema}, ecosystem {p.ecosystem}
+                    </span>
+                  </span>
+                  <span className="font-mono">
+                    {p.role}
+                    <span className="idp-tech-ids">{p.state}</span>
+                  </span>
                 </li>
               ))}
             </ul>
-          </>
-        ) : null}
+          ) : (
+            <p>{blank ?? "None."}</p>
+          )}
+        </div>
+        <div className="idp-tech-part">
+          <h4>Linked Verifiable Presentations</h4>
+          {proof?.presentations.length ? (
+            <ul>
+              {proof.presentations.map((url) => (
+                <li key={url}>
+                  <a
+                    href={url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="idp-did font-mono"
+                    title={url}
+                  >
+                    {breakable(url.split("/").pop() || url)}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p>{blank ?? "None found."}</p>
+          )}
+        </div>
       </div>
-      <div className="idp-tech-part">
-        <h4>Permissions in the registry</h4>
-        {permissions.length ? (
-          <ul className="idp-perms">
-            {permissions.map((p) => (
-              <li key={p.id}>
-                <span>
-                  {p.plain}
-                  <span className="idp-tech-ids">
-                    Schema {p.schema}, ecosystem {p.ecosystem}
-                  </span>
-                </span>
-                <span className="font-mono">
-                  {p.role}
-                  <span className="idp-tech-ids">{p.state}</span>
-                </span>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p>{blank ?? "None."}</p>
-        )}
-      </div>
-      <div className="idp-tech-part">
-        <h4>Linked Verifiable Presentations</h4>
-        {proof?.presentations.length ? (
-          <ul>
-            {proof.presentations.map((url) => (
-              <li key={url}>
-                <a
-                  href={url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="idp-did font-mono"
-                  title={url}
-                >
-                  {breakable(url.split("/").pop() || url)}
-                </a>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p>{blank ?? "None found."}</p>
-        )}
-      </div>
-    </div>
+    </details>
   );
 }
 
@@ -259,6 +281,7 @@ export function LiveProof({ first, network }: { first: ResolvePayload | null; ne
   const [custom, setCustom] = useState("");
   const [run, setRun] = useState(0);
   const [held, setHeld] = useState<number>();
+  const [record, setRecord] = useState<boolean | null>(null);
   const [state, setState] = useState<State>(
     first ? { kind: "done", proof: readProof(first) } : { kind: "loading" },
   );
@@ -300,6 +323,8 @@ export function LiveProof({ first, network }: { first: ResolvePayload | null; ne
   }, [ask, first, step]);
 
   useEffect(() => () => request.current?.abort(), []);
+
+  useEffect(() => setRecord(window.matchMedia("(min-width: 64rem)").matches), []);
 
   function pick(key: string) {
     touched.current = true;
@@ -446,7 +471,7 @@ export function LiveProof({ first, network }: { first: ResolvePayload | null; ne
               <dl className="idp-address">
                 <div>
                   <dt>DID</dt>
-                  <dd>{proof ? <Did did={proof.did} /> : null}</dd>
+                  <dd>{proof ? <Did did={proof.did} /> : loading ? null : "Not read"}</dd>
                 </div>
                 <div>
                   <dt>Checked at</dt>
@@ -457,7 +482,9 @@ export function LiveProof({ first, network }: { first: ResolvePayload | null; ne
                       </>
                     ) : proof ? (
                       `No entry on ${proof.network}`
-                    ) : null}
+                    ) : loading ? null : (
+                      "Not read"
+                    )}
                   </dd>
                 </div>
               </dl>
@@ -482,7 +509,7 @@ export function LiveProof({ first, network }: { first: ResolvePayload | null; ne
                 blank={blank}
               />
             </div>
-            <Technical proof={proof} blank={blank} />
+            <Technical proof={proof} blank={blank} open={record} onOpen={setRecord} />
           </div>
         </div>
         <p className="sr-only" role="status">
