@@ -158,7 +158,7 @@ export default function Footer() {
                   href={body.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`Verana ${body.name}`}
+                  aria-label={`Verana${body.name}`}
                   className="foot-body"
                 >
                   <svg viewBox="0 0 54 52" aria-hidden>
