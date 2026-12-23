@@ -1,6 +1,6 @@
 import "./page.css";
 import { Keystone } from "../home/kit/Keystone";
-import { PagePhoto, type PagePhotoName } from "./PagePhoto";
+import { PagePhoto, photoRatio, type PagePhotoName } from "./PagePhoto";
 
 export function PageTop({
   title,
@@ -32,7 +32,7 @@ export function PageTop({
             <PagePhoto
               name={photo}
               alt=""
-              sizes="(min-width: 64rem) 80vw, 150vw"
+              sizes={`(min-width: 64rem) ${Math.round(45 * photoRatio(photo))}vw, ${Math.round(88 * photoRatio(photo))}vw`}
               position={position}
               priority
             />

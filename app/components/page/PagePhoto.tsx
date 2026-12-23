@@ -26,13 +26,15 @@ const PHOTOS: Record<
   mason: WIDE,
   building: WIDE,
   letterboxes: WIDE,
-  library: { dir: "home", widths: [640, 1200], width: 1200, height: 675 },
-  "server-hall": { dir: "home", widths: [640, 1200], width: 1200, height: 675 },
+  library: { dir: "home", widths: [640, 900, 1200, 1920], width: 1200, height: 675 },
+  "server-hall": { dir: "home", widths: [640, 900, 1200, 1920], width: 1200, height: 675 },
   parliament: { dir: "home", widths: [640, 1200], width: 1200, height: 900 },
-  pylons: { dir: "home", widths: [640, 1200], width: 1200, height: 900 },
-  station: { dir: "home", widths: [640, 1200], width: 1200, height: 900 },
+  pylons: { dir: "home", widths: [640, 900, 1200, 1920], width: 1200, height: 900 },
+  station: { dir: "home", widths: [640, 900, 1200, 1920], width: 1200, height: 900 },
   junction: { dir: "home", widths: [640, 1200], width: 1200, height: 720 },
 };
+
+export const photoRatio = (name: PagePhotoName) => PHOTOS[name].width / PHOTOS[name].height;
 
 export function PagePhoto({
   name,
