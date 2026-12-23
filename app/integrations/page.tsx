@@ -24,7 +24,7 @@ export default function Integrations() {
       <NextPage
         href="/infrastructure"
         title="Build"
-        line="Every part of the stack, for the people who build with it."
+        line="The whole open stack, for the people who build with it."
         photo="mason"
       />
     </>

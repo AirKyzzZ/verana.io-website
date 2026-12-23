@@ -111,7 +111,7 @@ export function LogoRules() {
         </p>
         <div className="brp-small">
           <img src="/images/brand/verana-logo-aubergine.svg" alt="" width="94" height="24" />
-          <p>The smallest it may be: 24 px on screen, 8 mm in print.</p>
+          <p>The smallest it may be: 24&nbsp;px on screen, 8&nbsp;mm in&nbsp;print.</p>
         </div>
       </div>
       <ul className="wrap brp-donts">

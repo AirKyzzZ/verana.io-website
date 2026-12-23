@@ -69,7 +69,7 @@
       color 0.4s ease;
   }
   .ucp-step-title {
-    padding-top: 0.125rem;
+    padding-block: 0.125rem 0.3125rem;
     font-size: clamp(1.5rem, 1.35rem + 0.5vw, 1.875rem);
     line-height: 1.15;
     letter-spacing: -0.015em;

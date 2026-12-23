@@ -88,7 +88,7 @@ export function AgentStory() {
           <li>
             <Step n={1} title="Acme stands behind its agent" story={story}>
               The agent is itself a verifiable service. It holds an ECS-Service credential issued
-              by Acme’s organization service, so anyone can see whose agent it is.
+              by Acme’s organisation service, so anyone can see whose agent it is.
             </Step>
             <ul className="uca-proofs" role="list">
               <Proof name="The agent" kind="ECS-Service" emblem="agent" on={shown(1)} checked={shown(3)} />

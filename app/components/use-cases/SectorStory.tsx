@@ -87,14 +87,14 @@ export function SectorStory() {
           </li>
           <li>
             <Step n={3} title="Acme checks a supplier before it orders" story={story}>
-              Its systems verify the supplier’s organization credential against the registry.
+              Its systems verify the supplier’s organisation credential against the registry.
               Trust between the two companies is checked in real time.
             </Step>
             <div className="ucs-supplier" data-on={shown(3)}>
               <ProofCard
                 name="Supplier"
                 emblem="product"
-                kind="Organization credential"
+                kind="Organisation credential"
                 className="ucp-card"
                 state={shown(3) === "wait" ? "claimed" : "verified"}
               />

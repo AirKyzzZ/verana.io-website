@@ -23,7 +23,7 @@ export default function UseCases() {
         layout="arch"
         photo="station"
         position="50% 60%"
-        title="One trust infrastructure, many entry points"
+        title={"One trust infrastructure, many\u00a0entry points"}
         intro="The four below overlap, and you may recognise yourself in several. A bank that reuses identity checks on its customers (KYC) today runs AI agents tomorrow."
       >
         <a href={LINKS.playground} className="btn btn-paper">

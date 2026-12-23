@@ -16,7 +16,7 @@ const RULES = [
     figure: "25",
     unit: "seats at most",
     name: "Up to 25 seats",
-    text: "Held by identified, diverse organizations, for a limited term.",
+    text: "Held by identified, diverse organisations, for a limited term.",
   },
   {
     layer: "vote",
@@ -59,6 +59,18 @@ function Seat() {
 }
 
 const seatAngle = (i: number) => -90 + ((i + 0.5) * 180) / SEATS;
+
+const ROWS = [
+  { seats: 9, radius: 500 },
+  { seats: 8, radius: 418 },
+  { seats: 8, radius: 336 },
+];
+const PHONE_SEATS = ROWS.flatMap(({ seats, radius }) =>
+  Array.from({ length: seats }, (_, i) => ({
+    radius,
+    angle: ((i - (seats - 1) / 2) * 37.5 * 180) / (radius * Math.PI),
+  }))
+);
 
 export function Council() {
   const { ref, step, go } = useTimeline<HTMLDivElement>([0, 1300, 2900, 4300, 6000], {
@@ -107,9 +119,12 @@ export function Council() {
               </g>
             ))}
           </svg>
-          <svg viewBox="0 0 350 600" className="abp-seats abp-seats-grid">
-            {Array.from({ length: SEATS }, (_, i) => (
-              <g key={i} transform={`translate(${35 + (i % 5) * 70} ${56 + Math.floor(i / 5) * 121}) scale(0.62)`}>
+          <svg viewBox="-175 -540 350 276" className="abp-seats abp-seats-rows">
+            {PHONE_SEATS.map(({ radius, angle }, i) => (
+              <g
+                key={i}
+                transform={`rotate(${angle.toFixed(3)}) translate(0 ${-radius}) scale(0.41)`}
+              >
                 <g className="abp-seat" style={{ "--i": i } as CSSProperties}>
                   <Seat />
                 </g>
@@ -164,7 +179,7 @@ export function Council() {
           </a>
           <p className="abp-small">
             verana.io is the network and software site. Questions about governance, membership and
-            programs belong to the Foundation and the Council.
+            programmes belong to the Foundation and the Council.
           </p>
         </div>
       </div>

@@ -164,6 +164,12 @@
     font-size: clamp(1.625rem, 1.2rem + 1.4vw, 2.5rem);
     line-height: 1.16;
   }
+  .itp-foot-note {
+    margin-top: 1rem;
+    color: var(--color-muted);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+  }
   .itp-foot-link {
     display: inline-flex;
     align-items: center;

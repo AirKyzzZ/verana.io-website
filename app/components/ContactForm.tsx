@@ -188,7 +188,7 @@ export function ContactForm() {
 
       <div className="ctp-field">
         <label htmlFor="organization">
-          Organization
+          Organisation
           <Optional />
         </label>
         <input id="organization" name="organization" autoComplete="organization" />

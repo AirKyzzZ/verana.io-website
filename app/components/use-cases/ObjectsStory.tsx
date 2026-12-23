@@ -99,7 +99,7 @@ export function ObjectsStory() {
         <li>
           <Step n={1} title="Every meter carries a card" story={story}>
             Each meter is a verifiable service, a machine that can prove who runs it. It holds an
-            ECS-Service credential issued by the grid operator’s organization service and anchored
+            ECS-Service credential issued by the grid operator’s organisation service and anchored
             to the public registry.
           </Step>
         </li>

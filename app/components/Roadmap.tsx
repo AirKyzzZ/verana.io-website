@@ -38,7 +38,7 @@ const PHASES: Phase[] = [
     status: "progress",
     items: [
       "Trust graph and indexer APIs",
-      "Operator authorization",
+      "Operator authorisation",
       "Business and cloud wallets",
       "Wallet integrations and playground",
     ],
@@ -51,7 +51,7 @@ const PHASES: Phase[] = [
     status: "planned",
     items: [
       "Council-based governance",
-      "vLEI organizational trust",
+      "vLEI organisational trust",
       "Security audit",
       "Genesis validator rehearsal",
     ],

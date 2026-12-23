@@ -82,6 +82,11 @@
     font: 400 37px var(--font-display);
     text-anchor: middle;
   }
+  @media (max-width: 22rem) {
+    .ucs-word {
+      font-size: 41px;
+    }
+  }
   .ucs-arch .k-key {
     position: absolute;
     top: -1.75cqw;

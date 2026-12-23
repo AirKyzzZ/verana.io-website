@@ -4,7 +4,7 @@ import "./about.css";
 const TERMS = [
   {
     name: "Open standards",
-    text: "Every service, organization, person and AI agent can be verified before the first interaction.",
+    text: "Every service, organisation, person and AI agent can be verified before the first interaction.",
     instead: "No closed identity silo.",
   },
   {

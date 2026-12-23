@@ -24,12 +24,20 @@
     grid-template-columns: minmax(0, 1fr);
     gap: 2.75rem 3rem;
   }
+  .ctp-field {
+    display: flex;
+    flex-direction: column;
+  }
   .ctp-field label {
     display: block;
+    margin-bottom: 0.25rem;
     font-family: var(--font-display);
     font-size: 1.625rem;
     line-height: 1.2;
     letter-spacing: -0.02em;
+  }
+  .ctp-field:has(.ctp-optional) input {
+    margin-top: auto;
   }
   .ctp-optional {
     color: var(--color-muted);

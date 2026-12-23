@@ -24,7 +24,7 @@ export default function About() {
         photo="building"
         position="50% 12%"
         title="The trust layer the internet never had"
-        intro="Verana is open, public, neutral infrastructure. It lets people, organizations, services and AI agents prove who they are and check each other before they connect."
+        intro="Verana is open, public, neutral infrastructure. It lets people, organisations, services and AI agents prove who they are and check each other before they connect."
       >
         <a href={LINKS.docs} className="btn btn-paper">
           Read the docs

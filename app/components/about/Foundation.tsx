@@ -67,7 +67,7 @@ export function Foundation() {
           </p>
           <p className="abp-body">
             The work happens in public working groups, where members advance the specifications and
-            the software together. Organizations and individuals take part through membership and
+            the software together. Organisations and individuals take part through membership and
             grants. Everything the Foundation produces stays open: the specs are openly licensed
             and the code is open source.
           </p>

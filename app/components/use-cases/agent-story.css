@@ -127,6 +127,12 @@
     }
   }
 
+  @media (max-width: 47.99rem) {
+    .uca-photo img {
+      object-position: 62% 50%;
+    }
+  }
+
   @media (min-width: 64rem) and (max-width: 79.99rem) {
     .uca {
       padding-block: 6rem 4.5rem;

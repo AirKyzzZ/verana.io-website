@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ProofCard } from "../home/kit/ProofCard";
 import { Keystone } from "../home/kit/Keystone";
@@ -44,6 +45,9 @@ function Ring() {
 
 export function MosipCase() {
   const { ref, step, replay } = useTimeline<HTMLDivElement>(SCENE, { amount: 0.6 });
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
+  const reached = (at: number) => !ready || step >= at;
 
   return (
     <section className="itp-case on-paper">
@@ -59,7 +63,7 @@ export function MosipCase() {
             className="itp-logo"
           />
           <p>
-            MOSIP is the open-source platform behind national ID programs. It integrates with
+            MOSIP is the open-source platform behind national ID programmes. It integrates with
             Verana through its Inji suite, in a foundational Resident ID pilot on the public test
             network.
           </p>
@@ -76,7 +80,7 @@ export function MosipCase() {
             <article key={service.key} className="itp-arch" data-service={service.key}>
               <Ring />
               <Keystone
-                state={step >= service.checkedAt ? "verified" : "empty"}
+                state={reached(service.checkedAt) ? "verified" : "empty"}
                 className="itp-key"
               />
               <div className="itp-opening">
@@ -93,7 +97,7 @@ export function MosipCase() {
               name="Resident ID"
               emblem="citizen"
               kind="Pilot on the test network"
-              state={step >= 4 ? "verified" : "claimed"}
+              state={reached(4) ? "verified" : "claimed"}
               className="itp-card"
             />
           </div>
@@ -116,10 +120,15 @@ export function MosipCase() {
       </div>
 
       <div className="wrap itp-foot">
-        <p className="display itp-foot-line">
-          The green keystone means the lookup passed: the service is identified before the card
-          changes hands.
-        </p>
+        <div>
+          <p className="display itp-foot-line">
+            A green keystone means the lookup passed: the service is identified before the card
+            changes hands.
+          </p>
+          <p className="itp-foot-note">
+            This drawing shows how the check works. It does not read the pilot live.
+          </p>
+        </div>
         <Link href="/identity" className="link itp-foot-link">
           Look up a service yourself
         </Link>
