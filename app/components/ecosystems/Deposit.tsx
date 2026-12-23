@@ -34,7 +34,7 @@ const DELAYS = [0, 220, 440, 660, 880, 1100, 1320, 1540, 2300, 3700, 4500];
 const CAPTIONS: Record<Kind, string> = {
   earn: "Each paid operation adds Trust Units. The score grows with real use.",
   slash:
-    "An authority slashes 800 TU for misbehavior. Until this is repaid, the participant’s permissions are non-trustable.",
+    "An authority slashes 800 TU for misbehaviour. Until this is repaid, the participant’s permissions are non-trustable.",
   repay: "The participant repays the slash. Its deposit and its score are back.",
 };
 
@@ -50,7 +50,7 @@ const TERMS = [
     text: "TU are non-transferable and non-refundable. Their value is fiat-pegged, which means tied to ordinary money.",
   },
   {
-    term: "Destroyed on misbehavior",
+    term: "Destroyed on misbehaviour",
     text: "A network or ecosystem authority can destroy TU. That is what makes a bad actor sanctionable.",
   },
   {

@@ -409,6 +409,9 @@
   .ecop-schema-card .k-card-name {
     font-size: max(10cqw, 14px);
   }
+  .ecop-schema-card .k-card-kind {
+    display: none;
+  }
   .ecop-schema:nth-child(even) {
     --turn: 4deg;
   }
@@ -461,11 +464,6 @@
       visibility: hidden;
     }
   }
-  @media (scripting: enabled) and (max-width: 63.99rem) {
-    .ecop-fee[data-active="false"] {
-      display: none;
-    }
-  }
   @media (scripting: none) {
     .ecop-hint,
     .ecop-again {
@@ -503,8 +501,15 @@
       grid-template-columns: 1fr;
       align-content: start;
     }
+    .ecop-climb {
+      max-width: 40rem;
+    }
     .ecop-schema-card {
       --card-w: 11rem;
+    }
+    .ecop-schema-card .k-card-kind {
+      display: block;
+      font-size: max(5.7cqw, 14px);
     }
   }
 

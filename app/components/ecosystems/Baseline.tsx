@@ -14,7 +14,7 @@ const PLACES: { role: string; kind: string; cards: Schema[] }[] = [
         name: "Organization",
         id: "ECS-Organization",
         emblem: "bank",
-        body: "A legal organization that operates one or more verifiable services.",
+        body: "A legal organisation that operates one or more verifiable services.",
       },
       {
         name: "Persona",
@@ -38,7 +38,7 @@ const PLACES: { role: string; kind: string; cards: Schema[] }[] = [
         name: "Badge",
         id: "ECS-Badge",
         emblem: "work",
-        body: "A human actor, usually an employee of the organization that issued it. A person holds it, a verifiable service issues it, and it carries their identity and attributes.",
+        body: "A human actor, usually an employee of the organisation that issued it. A person holds it, a verifiable service issues it, and it carries their identity and attributes.",
       },
     ],
   },

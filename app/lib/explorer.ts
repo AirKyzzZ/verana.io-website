@@ -116,7 +116,7 @@ export const ACME: ExplorerFixture = {
       x: 0.5,
       row: 2,
       detail: [
-        "Holder of ECS-Organization: identifies Acme Corp, the legal organization.",
+        "Holder of ECS-Organization: identifies Acme Corp, the legal organisation.",
         "Holder of ECS-Service: identifies this service itself.",
         "Issuer of ECS-Service: identifies Acme’s other services.",
         "Issuer of ECS-Badge: identifies Acme’s employees.",
@@ -194,7 +194,7 @@ export const ACME: ExplorerFixture = {
       to: "agent",
       verb: "issues ECS-Service to",
       caption:
-        "The Corporate AI Agent is identified the same way, with an ECS-Service credential issued by the Main Organization service. The organization stands behind its agent.",
+        "The Corporate AI Agent is identified the same way, with an ECS-Service credential issued by the Main Organization service. The organisation stands behind its agent.",
       path: [
         [0.5, 2.31],
         [0.5, 3],

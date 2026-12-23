@@ -124,6 +124,7 @@ function Case({ fixture, active }: { fixture: ExplorerFixture; active: boolean }
   );
 
   const story = useRef<HTMLDivElement>(null);
+  const detail = useRef<HTMLDivElement>(null);
   const follow = useRef(false);
   const read = (next: Selection) => {
     follow.current = true;
@@ -131,7 +132,7 @@ function Case({ fixture, active }: { fixture: ExplorerFixture; active: boolean }
   };
 
   useEffect(() => {
-    const el = story.current;
+    const el = selection ? detail.current : story.current;
     if (!el || !follow.current) return;
     follow.current = false;
     el.focus({ preventScroll: true });
@@ -153,9 +154,36 @@ function Case({ fixture, active }: { fixture: ExplorerFixture; active: boolean }
     >
       <div className="ecox-side">
         <p className="ecox-intro">{fixture.intro}</p>
-        <div ref={story} tabIndex={-1} className="ecox-story" style={{ outline: "none" }}>
+        <div
+          ref={story}
+          tabIndex={-1}
+          className="ecox-story"
+          data-away={selection !== null}
+          style={{ outline: "none" }}
+        >
+          <ol className="ecox-steps">
+            {fixture.steps.map((s, i) => (
+              <li key={s.title} data-active={i === step}>
+                <button
+                  type="button"
+                  className="ecox-step"
+                  aria-current={i === step ? "step" : undefined}
+                  onClick={() => visit(i)}
+                >
+                  <span className="ecox-step-n">{i + 1}</span>
+                  <span className="display ecox-step-title">{s.title}</span>
+                </button>
+                <p className="ecox-caption">{s.caption}</p>
+              </li>
+            ))}
+          </ol>
+          <p className="sr-only" aria-live="polite">
+            {fixture.steps[step].caption}
+          </p>
+        </div>
+        <div ref={detail} tabIndex={-1} className="ecox-detail" aria-live="polite" style={{ outline: "none" }}>
           {selection ? (
-            <div className="ecox-detail" key={selection.id} aria-live="polite">
+            <div className="ecox-detail-in" key={selection.id}>
               {node ? (
                 <>
                   <h3 className="display ecox-detail-name">{node.label}</h3>
@@ -198,29 +226,7 @@ function Case({ fixture, active }: { fixture: ExplorerFixture; active: boolean }
                 Back to the tour, step {step + 1}
               </button>
             </div>
-          ) : (
-            <>
-              <ol className="ecox-steps">
-                {fixture.steps.map((s, i) => (
-                  <li key={s.title} data-active={i === step}>
-                    <button
-                      type="button"
-                      className="ecox-step"
-                      aria-current={i === step ? "step" : undefined}
-                      onClick={() => visit(i)}
-                    >
-                      <span className="ecox-step-n">{i + 1}</span>
-                      <span className="display ecox-step-title">{s.title}</span>
-                    </button>
-                    <p className="ecox-caption">{s.caption}</p>
-                  </li>
-                ))}
-              </ol>
-              <p className="sr-only" aria-live="polite">
-                {fixture.steps[step].caption}
-              </p>
-            </>
-          )}
+          ) : null}
         </div>
         <div className="ecox-tour">
           <button

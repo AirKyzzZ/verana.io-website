@@ -191,19 +191,19 @@ function Climb({ mode }: { mode: Mode }) {
   const span = (from: number, to: number): [number, number] =>
     side === 1 ? [from, to] : [-to, -from];
   const stones: { id: StoneId; from: number; to: number }[] = [
-    { id: mode.payer, from: 61, to: 90 },
-    { id: grantor, from: 25, to: 58 },
-    { id: "ecosystem", from: -22, to: 22 },
+    { id: mode.payer, from: 63, to: 90 },
+    { id: grantor, from: 30, to: 60 },
+    { id: "ecosystem", from: -27, to: 27 },
   ];
   const place = (from: number, to: number, id: StoneId) =>
     id === "ecosystem"
-      ? polar(268, side * 10.6)
+      ? polar(268, side * 12.6)
       : polar((T_INNER + T_OUTER) / 2, (side * (from + to)) / 2);
 
   return (
     <svg viewBox="0 0 350 352" className="ecop-climb" data-payer={mode.payer} aria-hidden>
       <g transform={`translate(${x0} 352)`}>
-        {[58, 22].map((from) => (
+        {[60, 27].map((from) => (
           <path key={from} d={wedge(T_INNER, T_OUTER, ...span(from, from + 3), 1.2)} fill="#5f29d6" />
         ))}
         {stones.map(({ id, from, to }) => {
@@ -237,7 +237,7 @@ function Climb({ mode }: { mode: Mode }) {
               style={
                 {
                   "--from": `${side * 76}deg`,
-                  "--to": `${side * (id === "ecosystem" ? 8 : 41)}deg`,
+                  "--to": `${side * (id === "ecosystem" ? 12 : 45)}deg`,
                   "--n": i,
                 } as React.CSSProperties
               }

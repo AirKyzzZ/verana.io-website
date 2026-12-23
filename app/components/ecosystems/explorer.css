@@ -49,7 +49,7 @@
     text-wrap: pretty;
   }
   .ecox-facade {
-    order: 1;
+    order: 3;
     margin: 1.5rem -1.25rem 0;
     padding: 1.25rem 0.25rem 0.75rem;
     background: #763ef0
@@ -58,21 +58,28 @@
     color: #ffffff;
   }
   .ecox-tour {
-    order: 2;
+    order: 1;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
+    margin-top: 1.5rem;
     padding-block: 0.75rem;
-    border-bottom: 1px solid var(--color-rule);
+    border-block: 1px solid var(--color-rule);
     font-weight: 600;
     font-variant-numeric: tabular-nums;
   }
   .ecox-story {
-    order: 3;
-    min-height: 15rem;
-    padding-top: 1.25rem;
+    order: 2;
+    padding-top: 0.75rem;
+    scroll-margin-top: calc(var(--nav-h) + 6rem);
+  }
+  .ecox-detail {
+    order: 4;
     scroll-margin-top: calc(var(--nav-h) + 1rem);
+  }
+  .ecox-detail-in {
+    padding-top: 1.5rem;
   }
 
   .ecox-floors {
@@ -106,7 +113,7 @@
     position: relative;
     display: block;
     width: var(--window);
-    height: calc(var(--row-h) * 0.42);
+    height: calc(var(--row-h) * var(--window-h, 0.36));
     color: #c9b4ff;
   }
   .ecox-pane {
@@ -311,7 +318,7 @@
   }
 
   .ecox-plain {
-    order: 4;
+    order: 5;
     margin-top: 2rem;
   }
   .ecox-plain > div {
@@ -328,13 +335,37 @@
     .ecox-case[data-active="false"] {
       display: none;
     }
-    .ecox-steps li[data-active="false"] .ecox-caption {
+  }
+  @media (scripting: enabled) and (min-width: 64rem) {
+    .ecox-steps li[data-active="false"] .ecox-caption,
+    .ecox-story[data-away="true"] {
       display: none;
     }
   }
   @media (scripting: enabled) and (max-width: 63.99rem) {
+    .ecox-steps {
+      display: grid;
+    }
+    .ecox-steps li {
+      grid-area: 1 / 1;
+    }
     .ecox-steps li[data-active="false"] {
-      display: none;
+      visibility: hidden;
+    }
+  }
+  @media (max-width: 22.5rem) {
+    .ecox-floors {
+      --row-h: 9.25rem;
+    }
+    .ecox-name {
+      font-size: 0.875rem;
+      letter-spacing: -0.02em;
+    }
+    .ecox-plaque {
+      padding-inline: 0;
+    }
+    .ecox-step-title {
+      font-size: 1.5rem;
     }
   }
   @media (scripting: none) {
@@ -345,6 +376,14 @@
     .ecox-case + .ecox-case {
       margin-top: 4rem;
     }
+    .ecox-case > noscript {
+      order: 5;
+    }
+  }
+  @media (scripting: none) and (max-width: 63.99rem) {
+    .ecox-steps li {
+      margin-top: 1.25rem;
+    }
   }
 
   @media (min-width: 48rem) {
@@ -353,7 +392,8 @@
       padding: 1.5rem 1rem 0.5rem;
     }
     .ecox-floors {
-      --row-h: 10.75rem;
+      --window-h: 0.42;
+      --row-h: 11rem;
       --window: 4.25rem;
     }
     .ecox-door {
@@ -399,8 +439,22 @@
       min-height: 0;
       padding-top: 1.75rem;
     }
+    .ecox-detail {
+      order: 0;
+      padding-top: 1.75rem;
+    }
+    .ecox-story[data-away="true"] + .ecox-detail {
+      flex: 1;
+    }
+    .ecox-detail:empty {
+      display: none;
+    }
+    .ecox-detail-in {
+      padding-top: 0;
+    }
     .ecox-tour {
       order: 0;
+      margin-top: 0;
       padding-block: 1rem 0;
       border: 0;
       border-top: 1px solid var(--color-ink);
@@ -497,7 +551,7 @@
       animation: ecox-in 0.3s ease 0.55s both;
     }
     .ecox-steps li[data-active="true"] .ecox-caption,
-    .ecox-detail {
+    .ecox-detail-in {
       animation: ecox-in 0.35s ease both;
     }
   }
