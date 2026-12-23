@@ -107,86 +107,6 @@
   opacity: 0.12;
 }
 
-.hero-tools {
-  position: absolute;
-  inset: 0 0 auto;
-  z-index: 3;
-  display: flex;
-  align-items: flex-end;
-  justify-content: flex-end;
-  height: calc(100svh - var(--consent-h, 0px));
-  padding-bottom: clamp(1.25rem, 3.4vw, 2rem);
-  pointer-events: none;
-}
-.hero-pause {
-  display: grid;
-  place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  border: 1px solid #fbf8ff;
-  background: #1b0836;
-  color: #fbf8ff;
-  cursor: pointer;
-  pointer-events: auto;
-  transition:
-    transform 0.16s var(--ease-out),
-    background-color 0.2s ease,
-    color 0.2s ease;
-}
-.hero-pause:focus-visible {
-  outline: 3px solid #1b0836;
-  outline-offset: 0;
-  box-shadow: 0 0 0 6px #fbf8ff;
-}
-.hero-pause:active {
-  transform: scale(0.95);
-}
-.hero-pause svg {
-  width: 1.5rem;
-  height: 1.5rem;
-  fill: currentColor;
-}
-.hero-pause path {
-  transform-origin: 12px 12px;
-  transition:
-    opacity 0.16s ease,
-    transform 0.2s var(--ease-out);
-}
-.hero-pause-play,
-.hero-pause[aria-pressed="true"] .hero-pause-bars {
-  opacity: 0;
-  transform: scale(0.7);
-}
-.hero-pause[aria-pressed="true"] .hero-pause-play {
-  opacity: 1;
-  transform: none;
-}
-@media (hover: hover) and (pointer: fine) {
-  .hero-pause:hover {
-    background: #fbf8ff;
-    color: #1b0836;
-  }
-}
-.hero-pause-row {
-  flex: none;
-  background: transparent;
-}
-@media (min-aspect-ratio: 1/1) {
-  .hero-pause-row {
-    display: none;
-  }
-}
-@media not all and (min-aspect-ratio: 1/1) {
-  .hero-pause-corner {
-    display: none;
-  }
-}
-@media (scripting: none) {
-  .hero-pause {
-    display: none;
-  }
-}
-
 @media (min-width: 64rem) and (min-aspect-ratio: 1/1) {
   .hero-title {
     font-size: clamp(3.25rem, 5.3vw, 6.25rem);
@@ -255,7 +175,6 @@
   .hero-cloud {
     animation: hero-cloud 26s linear 3.6s infinite both;
   }
-  .hero[data-paused] .hero-cloud,
   .hero[data-away] .hero-cloud {
     animation-play-state: paused;
   }
@@ -353,12 +272,6 @@
         transform: translateY(-5rem);
       }
     }
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-pause {
-    display: none;
   }
 }
 

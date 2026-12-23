@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef } from "react";
 
 const VERT = "attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}";
 
@@ -31,47 +31,9 @@ void main(){
   gl_FragColor=vec4(vec3(.788,.706,1.)*k,k);
 }`;
 
-const Motion = createContext({ paused: false, toggle: () => {} });
-
-export function HeroMotion({ children }: { children: ReactNode }) {
-  const [paused, setPaused] = useState(false);
-  return (
-    <Motion.Provider value={{ paused, toggle: () => setPaused(!paused) }}>
-      <section className="hero on-purple" data-paused={paused || undefined}>
-        {children}
-      </section>
-    </Motion.Provider>
-  );
-}
-
-export function HeroPause({ className }: { className: string }) {
-  const { paused, toggle } = useContext(Motion);
-  return (
-    <button
-      type="button"
-      className={`hero-pause ${className}`}
-      aria-label="Pause background motion"
-      aria-pressed={paused}
-      onClick={toggle}
-    >
-      <svg viewBox="0 0 24 24" aria-hidden>
-        <path className="hero-pause-bars" d="M8 6h3v12H8zM13 6h3v12h-3z" />
-        <path className="hero-pause-play" d="M8.5 5.5v13l10-6.5z" />
-      </svg>
-    </button>
-  );
-}
-
 export default function HeroSky() {
   const ref = useRef<HTMLCanvasElement>(null);
-  const pausedRef = useRef(false);
   const syncRef = useRef(() => {});
-  const { paused } = useContext(Motion);
-
-  useEffect(() => {
-    pausedRef.current = paused;
-    syncRef.current();
-  }, [paused]);
 
   useEffect(() => {
     const canvas = ref.current;
@@ -133,7 +95,7 @@ export default function HeroSky() {
         gl.uniform4f(u.b, boxes[0], boxes[1], boxes[2], boxes[3]);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
       };
-      const running = () => visible && !pausedRef.current && !still;
+      const running = () => visible && !still;
       const loop = (now: number) => {
         raf = requestAnimationFrame(loop);
         const moving = Math.abs(mouse.tx - mouse.x) + Math.abs(mouse.ty - mouse.y) > 0.5;
@@ -219,12 +181,5 @@ export default function HeroSky() {
     };
   }, []);
 
-  return (
-    <>
-      <canvas ref={ref} className="hero-sky" aria-hidden />
-      <div className="wrap hero-tools">
-        <HeroPause className="hero-pause-corner" />
-      </div>
-    </>
-  );
+  return <canvas ref={ref} className="hero-sky" aria-hidden />;
 }

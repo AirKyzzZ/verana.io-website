@@ -1,5 +1,5 @@
 import { LINKS } from "../../lib/site";
-import HeroSky, { HeroMotion, HeroPause } from "./HeroSky";
+import HeroSky from "./HeroSky";
 import "./hero.css";
 
 const LAND = (ext: string) =>
@@ -30,7 +30,7 @@ const Aqueduct = ({ lead = false }) => (
 
 export default function Hero() {
   return (
-    <HeroMotion>
+    <section className="hero on-purple">
       <div className="hero-stone" aria-hidden>
         <div className="hero-rise">
           <picture className="hero-build">
@@ -69,13 +69,12 @@ export default function Hero() {
           <a href="#messages" className="link py-2.5">
             See it work
           </a>
-          <HeroPause className="hero-pause-row" />
         </div>
         <p className="hero-in hero-note mt-4 text-balance text-[0.9375rem]">
           Open source. Running on a public test network.
         </p>
       </div>
       <HeroSky />
-    </HeroMotion>
+    </section>
   );
 }
