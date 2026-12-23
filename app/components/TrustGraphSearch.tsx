@@ -75,9 +75,11 @@ export function TrustGraphSearch({
   const [error, setError] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
   const [touched, setTouched] = useState(false);
+  const [held, setHeld] = useState<number>();
   const seq = useRef(0);
   const input = useRef<HTMLInputElement>(null);
   const cards = useRef<HTMLUListElement>(null);
+  const drawer = useRef<HTMLDivElement>(null);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const wanted = `${surface}|${query}|${typeFilter}`;
   const shown = useRef(initial ? wanted : null);
@@ -166,6 +168,7 @@ export function TrustGraphSearch({
   function pickSurface(next: GraphSurface) {
     if (next === surface) return;
     setTouched(true);
+    setHeld(drawer.current?.offsetHeight);
     setSurface(next);
     setTypeFilter("");
     setPage(null);
@@ -280,11 +283,13 @@ export function TrustGraphSearch({
 
         <div
           id="disp-results"
+          ref={drawer}
           role="tabpanel"
           aria-labelledby={`disp-kind-${surface}`}
           aria-busy={loading}
           className="disp-drawer"
           data-stale={loading && hits.length > 0}
+          style={{ minHeight: waiting ? held : undefined }}
         >
           <div className="disp-guides" role="group" aria-label="Filter by category">
             <button
@@ -377,7 +382,9 @@ export function TrustGraphSearch({
             <p className="disp-rank">Ranked by earned trust, instead of ad spend or SEO.</p>
             <div className="disp-plate">
               <p className="disp-label on-paper">
-                <span className="display">{query || `All ${active.many}`}</span>
+                <span className="display">
+                  {query || (typeFilter ? serviceTypeName(typeFilter) : `All ${active.many}`)}
+                </span>
                 <span aria-live="polite">
                   {loading
                     ? "Searching"

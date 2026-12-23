@@ -109,7 +109,7 @@ function operatorFacts(operator: GraphOperator | null | undefined): EntryFact[] 
       label: "Who runs it",
       value: operator.name,
       note: [
-        operator.kind === "Persona" ? "Person" : operator.kind,
+        operator.kind === "Persona" ? "Person" : "Organisation",
         operator.address ?? countryName(operator.countryCode),
       ]
         .filter(Boolean)

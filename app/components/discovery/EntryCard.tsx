@@ -38,6 +38,14 @@ function Portrait({ logo, emblem }: { logo: string | null; emblem: EmblemName })
   );
 }
 
+function stayInPlace(event: React.MouseEvent<HTMLElement>) {
+  const strip = event.currentTarget;
+  const top = strip.getBoundingClientRect().top;
+  requestAnimationFrame(() =>
+    window.scrollBy({ top: strip.getBoundingClientRect().top - top, behavior: "instant" })
+  );
+}
+
 export function EntryCard({
   entry,
   open,
@@ -50,7 +58,7 @@ export function EntryCard({
   return (
     <li className="disp-card" style={style}>
       <details name="disp-entry" open={open}>
-        <summary className="disp-strip">
+        <summary className="disp-strip" onClick={stayInPlace}>
           <span className="disp-arch" aria-hidden>
             <span className="disp-arch-window">
               <Portrait key={entry.logo} logo={entry.logo} emblem={entry.emblem} />

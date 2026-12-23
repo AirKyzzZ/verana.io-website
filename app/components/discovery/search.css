@@ -224,6 +224,7 @@
     gap: 0 0.875rem;
     padding: 1.125rem 0.875rem 1.375rem;
     list-style: none;
+    scroll-margin-top: calc(var(--nav-h) + 1rem);
     cursor: pointer;
   }
   .disp-strip::-webkit-details-marker {
@@ -563,8 +564,15 @@
       grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
       gap: clamp(2.5rem, 5vw, 6rem);
       margin-top: -10rem;
-      margin-bottom: 4.5rem;
+      margin-bottom: 5.5rem;
       padding: 3rem 3.25rem 2.25rem;
+    }
+    .disp-guides {
+      flex-wrap: wrap-reverse;
+      align-content: flex-start;
+      min-height: 5.75rem;
+      margin-top: -3rem;
+      overflow: visible;
     }
     .disp-strip {
       grid-template-columns: 2.75rem minmax(0, 1.55fr) minmax(0, 1.1fr) 14rem 0.875rem;
