@@ -92,7 +92,7 @@ function Detail({ module, tabbed, on }: { module: StackModule; tabbed: boolean; 
   const [unfolded, setUnfolded] = useState(false);
 
   return (
-    <article
+    <div
       id={`stack-${module.id}`}
       className="infp-module"
       data-on={on}
@@ -157,7 +157,7 @@ function Detail({ module, tabbed, on }: { module: StackModule; tabbed: boolean; 
           </div>
         ) : null}
       </dl>
-    </article>
+    </div>
   );
 }
 

@@ -228,10 +228,10 @@
       opacity: 0;
       transform: translateX(-0.75rem);
     }
-    .uca-proof {
+    .uca-door {
       transition: opacity 0.4s ease;
     }
-    .uca-proof[data-on="wait"] {
+    .uca-proof[data-on="wait"] .uca-door {
       opacity: 0.35;
     }
   }
