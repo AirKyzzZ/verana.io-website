@@ -59,11 +59,6 @@ function logoOf(c: EcsCredential): string | undefined {
   );
 }
 
-function issuerOf(c: EcsCredential): string | null {
-  const did = c.id.split("#")[0];
-  return did.startsWith("did:") ? did : null;
-}
-
 export function hostOf(did: string): string | null {
   const parts = did.split(":");
   const raw = parts[1] === "web" ? parts[2] : parts[1] === "webvh" ? parts[3] : undefined;
@@ -88,7 +83,7 @@ function readCard(
   fields: [key: string, label: string][],
 ): CardFacts | null {
   if (!c) return null;
-  const issuer = issuerOf(c);
+  const issuer = c.issuerDid ?? null;
   return {
     schema: ECS_NAMES[c.ecsSchema] ?? c.ecsSchema,
     name: claim(c, "name"),
@@ -161,7 +156,7 @@ export function readProof(result: ResolvePayload): Proof {
     ),
     chain: credentials.map((c) => ({
       schema: ECS_NAMES[c.ecsSchema] ?? c.ecsSchema,
-      from: issuerOf(c) ?? `participant ${c.issuerParticipantId}`,
+      from: c.issuerDid ?? `participant ${c.issuerParticipantId}`,
       ids: `Ecosystem ${c.ecosystemId}, credential schema ${c.credentialSchemaId}`,
     })),
     permissions: (result.participations ?? []).map((p) => ({

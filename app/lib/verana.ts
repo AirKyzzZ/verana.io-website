@@ -39,9 +39,10 @@ export type EcsCredential = {
   ecsSchemaVersion: string;
   credentialSchemaId: number;
   issuerParticipantId: number;
+  /** Set by withIssuers. The credential id is chosen by its signer and proves nothing. */
+  issuerDid?: string | null;
   ecosystemId: number;
   participantId: number;
-  /** Credential id; for an issued credential, "<issuer DID>#<uuid>". */
   id: string;
   issuedAtTime: string;
   validFrom: string | null;
@@ -138,6 +139,32 @@ export async function resolveDid(
   if (res.status === 404) return null;
   if (!res.ok) throw new Error(`indexer resolve failed: ${res.status}`);
   return (await res.json()) as Resolution;
+}
+
+export async function participantDid(id: number): Promise<string> {
+  const res = await fetch(`${INDEXER_URL}/v4/participant/get/${id}`, {
+    next: { revalidate: 600 },
+    signal: AbortSignal.timeout(5_000),
+  });
+  if (!res.ok) throw new Error(`indexer participant ${id} failed: ${res.status}`);
+  const data = (await res.json()) as { participant?: { id?: number; did?: string } };
+  const did = data.participant?.did;
+  if (data.participant?.id !== id || !did?.startsWith("did:"))
+    throw new Error(`indexer participant ${id} has no DID`);
+  return did;
+}
+
+export async function withIssuers(r: Resolution): Promise<Resolution> {
+  if (!r.ecsCredentials) return r;
+  return {
+    ...r,
+    ecsCredentials: await Promise.all(
+      r.ecsCredentials.map(async (c) => ({
+        ...c,
+        issuerDid: await participantDid(c.issuerParticipantId).catch(() => null),
+      }))
+    ),
+  };
 }
 
 /** Every DID the indexer can resolve (IDX-VT-QRY-3), all pages. */

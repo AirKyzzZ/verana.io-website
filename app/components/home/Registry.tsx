@@ -3,9 +3,11 @@ import {
   listEcosystems,
   NETWORK_APP_URL,
   NETWORK_NAME,
+  participantDid,
   resolveDid,
   resolvedName,
   resolveServiceHost,
+  withIssuers,
   type EcsCredential,
   type Resolution,
 } from "../../lib/verana";
@@ -39,7 +41,6 @@ const FAILED = "Its entry did not pass the check";
 const LOOKUP_DEADLINE_MS = 12_000;
 const DRAWER_DEADLINE_MS = 20_000;
 
-const signerOf = (cardId: string) => cardId.split("#")[0];
 const withoutTag = (name: string) => name.replace(/\s*\((demo|testnet)\)\s*$/i, "");
 
 const text = (value: unknown) =>
@@ -49,7 +50,7 @@ const organisationOf = (r: Resolution) =>
   r.ecsCredentials?.find((c) => c.ecsSchema === "OrganizationCredential");
 
 const confirmedByCouncil = (org: EcsCredential | undefined) =>
-  Boolean(org && isRootDidOf(signerOf(org.id), COUNCIL_HOST));
+  Boolean(org?.issuerDid && isRootDidOf(org.issuerDid, COUNCIL_HOST));
 
 const refusal = (r: Resolution) => (r.trusted ? "barred" : "none");
 
@@ -113,13 +114,14 @@ function readAsker(r: Resolution, name: string): Answer {
 
 async function readRepairer(r: Resolution, name: string): Promise<Answer> {
   if (!r.presentations) throw new Error("answer came without its list of approvals");
-  const approval = r.presentations
-    .flatMap((p) => p.vtcCredentials ?? [])
-    .find(
-      (c) => c.credentialSchemaId === APPROVED_REPAIRER && isRootDidOf(signerOf(c.id), IBERIA_HOST)
-    );
-  const approved = r.trusted && approval;
-  const approver = approval ? signerOf(approval.id) : null;
+  const signers = await Promise.all(
+    r.presentations
+      .flatMap((p) => p.vtcCredentials ?? [])
+      .filter((c) => c.credentialSchemaId === APPROVED_REPAIRER)
+      .map((c) => participantDid(c.issuerParticipantId))
+  );
+  const approver = signers.find((did) => isRootDidOf(did, IBERIA_HOST)) ?? null;
+  const approved = r.trusted && approver;
   const approverRecord = approver ? await resolveDid(approver, 5_000).catch(() => null) : null;
   const approverName = approverRecord ? resolvedName(approverRecord) : null;
 
@@ -151,7 +153,7 @@ function readAgent(r: Resolution): Answer {
   const operator = r.trusted ? text(org?.credentialSubject.name) : null;
   const service = r.ecsCredentials?.find((c) => c.ecsSchema === "ServiceCredential");
   const answersForIt =
-    operator && service && signerOf(service.id) === text(org?.credentialSubject.id);
+    operator && service?.issuerDid && service.issuerDid === text(org?.credentialSubject.id);
 
   return {
     sentence: operator
@@ -162,7 +164,7 @@ function readAgent(r: Resolution): Answer {
       ...identityFacts(r),
       ...(answersForIt ? [{ label: "Who answers for the agent", value: operator }] : []),
     ],
-    technical: [{ label: "Company confirmed by", value: org ? signerOf(org.id) : "none" }],
+    technical: [{ label: "Company confirmed by", value: org?.issuerDid ?? "none" }],
   };
 }
 
@@ -258,10 +260,11 @@ async function readRow(lookup: Lookup): Promise<LookupRow> {
           { label: "Answer", value: "404, no record" },
         ],
       };
-    return answered(lookup, found);
+    return answered(lookup, await withIssuers(found));
   }
 
-  const found = lookup.host ? await resolveServiceHost(lookup.host) : null;
+  const record = lookup.host ? await resolveServiceHost(lookup.host) : null;
+  const found = record && (await withIssuers(record));
   if (!found) throw new Error(`no record read for ${lookup.key}`);
   // resolveServiceHost drops failed reads and can hand back a retired record instead.
   if (found.trusted && !confirmedByCouncil(organisationOf(found)))

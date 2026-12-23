@@ -484,6 +484,9 @@
     color: #0b6b4c;
     font-weight: 600;
   }
+  .idp-passed[data-refused] {
+    color: inherit;
+  }
   .idp-passed svg {
     width: 1.25rem;
     height: 1.25rem;

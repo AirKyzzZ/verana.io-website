@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import {
   resolveDid,
   resolveServiceHost,
+  withIssuers,
   NETWORK_NAME,
   type ResolvePayload,
 } from "../../lib/verana";
@@ -42,7 +43,7 @@ export async function GET(request: NextRequest) {
       ? await resolveServiceHost(host, { fresh: true })
       : await resolveDid(did, 30_000, { fresh: true });
     const payload: ResolvePayload = result
-      ? { found: true, network: NETWORK_NAME, ...result }
+      ? { found: true, network: NETWORK_NAME, ...(await withIssuers(result)) }
       : { found: false, network: NETWORK_NAME, did };
     return NextResponse.json(payload, {
       headers: {

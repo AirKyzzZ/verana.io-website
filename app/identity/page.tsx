@@ -1,7 +1,7 @@
 import { buildMetadata } from "../lib/seo";
 import { DEMO_SERVICES } from "../lib/content";
 import { LINKS } from "../lib/site";
-import { NETWORK_NAME, resolveServiceHost, type ResolvePayload } from "../lib/verana";
+import { NETWORK_NAME, resolveServiceHost, withIssuers, type ResolvePayload } from "../lib/verana";
 import { Conversations } from "../components/identity/Conversations";
 import { FrontDoor } from "../components/identity/FrontDoor";
 import { LiveProof } from "../components/identity/LiveProof";
@@ -29,7 +29,10 @@ async function readFirst(): Promise<ResolvePayload | null> {
     timer = setTimeout(() => done(null), FIRST_LOOKUP_DEADLINE_MS);
   });
   try {
-    const found = await Promise.race([resolveServiceHost(host), late]);
+    const found = await Promise.race([
+      resolveServiceHost(host).then((r) => r && withIssuers(r)),
+      late,
+    ]);
     return found ? { found: true, network: NETWORK_NAME, ...found } : null;
   } catch (error) {
     console.error("identity page: first lookup failed", error);

@@ -84,6 +84,7 @@ function CardRow({
   term,
   emblem,
   card,
+  trusted,
   missing,
   blank = null,
 }: {
@@ -92,6 +93,7 @@ function CardRow({
   term: string;
   emblem: EmblemName;
   card: CardFacts | null;
+  trusted: boolean;
   missing: string;
   blank?: string | null;
 }) {
@@ -99,11 +101,15 @@ function CardRow({
     <div
       className="idp-proof"
       data-order={order}
-      data-state={blank ? "blank" : card ? "ok" : "none"}
+      data-state={blank ? "blank" : card && trusted ? "ok" : "none"}
     >
       <div className="idp-proof-card" aria-hidden>
         {card ? (
-          <ProofCard name={plainName(card.name ?? "Unnamed")} emblem={emblem} state="verified" />
+          <ProofCard
+            name={plainName(card.name ?? "Unnamed")}
+            emblem={emblem}
+            state={trusted ? "verified" : "claimed"}
+          />
         ) : (
           <span className="idp-proof-slot" />
         )}
@@ -152,11 +158,13 @@ function CardRow({
         )}
       </div>
       {card ? (
-        <p className="idp-passed">
-          <svg viewBox="0 0 24 24" aria-hidden>
-            <path d="M4 12.5l5.5 5.5L20 6.5" fill="none" stroke="currentColor" strokeWidth="2.5" />
-          </svg>
-          Check passed
+        <p className="idp-passed" data-refused={!trusted || undefined}>
+          {trusted ? (
+            <svg viewBox="0 0 24 24" aria-hidden>
+              <path d="M4 12.5l5.5 5.5L20 6.5" fill="none" stroke="currentColor" strokeWidth="2.5" />
+            </svg>
+          ) : null}
+          {trusted ? "Check passed" : "Not confirmed"}
         </p>
       ) : null}
     </div>
@@ -496,6 +504,7 @@ export function LiveProof({ first, network }: { first: ResolvePayload | null; ne
                 term="ECS-Service"
                 emblem={emblem}
                 card={proof?.service ?? null}
+                trusted={proof?.verdict === "trusted"}
                 missing="No verified ECS-Service credential."
                 blank={blank}
               />
@@ -505,6 +514,7 @@ export function LiveProof({ first, network }: { first: ResolvePayload | null; ne
                 term="ECS-Organization or ECS-Persona"
                 emblem="registry"
                 card={proof?.operator ?? null}
+                trusted={proof?.verdict === "trusted"}
                 missing="No verified ECS-Organization or ECS-Persona credential."
                 blank={blank}
               />
