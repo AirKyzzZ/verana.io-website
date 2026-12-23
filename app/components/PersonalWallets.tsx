@@ -65,10 +65,12 @@ export async function PersonalWallets() {
           </p>
         )}
         <div className="infp-wallets-foot">
-          <p>
-            This list is read live from the Playground’s wallet registry. Every wallet passed the
-            demo-credential loop against the test network.
-          </p>
+          {wallets.length ? (
+            <p>
+              This list is read live from the Playground’s wallet registry. Every wallet passed the
+              demo-credential loop against the test network.
+            </p>
+          ) : null}
           <div className="infp-actions">
             <a href={`${LINKS.playground}/personal-wallets`} className="btn btn-paper">
               Try a wallet in the Playground

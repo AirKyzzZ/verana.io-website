@@ -89,22 +89,35 @@ function Breakable({ text }: { text: string }) {
 }
 
 function Detail({ module, tabbed, on }: { module: StackModule; tabbed: boolean; on: boolean }) {
+  const [unfolded, setUnfolded] = useState(false);
+
   return (
     <article
       id={`stack-${module.id}`}
       className="infp-module"
       data-on={on}
+      data-unfolded={unfolded}
       role={tabbed ? "tabpanel" : undefined}
       aria-labelledby={tabbed ? `stack-tab-${module.id}` : undefined}
     >
       <h4 className="display infp-module-name">{module.name}</h4>
       <p className="infp-module-plain">{module.plain}</p>
+      <button
+        type="button"
+        className="link infp-module-fold"
+        aria-expanded={unfolded}
+        aria-controls={`stack-facts-${module.id}`}
+        onClick={() => setUnfolded((current) => !current)}
+      >
+        {unfolded ? "Hide the details" : "Show the details"}
+        <span className="sr-only"> of {module.name}</span>
+      </button>
       {module.detail ? (
         <p className="infp-module-detail">
           <Kept>{module.detail}</Kept>
         </p>
       ) : null}
-      <dl className="infp-module-facts">
+      <dl id={`stack-facts-${module.id}`} className="infp-module-facts">
         {module.repo ? (
           <div>
             <dt>Open source</dt>
@@ -200,16 +213,15 @@ export function Stack() {
   return (
     <section id="stack" className="infp-stack on-aubergine">
       <div className="wrap">
-        <div className="infp-stack-head">
-          <h2 className="display h2">The network underneath</h2>
-          <p>
-            The ledger is the base. The services that read it stand on top, then the tools to search
-            and look around. Behind each opening: what it is, its code, and its address on the
-            public test network.
-          </p>
-        </div>
-
         <div ref={ref} className="infp-stack-body" data-picked={picked}>
+          <div className="infp-stack-head">
+            <h2 className="display h2">The network underneath</h2>
+            <p>
+              The ledger is the base. The services that read it stand on top, then the tools to
+              search and look around. Behind each opening: what it is, its code, and its address on
+              the public test network.
+            </p>
+          </div>
           <div
             className="infp-build"
             role={tabbed ? "tablist" : undefined}
