@@ -100,7 +100,7 @@ function Wordmark() {
 
   return (
     <div className="foot-mark" data-step={step} ref={ref} aria-hidden>
-      <svg viewBox="0 0 2784 680">
+      <svg viewBox="0 0 2784 694">
         {LETTERS.map((d, i) => (
           <path
             key={d.slice(0, 12)}
