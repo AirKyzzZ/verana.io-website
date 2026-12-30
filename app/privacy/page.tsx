@@ -4,7 +4,7 @@ import { LegalPage, LegalSection } from "../components/legal/LegalPage";
 export const metadata = buildMetadata({
   title: "Privacy policy",
   description:
-    "How the Verana Foundation (in formation, represented by 2060 OÜ) handles personal data on verana.io — the contact form, consent-gated analytics, and the live network widgets — and your rights under the GDPR.",
+    "How the Verana Foundation (in formation, represented by 2060 OÜ) handles personal data on verana.io (the contact form, consent-gated analytics, and the live network widgets), and your rights under the GDPR.",
   path: "/privacy",
 });
 
@@ -73,7 +73,7 @@ export default function Privacy() {
           Ireland Ltd.) to measure aggregate page traffic. It is
           consent-gated: a banner offers <strong>Accept all</strong> or{" "}
           <strong>Essential only</strong>, and the Google Analytics tag loads
-          — and its cookies are set — <strong>only after you select
+          and sets its cookies <strong>only after you select
           &ldquo;Accept all&rdquo;</strong>; choosing &ldquo;Essential
           only&rdquo; (or making no choice) loads nothing. The lawful basis is
           your <strong>consent</strong> (Art. 6(1)(a)), which you can withdraw
@@ -87,7 +87,7 @@ export default function Privacy() {
       <LegalSection title="Processors and where data goes">
         <ul>
           <li>
-            <strong>Google (Analytics)</strong> — Google Analytics 4, only
+            <strong>Google (Analytics)</strong>: Google Analytics 4, only
             after you consent to analytics. Aggregate traffic measurement; no
             profile data is shared.
           </li>
@@ -106,14 +106,14 @@ export default function Privacy() {
       <LegalSection title="How long we keep it">
         <ul>
           <li>
-            <strong>Contact-form correspondence</strong> — up to 24 months
+            <strong>Contact-form correspondence</strong>: up to 24 months
             from the last interaction.
           </li>
           <li>
-            <strong>Spam/abuse logs</strong> — up to 30 days.
+            <strong>Spam/abuse logs</strong>: up to 30 days.
           </li>
           <li>
-            <strong>Analytics</strong> — minimum provider retention; aggregate
+            <strong>Analytics</strong>: minimum provider retention; aggregate
             reports contain no identifiers.
           </li>
         </ul>
@@ -128,11 +128,11 @@ export default function Privacy() {
           <li>restrict or object to processing;</li>
           <li>receive a portable copy of the data you gave us;</li>
           <li>
-            withdraw consent at any time — without affecting prior processing;
+            withdraw consent at any time, without affecting prior processing;
           </li>
           <li>
-            lodge a complaint with a supervisory authority — while stewarded
-            by 2060 OÜ, the{" "}
+            lodge a complaint with a supervisory authority. While stewarded
+            by 2060 OÜ, this is the{" "}
             <a href="https://www.aki.ee/en" rel="noopener noreferrer">
               Estonian Data Protection Inspectorate
             </a>

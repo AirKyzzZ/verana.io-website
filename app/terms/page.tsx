@@ -4,7 +4,7 @@ import { LegalPage, LegalSection } from "../components/legal/LegalPage";
 export const metadata = buildMetadata({
   title: "Terms of use",
   description:
-    "Terms of use for verana.io — the network and software site of Verana, operated by the Verana Foundation (in formation, represented by 2060 OÜ).",
+    "Terms of use for verana.io, the network and software site of Verana, operated by the Verana Foundation (in formation, represented by 2060 OÜ).",
   path: "/terms",
 });
 
