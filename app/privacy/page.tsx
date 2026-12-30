@@ -133,7 +133,7 @@ export default function Privacy() {
           <li>
             lodge a complaint with a supervisory authority. While stewarded
             by 2060 OÜ, this is the{" "}
-            <a href="https://www.aki.ee/en" rel="noopener noreferrer">
+            <a href="https://www.aki.ee/en" target="_blank" rel="noopener noreferrer">
               Estonian Data Protection Inspectorate
             </a>
             .

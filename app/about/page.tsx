@@ -26,7 +26,7 @@ export default function About() {
         title="The trust layer the internet never had"
         intro="Verana is open, public, neutral infrastructure. It lets people, organisations, services and AI agents prove who they are and check each other before they connect."
       >
-        <a href={LINKS.docs} className="btn btn-paper">
+        <a href={LINKS.docs} target="_blank" rel="noopener noreferrer" className="btn btn-paper">
           Read the docs
         </a>
         <a href="#roadmap" className="link py-2.5">

@@ -72,10 +72,10 @@ export async function PersonalWallets() {
             </p>
           ) : null}
           <div className="infp-actions">
-            <a href={`${LINKS.playground}/personal-wallets`} className="btn btn-paper">
+            <a href={`${LINKS.playground}/personal-wallets`} target="_blank" rel="noopener noreferrer" className="btn btn-paper">
               Try a wallet in the Playground
             </a>
-            <a href={`${LINKS.playground}/integrate`} className="link infp-link">
+            <a href={`${LINKS.playground}/integrate`} target="_blank" rel="noopener noreferrer" className="link infp-link">
               Add your wallet
             </a>
           </div>

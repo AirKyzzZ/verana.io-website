@@ -51,13 +51,13 @@ export default function Closing() {
           on Discord.
         </p>
         <div className="close-actions">
-          <a href={LINKS.docs} className="btn btn-paper">
+          <a href={LINKS.docs} target="_blank" rel="noopener noreferrer" className="btn btn-paper">
             Read the docs
           </a>
-          <a href={LINKS.github} className="link py-2.5">
+          <a href={LINKS.github} target="_blank" rel="noopener noreferrer" className="link py-2.5">
             GitHub
           </a>
-          <a href={LINKS.discord} className="link py-2.5">
+          <a href={LINKS.discord} target="_blank" rel="noopener noreferrer" className="link py-2.5">
             Discord
           </a>
         </div>

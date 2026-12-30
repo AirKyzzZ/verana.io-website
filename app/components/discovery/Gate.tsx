@@ -261,7 +261,7 @@ export function Gate() {
         </ol>
         <p className="disp-gate-foot">
           All of it is{" "}
-          <a href={LINKS.github} className="link">
+          <a href={LINKS.github} target="_blank" rel="noopener noreferrer" className="link">
             open source
           </a>
           . The repairers in the drawing are fictional.

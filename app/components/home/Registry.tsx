@@ -367,7 +367,7 @@ export default async function Registry() {
             <EcosystemSeals>
               {drawer.map((e, i) => (
                 <li key={e.id} style={{ "--i": i } as React.CSSProperties}>
-                  <a href={`${NETWORK_APP_URL}/ecosystems/${e.id}`} className="reg-eco">
+                  <a href={`${NETWORK_APP_URL}/ecosystems/${e.id}`} target="_blank" rel="noopener noreferrer" className="reg-eco">
                     <span
                       className="reg-stamp"
                       style={{ "--turn": `${e.turn}deg` } as React.CSSProperties}
@@ -386,7 +386,7 @@ export default async function Registry() {
             </EcosystemSeals>
           </>
         ) : null}
-        <a href={`${NETWORK_APP_URL}/discover`} className="link reg-all">
+        <a href={`${NETWORK_APP_URL}/discover`} target="_blank" rel="noopener noreferrer" className="link reg-all">
           See the full registry
         </a>
       </div>

@@ -37,13 +37,13 @@ export function TryIt() {
           ))}
         </ol>
         <div className="idp-try-links">
-          <a href={`${LINKS.playground}/personal-wallets`} className="btn btn-primary">
+          <a href={`${LINKS.playground}/personal-wallets`} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
             Open the Playground
           </a>
-          <a href={LINKS.docs} className="link">
+          <a href={LINKS.docs} target="_blank" rel="noopener noreferrer" className="link">
             Build on Verana
           </a>
-          <a href={LINKS.trustSpec} className="link">
+          <a href={LINKS.trustSpec} target="_blank" rel="noopener noreferrer" className="link">
             Verifiable Trust spec
           </a>
         </div>

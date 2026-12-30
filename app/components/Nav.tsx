@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Logo from "./Logo";
@@ -18,6 +18,7 @@ const NAV = [
 export default function Nav() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const burger = useRef<HTMLButtonElement>(null);
   const [atTop, setAtTop] = useState(true);
   const [hidden, setHidden] = useState(false);
 
@@ -39,13 +40,20 @@ export default function Nav() {
 
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      burger.current?.focus();
+    };
     const wide = window.matchMedia("(min-width: 64rem)");
     const onWide = () => wide.matches && setOpen(false);
+    const behind = document.querySelectorAll<HTMLElement>("main, footer");
+    behind.forEach((el) => (el.inert = true));
     document.documentElement.style.overflow = "hidden";
     window.addEventListener("keydown", onKey);
     wide.addEventListener("change", onWide);
     return () => {
+      behind.forEach((el) => (el.inert = false));
       document.documentElement.style.overflow = "";
       window.removeEventListener("keydown", onKey);
       wide.removeEventListener("change", onWide);
@@ -79,11 +87,14 @@ export default function Nav() {
           </ul>
           <a
             href={LINKS.docs}
+            target="_blank"
+            rel="noopener noreferrer"
             className="nav-link hidden text-[0.9375rem] font-semibold lg:block"
           >
             Read the docs
           </a>
           <button
+            ref={burger}
             type="button"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
@@ -114,10 +125,10 @@ export default function Nav() {
             className="mt-8 flex flex-wrap gap-x-8 gap-y-2"
             style={{ "--i": 6 } as React.CSSProperties}
           >
-            <a href={LINKS.docs} className="link py-2">
+            <a href={LINKS.docs} target="_blank" rel="noopener noreferrer" className="link py-2">
               Read the docs
             </a>
-            <a href={LINKS.playground} className="link py-2">
+            <a href={LINKS.playground} target="_blank" rel="noopener noreferrer" className="link py-2">
               Open the Playground
             </a>
           </li>

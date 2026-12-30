@@ -20,7 +20,7 @@ export function YourStack() {
             the trust layer without replacing what you run.
           </p>
           <div className="itp-stack-actions">
-            <a href={LINKS.docs} className="btn btn-paper">
+            <a href={LINKS.docs} target="_blank" rel="noopener noreferrer" className="btn btn-paper">
               Read the docs
             </a>
             <a

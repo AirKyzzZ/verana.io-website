@@ -59,10 +59,10 @@ export function Readers() {
             ))}
           </dl>
           <div className="disp-doors-act">
-            <a href={LINKS.docs} className="btn btn-primary">
+            <a href={LINKS.docs} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
               Read the docs
             </a>
-            <a href={`${GRAPH_URL}/docs`} className="link">
+            <a href={`${GRAPH_URL}/docs`} target="_blank" rel="noopener noreferrer" className="link">
               Trust Graph API
             </a>
           </div>

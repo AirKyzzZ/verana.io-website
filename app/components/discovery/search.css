@@ -408,6 +408,7 @@
   .disp-front {
     position: relative;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     justify-items: center;
     gap: 1.25rem;
     margin-top: auto;
@@ -429,6 +430,7 @@
   .disp-plate {
     grid-row: 1;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     justify-items: center;
     width: min(100%, 24rem);
   }

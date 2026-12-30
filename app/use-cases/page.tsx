@@ -26,10 +26,10 @@ export default function UseCases() {
         title={"One trust infrastructure, many\u00a0entry points"}
         intro="The four below overlap, and you may recognise yourself in several. A bank that reuses identity checks on its customers (KYC) today runs AI agents tomorrow."
       >
-        <a href={LINKS.playground} className="btn btn-paper">
+        <a href={LINKS.playground} target="_blank" rel="noopener noreferrer" className="btn btn-paper">
           Open the Playground
         </a>
-        <a href={LINKS.docs} className="link py-2.5">
+        <a href={LINKS.docs} target="_blank" rel="noopener noreferrer" className="link py-2.5">
           Read the docs
         </a>
       </PageTop>

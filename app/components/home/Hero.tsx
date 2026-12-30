@@ -63,7 +63,7 @@ export default function Hero() {
           registry keeps the record.
         </p>
         <div className="hero-in hero-actions mt-6 flex items-center gap-x-3 whitespace-nowrap min-[22.5rem]:gap-x-6 lg:mt-8">
-          <a href={LINKS.docs} className="btn btn-paper">
+          <a href={LINKS.docs} target="_blank" rel="noopener noreferrer" className="btn btn-paper">
             Read the docs
           </a>
           <a href="#messages" className="link py-2.5">

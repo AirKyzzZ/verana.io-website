@@ -27,7 +27,7 @@ export default function Infrastructure() {
         title="The stack, credentials first"
         intro="Everything that runs Verana is open source. Run the whole stack or any piece of it, in your own datacenter. First the software that issues, holds and checks credentials, then the network underneath."
       >
-        <a href={LINKS.docs} className="btn btn-paper">
+        <a href={LINKS.docs} target="_blank" rel="noopener noreferrer" className="btn btn-paper">
           Read the docs
         </a>
         <a href="#stack" className="link py-2.5">

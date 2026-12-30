@@ -22,7 +22,7 @@ export default function Watch() {
             you show it to a demo counter. It takes about five minutes, with no account
             and no setup.
           </p>
-          <a href={LINKS.playground} className="btn btn-primary mt-8">
+          <a href={LINKS.playground} target="_blank" rel="noopener noreferrer" className="btn btn-primary mt-8">
             Open the Playground
           </a>
         </div>

@@ -122,11 +122,11 @@ export function ContactForm() {
         <h2 className="display h2">Thanks, message received.</h2>
         <p>
           We will get back to you. In the meantime, the{" "}
-          <a href={LINKS.docs} className="link">
+          <a href={LINKS.docs} target="_blank" rel="noopener noreferrer" className="link">
             docs
           </a>{" "}
           and{" "}
-          <a href={LINKS.github} className="link">
+          <a href={LINKS.github} target="_blank" rel="noopener noreferrer" className="link">
             GitHub
           </a>{" "}
           are the fastest way to start.

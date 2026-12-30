@@ -225,7 +225,7 @@ export default function Ecosystem() {
           <Link href="/ecosystems" className="link py-2.5">
             How ecosystems work
           </Link>
-          <a href={LINKS.verandia} className="link py-2.5">
+          <a href={LINKS.verandia} target="_blank" rel="noopener noreferrer" className="link py-2.5">
             Try this on the test network
           </a>
         </div>

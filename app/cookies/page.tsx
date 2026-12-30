@@ -13,8 +13,8 @@ export default function Cookies() {
     <LegalPage title="Cookie policy">
       <p>
         We keep cookies and local storage to a minimum. We use local storage
-        only to remember your theme choice (light or dark) and whether you
-        dismissed the announcement bar. These never leave your browser.
+        only to remember your choice in the cookie banner. It never leaves your
+        browser.
       </p>
 
       <LegalSection title="Analytics">

@@ -43,7 +43,7 @@ export function VsAgent() {
           </div>
           <div className="infp-agent-links">
             <div className="infp-actions">
-              <a href={`${LINKS.playground}/business-wallets`} className="btn btn-primary">
+              <a href={`${LINKS.playground}/business-wallets`} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
                 Try it in the Playground
               </a>
               <a
