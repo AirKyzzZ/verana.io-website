@@ -12,7 +12,7 @@ export default function Terms() {
   return (
     <LegalPage title="Terms of use">
       <p className="lgp-date">
-        Last updated. 2026-07-06
+        Last updated. 2026-12-30
       </p>
       <p>
         This website (<strong>verana.io</strong>) is operated by the{" "}

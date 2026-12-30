@@ -12,7 +12,7 @@ export default function Privacy() {
   return (
     <LegalPage title="Privacy policy">
       <p className="lgp-date">
-        Last updated. 2026-07-06
+        Last updated. 2026-12-30
       </p>
       <p>
         This page explains what personal data the{" "}
