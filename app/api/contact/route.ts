@@ -88,13 +88,13 @@ export async function POST(req: NextRequest) {
   };
 
   if (!crmConfigured()) {
-    console.warn("[contact] Relaticle not configured; inquiry not sent to CRM:", {
+    console.error("[contact] Relaticle not configured; inquiry not sent to CRM:", {
       topic,
       name,
       email,
       organization: inquiry.organization,
     });
-    return NextResponse.json({ ok: true });
+    return NextResponse.json({ ok: false, error: "crm" }, { status: 503 });
   }
 
   try {
